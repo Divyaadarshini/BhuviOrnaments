@@ -305,3 +305,8 @@ details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer;f
 .ce-cat span{font-weight:500;font-size:15px}.ce-cat small{color:var(--muted);font-size:12px}
 .ce-help{display:block;margin:22px auto 0;font-size:13.5px;color:var(--green);text-decoration:underline;text-underline-offset:3px}
 
+
+/* cart form: each field shows its own error underneath */
+.fld{display:flex;flex-direction:column;gap:4px;min-width:0}.fld.w{grid-column:1/-1}.fld input,.fld select{width:100%}
+.fld [aria-invalid="true"]{border-color:var(--err);background:#FFF6F5}
+.f-err{color:var(--err);font-size:12.5px;line-height:1.3;padding-left:2px}

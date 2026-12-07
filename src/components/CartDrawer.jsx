@@ -16,7 +16,10 @@ export default function CartDrawer() {
   // Coupons are switched off for now (see the commented section below); restore these two lines with it.
   // const { setCode } = useCart(), [cp, setCp] = useState(code)
   // const apply = () => { const k = cp.trim().toUpperCase(); if (coupons[k]) { setCode(k); setErr('') } else { setCode(''); setErr('Coupon not valid') } }
-  const f = (k) => ({ value: c[k] || '', onChange: (e) => setC({ ...c, [k]: e.target.value }) })
+  const [errs, setErrs] = useState({})
+  // each field clears its own error as soon as it is edited
+  const f = (k) => ({ value: c[k] || '', onChange: (e) => { setC({ ...c, [k]: e.target.value }); if (errs[k]) setErrs({ ...errs, [k]: '' }) }, 'aria-invalid': !!errs[k] || undefined, 'aria-describedby': errs[k] ? `err-${k}` : undefined, id: `f-${k}` })
+  const Err = ({ k }) => errs[k] ? <small className="f-err" id={`err-${k}`}>{errs[k]}</small> : null
   const state = STATES.find((s) => s.toLowerCase() === (c.st || '').trim().toLowerCase()) || '' // older saved details were typed by hand
   const t = useMemo(() => calcTotals(lines, code, coupons, settings), [lines, code, coupons, settings])
   // Celebrate free shipping once: when the cart is open and the order reaches the free-shipping amount.
@@ -35,12 +38,16 @@ export default function CartDrawer() {
     return () => clearTimeout(id)
   }, [open, t.freeShip])
   const checkout = () => {
-    if (!(c.n || '').trim()) return setErr('Please enter your name.')
-    if (!/^[6-9]\d{9}$/.test((c.ph || '').replace(/\D/g, '').slice(-10))) return setErr('Enter a valid 10-digit mobile number.')
-    if ((c.a || '').trim().length < 8) return setErr('Please enter your full delivery address.')
-    if ((c.ci || '').trim().length < 2) return setErr('Please enter your city.')
-    if (!state) return setErr('Please choose your state.')
-    if (!/^[1-9]\d{5}$/.test((c.pin || '').replace(/\s/g, ''))) return setErr('Enter a valid 6-digit pincode.')
+    const e = {}
+    if (!(c.n || '').trim()) e.n = 'Please enter your name.'
+    if (!/^[6-9]\d{9}$/.test((c.ph || '').replace(/\D/g, '').slice(-10))) e.ph = 'Enter a valid 10-digit mobile number.'
+    if ((c.a || '').trim().length < 8) e.a = 'Please enter your full delivery address.'
+    if ((c.ci || '').trim().length < 2) e.ci = 'Please enter your city.'
+    if (!/^[1-9]\d{5}$/.test((c.pin || '').replace(/\s/g, ''))) e.pin = 'Enter a valid 6-digit pincode.'
+    if (!state) e.st = 'Please choose your state.'
+    setErrs(e)
+    const first = ['n', 'ph', 'a', 'ci', 'pin', 'st'].find((k) => e[k])
+    if (first) { const el = document.getElementById(`f-${first}`); el?.scrollIntoView({ behavior: 'smooth', block: 'center' }); el?.focus({ preventScroll: true }); return }
     setErr(''); window.open(waLink(settings.wa, buildOrder(lines, t, code, { ...c, st: state })), '_blank')
   }
   return (<>
@@ -75,15 +82,16 @@ export default function CartDrawer() {
       {!!lines.length && <div className="dfoot">
         <h3 className="dh">Delivery details</h3>
         <div className="f">
-          <input placeholder="Your name *" autoComplete="name" {...f('n')} />
-          <input placeholder="Phone *" inputMode="tel" autoComplete="tel" {...f('ph')} />
-          <input className="w" placeholder="Delivery address (house, street, area) *" autoComplete="street-address" {...f('a')} />
-          <input placeholder="City *" autoComplete="address-level2" {...f('ci')} />
-          <input placeholder="Pincode *" inputMode="numeric" autoComplete="postal-code" maxLength={7} {...f('pin')} />
-          <select className={`w ${state ? "" : "ph"}`} aria-label="State *" value={state} onChange={(e) => setC({ ...c, st: e.target.value })}>
+          <div className="fld"><input placeholder="Your name *" autoComplete="name" {...f('n')} /><Err k="n" /></div>
+          <div className="fld"><input placeholder="Phone *" inputMode="tel" autoComplete="tel" {...f('ph')} /><Err k="ph" /></div>
+          <div className="fld w"><input placeholder="Delivery address (house, street, area) *" autoComplete="street-address" {...f('a')} /><Err k="a" /></div>
+          <div className="fld"><input placeholder="City *" autoComplete="address-level2" {...f('ci')} /><Err k="ci" /></div>
+          <div className="fld"><input placeholder="Pincode *" inputMode="numeric" autoComplete="postal-code" maxLength={7} {...f('pin')} /><Err k="pin" /></div>
+          <div className="fld w"><select className={state ? '' : 'ph'} aria-label="State *" value={state} id="f-st" aria-invalid={!!errs.st || undefined} aria-describedby={errs.st ? 'err-st' : undefined}
+            onChange={(e) => { setC({ ...c, st: e.target.value }); if (errs.st) setErrs({ ...errs, st: '' }) }}>
             <option value="">State *</option>
             {STATES.map((s) => <option key={s}>{s}</option>)}
-          </select>
+          </select><Err k="st" /></div>
         </div>
         {/* Coupon code — hidden for now. To bring it back, uncomment this block and the two lines near the top.
         <div style={{ display: 'flex', gap: 6, marginBottom: 6 }}><input placeholder="Coupon code" value={cp} onChange={(e) => setCp(e.target.value)} style={{ flex: 1 }} /><button className="btn ghost" style={{ padding: '8px 16px' }} onClick={apply}>Apply</button></div>
