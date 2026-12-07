@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useAdmin } from "../AdminContext";
 import { Modal, Field } from "../ui";
+import ImageManager from "../ImageManager";
 import { fmt } from "../../services/catalog";
 const slug = (s) =>
   s
@@ -9,7 +10,12 @@ const slug = (s) =>
     .replace(/^-|-$/g, "");
 function Form({ init, id, data, onSave, onClose }) {
   const [f, setF] = useState(init),
-    [err, setErr] = useState("");
+    [err, setErr] = useState(""),
+    // photos as one list; the first is the cover (saved as `img`, the rest as `imgs`)
+    [pics, setPics] = useState(() => [
+      ...(init.img ? [{ src: init.img, label: init.imgLabel || "" }] : []),
+      ...(init.imgs || []).map(([src, label]) => ({ src, label: label || "" })),
+    ]);
   const s = (k) => ({
       value: f[k] ?? "",
       onChange: (e) => setF({ ...f, [k]: e.target.value }),
@@ -32,8 +38,12 @@ function Form({ init, id, data, onSave, onClose }) {
         b = nid;
       while (data.products.some((p) => p.id === nid)) nid = `${b}-${n++}`;
     }
+    const [cover, ...rest] = pics;
     onSave({
       ...f,
+      img: cover?.src || "",
+      imgLabel: cover?.label.trim() || undefined,
+      imgs: rest.length ? rest.map((x) => [x.src, x.label.trim()]) : undefined,
       newPrice: undefined,
       id: nid,
       name: f.name.trim(),
@@ -96,9 +106,9 @@ function Form({ init, id, data, onSave, onClose }) {
         <Field label="Variants (comma separated)">
           <input {...s("vars")} />
         </Field>
-        <Field full label="Image path (e.g. /images/pearl-necklace.jpg)">
-          <input {...s("img")} />
-        </Field>
+        <div className="full">
+          <ImageManager pics={pics} setPics={setPics} name={f.name} />
+        </div>
         <label className="l">
           <input type="checkbox" {...c("isNew")} /> New arrival
         </label>
@@ -163,6 +173,7 @@ export default function Products() {
       })),
     }));
   const stock = (id, n) =>
+    P.find((p) => p.id === id)?.stock !== (+n || 0) && // only save when the number really changed
     update((d) => ({
       ...d,
       products: d.products.map((p) =>
@@ -213,10 +224,14 @@ export default function Products() {
           <tbody>
             {rows.map((p) => (
               <tr key={p.id}>
-                <td>
+                <td style={{ display: "flex", gap: 10, alignItems: "center" }}>
+                  {p.img ? <img src={p.img} alt="" className="adm-thumb" /> : <span className="adm-thumb" />}
+                  <span>
                   {p.name}
+                  {p.imgs?.length > 0 && <small className="cc"> · {p.imgs.length + 1} photos</small>}
                   <br />
                   <small className="cc">{p.sku}</small>
+                  </span>
                 </td>
                 <td>{p.cat}</td>
                 <td>{fmt(p.price)}</td>

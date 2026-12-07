@@ -1,213 +1,2723 @@
 {
-    "settings": {
-      "wa": "919150585566",
-      "ship": 99,
-      "free": 999,
-      "cats": [
-        "Necklaces",
-        "Earrings",
-        "Rings",
-        "Bangles",
-        "Bracelets",
-        "Bridal"
+  "settings": {
+    "wa": "919150585566",
+    "cats": [
+      "Necklaces",
+      "Earrings",
+      "Bracelets",
+      "Hair Accessories"
+    ],
+    "styles": {
+      "Earrings": [
+        "Jhumkas",
+        "Bugadi",
+        "Ear Cuffs & Climbers",
+        "Drops & Danglers",
+        "Studs, Hoops & Minimal",
+        "Statement",
+        "Multi-pair Packs",
+        "Oxidised",
+        "Antique",
+        "Anti-Tarnish"
+      ],
+      "Necklaces": [
+        "Sets with Earrings",
+        "Anti-Tarnish Chains",
+        "Invisible Chains",
+        "Layered",
+        "Traditional & Temple"
       ]
     },
-    "products": [
-      {
-        "id": "gold-pearl-necklace",
-        "name": "Gold Pearl Necklace",
-        "cat": "Necklaces",
-        "price": 299,
-        "mrp": 1999,
-        "stock": 12,
-        "tags": "pearl gold layered",
-        "isNew": true,
-        "best": true,
-        "desc": "Delicate freshwater-look pearls strung with gold-plated spacers.",
-        "vars": [],
-        "mat": "Brass, gold plating, glass pearls",
-        "sku": "BO-100",
-        "img": ""
-      },
-      {
-        "id": "emerald-bridal-necklace",
-        "name": "Emerald Bridal Necklace",
-        "cat": "Bridal",
-        "price": 2899,
-        "mrp": 3999,
-        "stock": 5,
-        "tags": "bridal kemp emerald",
-        "isNew": true,
-        "best": true,
-        "desc": "A statement bridal set with green stones and pearl drops.",
-        "vars": [
-          "Necklace only",
-          "With earrings"
-        ],
-        "mat": "Brass, gold plating, kemp stones",
-        "sku": "BO-101",
-        "img": ""
-      },
-      {
-        "id": "temple-earrings",
-        "name": "Temple Earrings",
-        "cat": "Earrings",
-        "price": 799,
-        "mrp": 1099,
-        "stock": 20,
-        "tags": "temple lakshmi",
-        "isNew": false,
-        "best": true,
-        "desc": "Classic temple work with a matte antique finish.",
-        "vars": [],
-        "mat": "Copper alloy, matte gold plating",
-        "sku": "BO-102",
-        "img": ""
-      },
-      {
-        "id": "pearl-jhumka",
-        "name": "Pearl Jhumka Earrings",
-        "cat": "Earrings",
-        "price": 699,
-        "mrp": 999,
-        "stock": 25,
-        "tags": "jhumka pearl",
-        "isNew": true,
-        "best": true,
-        "desc": "Lightweight jhumkas with pearl beading and a green stone centre.",
-        "vars": [
-          "Small",
-          "Medium"
-        ],
-        "mat": "Brass, pearls, stones",
-        "sku": "BO-103",
-        "img": ""
-      },
-      {
-        "id": "american-diamond-ring",
-        "name": "American Diamond Ring",
-        "cat": "Rings",
-        "price": 599,
-        "mrp": 899,
-        "stock": 3,
-        "tags": "ring diamond adjustable",
-        "isNew": true,
-        "best": false,
-        "desc": "Sparkling AD stone set in an adjustable band.",
-        "vars": [],
-        "mat": "Brass, rhodium plating, AD stone",
-        "sku": "BO-104",
-        "img": ""
-      },
-      {
-        "id": "gold-plated-bangles",
-        "name": "Gold-plated Bangle Set",
-        "cat": "Bangles",
-        "price": 1199,
-        "mrp": 1599,
-        "stock": 15,
-        "tags": "bangle set gold",
-        "isNew": false,
-        "best": true,
-        "desc": "Set of four slim bangles with a fine textured finish.",
-        "vars": [
-          "2.4",
-          "2.6",
-          "2.8"
-        ],
-        "mat": "Brass, 1 micron gold plating",
-        "sku": "BO-105",
-        "img": ""
-      },
-      {
-        "id": "kundan-bracelet",
-        "name": "Kundan Bracelet",
-        "cat": "Bracelets",
-        "price": 549,
-        "mrp": 749,
-        "stock": 0,
-        "tags": "kundan bracelet",
-        "isNew": false,
-        "best": false,
-        "desc": "Kundan-style bracelet with an adjustable chain closure.",
-        "vars": [],
-        "mat": "Alloy, kundan stones",
-        "sku": "BO-106",
-        "img": ""
-      },
-      {
-        "id": "layered-gold-chain",
-        "name": "Layered Gold Chain",
-        "cat": "Necklaces",
-        "price": 999,
-        "mrp": 999,
-        "stock": 18,
-        "tags": "chain daily wear",
-        "isNew": true,
-        "best": false,
-        "desc": "Two fine chains that layer for a light everyday look.",
-        "vars": [],
-        "mat": "Stainless steel, gold PVD",
-        "sku": "BO-107",
-        "img": ""
-      },
-      {
-        "id": "mango-choker",
-        "name": "Antique Mango Choker",
-        "cat": "Necklaces",
-        "price": 1799,
-        "mrp": 2299,
-        "stock": 7,
-        "tags": "choker antique mango",
-        "isNew": false,
-        "best": true,
-        "desc": "Traditional mango motifs on a snug antique-gold choker.",
-        "vars": [],
-        "mat": "Brass, antique gold plating",
-        "sku": "BO-108",
-        "img": ""
-      },
-      {
-        "id": "pearl-bracelet",
-        "name": "Pearl Charm Bracelet",
-        "cat": "Bracelets",
-        "price": 649,
-        "mrp": 899,
-        "stock": 14,
-        "tags": "pearl charm",
-        "isNew": true,
-        "best": false,
-        "desc": "Pearl strand with a small flower charm.",
-        "vars": [],
-        "mat": "Glass pearls, gold plating",
-        "sku": "BO-109",
-        "img": ""
-      }
+    "ig": "bhuvi.ornaments",
+    "announce": [
+      "Free shipping on orders above ₹599",
+      "Easy ordering on WhatsApp",
+      "Shipping across India"
     ],
-    "coupons": {
-      "BHUVI10": {
-        "t": "p",
-        "v": 10,
-        "min": 499,
-        "max": 300
-      },
-      "WELCOME100": {
-        "t": "f",
-        "v": 100,
-        "min": 799
+    "free": 599,
+    "catImgs": {
+      "Earrings": {
+        "y": 10
       }
+    }
+  },
+  "products": [
+    {
+      "id": "lotus-bugadi-a-touch-of-traditional-beauty",
+      "name": "Lotus Bugadi – A Touch of Traditional Beauty",
+      "cat": "Earrings",
+      "price": 179,
+      "mrp": 179,
+      "stock": 10,
+      "tags": "lotusbugadi bugadi traditionaljewellery",
+      "isNew": true,
+      "best": false,
+      "desc": "Beautiful lotus-inspired bugadi earrings featuring pink and green stone detailing, sparkling accents and delicate pearl drops. A lovely addition to your traditional look!",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-466506",
+      "img": "/images/products/lotus-bugadi-a-touch-of-traditional-beauty.jpg",
+      "igId": "17922197652466506",
+      "ig": "https://www.instagram.com/reel/DgmYVRJB6hv/",
+      "posted": "2026-12-06",
+      "styles": [
+        "Bugadi"
+      ]
     },
-    "offers": [
-      {
-        "id": "diwali-sale",
-        "name": "Diwali Sale",
-        "active": true,
-        "items": {
-          "gold-pearl-necklace": 1199,
-          "temple-earrings": 599,
-          "pearl-jhumka": 549,
-          "gold-plated-bangles": 899
-        }
-      }
-    ]
-  }
+    {
+      "id": "antique-gold-earrings",
+      "name": "Antique Gold Earrings",
+      "cat": "Earrings",
+      "price": 289,
+      "mrp": 289,
+      "stock": 10,
+      "tags": "antiquegoldearrings antiquejewellery statementearrings",
+      "isNew": true,
+      "best": false,
+      "desc": "Beautiful antique-finish earrings featuring intricate floral detailing, sparkling stones and pretty pink teardrop hangings. A lovely addition to your traditional look!",
+      "vars": [],
+      "mat": "Antique gold-tone finish",
+      "sku": "BO-087236",
+      "img": "/images/products/antique-gold-earrings.jpg",
+      "igId": "18420951040087236",
+      "ig": "https://www.instagram.com/reel/Dgj-HiaBkpW/",
+      "posted": "2026-12-05",
+      "styles": [
+        "Antique"
+      ]
+    },
+    {
+      "id": "cute-dailywear-ear-climbers-simple-pretty",
+      "name": "Cute Dailywear Ear Climbers – Simple & Pretty",
+      "cat": "Earrings",
+      "price": 159,
+      "mrp": 159,
+      "stock": 10,
+      "tags": "earclimbers dailywearjewellery everydayearrings",
+      "isNew": true,
+      "best": false,
+      "desc": "Add a little sparkle to your everyday look with these cute gold-tone ear climbers, featuring delicate floral stone detailing. Perfect for everyday wear!",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-374830",
+      "img": "/images/products/cute-dailywear-ear-climbers-simple-pretty.jpg",
+      "igId": "18110124437374830",
+      "ig": "https://www.instagram.com/reel/Dghu-RehwWG/",
+      "posted": "2026-12-04",
+      "styles": [
+        "Ear Cuffs & Climbers"
+      ]
+    },
+    {
+      "id": "minimal-lakshmi-choker-traditional-charm",
+      "name": "Minimal Lakshmi Choker – Traditional Charm",
+      "cat": "Necklaces",
+      "price": 749,
+      "mrp": 749,
+      "stock": 10,
+      "tags": "lakshmichoker traditionalchoker chokernecklace",
+      "isNew": true,
+      "best": false,
+      "desc": "A beautiful Lakshmi choker and earrings featuring intricate goddess motifs paired with rich maroon stone detailing. A perfect blend of traditional charm and classic beauty!",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-293194",
+      "img": "/images/products/minimal-lakshmi-choker-traditional-charm.jpg",
+      "igId": "18112416398293194",
+      "ig": "https://www.instagram.com/reel/Dge6vTxhgNP/",
+      "posted": "2026-12-03",
+      "styles": [
+        "Sets with Earrings",
+        "Traditional & Temple"
+      ],
+      "imgs": [
+        [
+          "/images/products/minimal-lakshmi-choker-traditional-charm-earrings.jpg",
+          "Earrings"
+        ]
+      ],
+      "imgLabel": "Necklace"
+    },
+    {
+      "id": "classic-drop-earrings",
+      "name": "Classic Drop Earrings",
+      "cat": "Earrings",
+      "price": 189,
+      "mrp": 189,
+      "stock": 10,
+      "tags": "classicdropearings dropearings statementearrings",
+      "isNew": true,
+      "best": false,
+      "desc": "Add a touch of sparkle to your look with these beautiful drop earrings, featuring intricate stone detailing and delicate dangling accents. Perfect for festive occasions and special moments!",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-563037",
+      "img": "/images/products/classic-drop-earrings.jpg",
+      "igId": "18150433888563037",
+      "ig": "https://www.instagram.com/reel/DgcX8bWTZkz/",
+      "posted": "2026-12-02",
+      "styles": [
+        "Drops & Danglers"
+      ]
+    },
+    {
+      "id": "lakshmi-temple-necklace",
+      "name": "Lakshmi Temple Necklace",
+      "cat": "Necklaces",
+      "price": 559,
+      "mrp": 559,
+      "stock": 10,
+      "tags": "lakshminecklace templejewellery antiquejewellery",
+      "isNew": true,
+      "best": false,
+      "desc": "A beautiful antique-finish necklace featuring a detailed Lakshmi temple pendant, paired with pearl and gold-tone bead detailing, and matching temple earrings. Perfect for adding a traditional touch to your look!",
+      "vars": [],
+      "mat": "Antique gold-tone finish",
+      "sku": "BO-956362",
+      "img": "/images/products/lakshmi-temple-necklace.jpg",
+      "igId": "18111922354956362",
+      "ig": "https://www.instagram.com/reel/DgZ4huITgQA/",
+      "posted": "2026-12-01",
+      "styles": [
+        "Sets with Earrings",
+        "Traditional & Temple"
+      ],
+      "imgs": [
+        [
+          "/images/products/lakshmi-temple-necklace-earrings.jpg",
+          "Earrings"
+        ]
+      ],
+      "imgLabel": "Necklace"
+    },
+    {
+      "id": "stone-ear-climbers-simple-elegant",
+      "name": "Stone Ear Climbers – Simple & Elegant",
+      "cat": "Earrings",
+      "price": 219,
+      "mrp": 219,
+      "stock": 10,
+      "tags": "earcuff earclimbers elegantjewellery",
+      "isNew": true,
+      "best": false,
+      "desc": "Give your look a touch of sparkle with these beautiful gold-tone ear climbers. Featuring a curved stone design with a stunning oval centre stone, they're perfect for adding a little elegance to your style!",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-959856",
+      "img": "/images/products/stone-ear-climbers-simple-elegant.jpg",
+      "igId": "18022165049959856",
+      "ig": "https://www.instagram.com/reel/DgXQCddzl4O/",
+      "posted": "2026-11-30",
+      "styles": [
+        "Ear Cuffs & Climbers"
+      ]
+    },
+    {
+      "id": "lotus-jhumka-with-ear-chain-mattal",
+      "name": "Lotus Jhumka with Ear Chain/Mattal",
+      "cat": "Earrings",
+      "price": 449,
+      "mrp": 449,
+      "stock": 10,
+      "tags": "lotusjhumka mattal earchain",
+      "isNew": true,
+      "best": false,
+      "desc": "A beautiful lotus-design jhumka paired with a delicate ear chain, featuring colourful stone detailing and pearl drops. Perfect for completing your traditional look!",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-307544",
+      "img": "/images/products/lotus-jhumka-with-ear-chain-mattal.jpg",
+      "igId": "18135808349307544",
+      "ig": "https://www.instagram.com/reel/DgT23F6z1lI/",
+      "posted": "2026-11-29",
+      "styles": [
+        "Jhumkas"
+      ]
+    },
+    {
+      "id": "peacock-ear-cuff",
+      "name": "Peacock Ear Cuff",
+      "cat": "Earrings",
+      "price": 599,
+      "mrp": 599,
+      "stock": 10,
+      "tags": "peacockearcuff earcuff jhumka",
+      "isNew": true,
+      "best": false,
+      "desc": "A beautiful peacock-inspired ear cuff featuring multicolour stone detailing, delicate pearl accents and a matching jhumka drop. Perfect for adding a traditional touch to your look!",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-380783",
+      "img": "/images/products/peacock-ear-cuff.jpg",
+      "igId": "17944303713380783",
+      "ig": "https://www.instagram.com/reel/DgSIO2kzhpn/",
+      "posted": "2026-11-28",
+      "styles": [
+        "Jhumkas",
+        "Ear Cuffs & Climbers"
+      ]
+    },
+    {
+      "id": "floral-pearl-choker-traditional-elegance",
+      "name": "Floral Pearl Choker – Traditional Elegance",
+      "cat": "Necklaces",
+      "price": 599,
+      "mrp": 599,
+      "stock": 10,
+      "tags": "floralchoker pearlchoker traditionaljewellery ethnicjewellery",
+      "isNew": true,
+      "best": false,
+      "desc": "A beautiful choker featuring delicate pink floral designs, green stone detailing and elegant pearl drops. Perfect for adding a traditional touch to your look! coimbatore",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-788118",
+      "img": "/images/products/floral-pearl-choker-traditional-elegance.jpg",
+      "igId": "18135821692788118",
+      "ig": "https://www.instagram.com/reel/DgPeiC8TLiO/",
+      "posted": "2026-11-27",
+      "styles": [
+        "Traditional & Temple"
+      ]
+    },
+    {
+      "id": "pretty-stone-vine-choker-elegance-in-every-detail",
+      "name": "Pretty Stone Vine Choker – Elegance in Every Detail",
+      "cat": "Necklaces",
+      "price": 549,
+      "mrp": 549,
+      "stock": 10,
+      "tags": "stonechoker chokernecklace statementnecklace elegantjewellery",
+      "isNew": true,
+      "best": false,
+      "desc": "Add a touch of elegance to your look with this beautiful gold-plated vine choker. Featuring delicate pink stone detailing, a graceful vine-inspired design, and a charming pearl drop, this piece is perfect for elevating your festive and special-occasion outfits. coimbatore",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-425264",
+      "img": "/images/products/pretty-stone-vine-choker-elegance-in-every-detail.jpg",
+      "igId": "18102841343425264",
+      "ig": "https://www.instagram.com/reel/DgNBwYMzRGC/",
+      "posted": "2026-11-26"
+    },
+    {
+      "id": "emerald-green-drop-necklace-set",
+      "name": "Emerald Green Drop Necklace Set",
+      "cat": "Necklaces",
+      "price": 799,
+      "mrp": 799,
+      "stock": 10,
+      "tags": "necklaceset contemporaryjewellery",
+      "isNew": true,
+      "best": false,
+      "desc": "A beautiful contrast of deep green and delicate sparkle. Emerald-green square-cut stones, shimmering white accents, and a graceful drop pendant come together in this elegant necklace set. Complete with matching earrings, its contemporary design pairs beautifully with sarees, evening dresses, and Indo-western outfits.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-763868",
+      "img": "/images/products/emerald-green-drop-necklace-set.jpg",
+      "igId": "18134792812763868",
+      "ig": "https://www.instagram.com/reel/DgJ3JW5oUKi/",
+      "posted": "2026-11-25",
+      "styles": [
+        "Sets with Earrings"
+      ],
+      "imgs": [
+        [
+          "/images/products/emerald-green-drop-necklace-set-earrings.jpg",
+          "Full set"
+        ]
+      ],
+      "imgLabel": "Necklace"
+    },
+    {
+      "id": "antique-ruby-floral-necklace-set",
+      "name": "Antique Ruby Floral Necklace Set",
+      "cat": "Necklaces",
+      "price": 829,
+      "mrp": 829,
+      "stock": 10,
+      "tags": "necklaceset southindianjewellery traditionaljewellery",
+      "isNew": true,
+      "best": false,
+      "desc": "Traditional elegance in every little detail. An antique gold-tone necklace adorned with ruby-pink floral motifs, emerald-green accents and delicate pearl drops. The beautifully detailed centrepiece and matching earrings bring together the timeless charm of traditional South Indian jewellery. Pair it with your favourite silk saree or ethnic ensemble for an effortlessly graceful look.",
+      "vars": [],
+      "mat": "Antique gold-tone finish",
+      "sku": "BO-914112",
+      "img": "/images/products/antique-ruby-floral-necklace-set.jpg",
+      "igId": "18127961002914112",
+      "ig": "https://www.instagram.com/reel/DgHQqgZz5vt/",
+      "posted": "2026-11-24",
+      "styles": [
+        "Sets with Earrings",
+        "Traditional & Temple"
+      ]
+    },
+    {
+      "id": "floral-cluster-necklace-set-with-studs",
+      "name": "Floral Cluster Necklace Set with Studs",
+      "cat": "Necklaces",
+      "price": 499,
+      "mrp": 499,
+      "stock": 10,
+      "tags": "necklaceset floraljewellery traditionaljewellery",
+      "isNew": true,
+      "best": false,
+      "desc": "A little colour to brighten your day. Delicate floral clusters in ruby-pink, emerald-green, and sparkling white come together in this beautiful gold-tone necklace set. With its graceful design and matching floral studs, it’s a lovely choice for festive gatherings, family celebrations, or adding a little sparkle to your favourite ethnic outfit.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-216529",
+      "img": "/images/products/floral-cluster-necklace-set-with-studs.jpg",
+      "igId": "18112061342216529",
+      "ig": "https://www.instagram.com/reel/DgEpUsSzSdD/",
+      "posted": "2026-11-23",
+      "styles": [
+        "Sets with Earrings"
+      ]
+    },
+    {
+      "id": "ruby-pink-pearl-necklace-set",
+      "name": "Ruby Pink Pearl Necklace Set",
+      "cat": "Necklaces",
+      "price": 849,
+      "mrp": 849,
+      "stock": 10,
+      "tags": "necklaceset traditionaljewellery festivejewellery",
+      "isNew": true,
+      "best": false,
+      "desc": "A touch of colour, a whole lot of elegance. Beautiful ruby-pink stones, shimmering white accents, and delicate pearl drops come together in this graceful gold-tone necklace set. The intricate floral centrepiece adds a traditional touch, while the matching earrings complete the look beautifully. Perfect for festive occasions, weddings, and celebrations.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-394291",
+      "img": "/images/products/ruby-pink-pearl-necklace-set.jpg",
+      "igId": "18199389508394291",
+      "ig": "https://www.instagram.com/reel/DgCF76qTYfB/",
+      "posted": "2026-11-22",
+      "styles": [
+        "Sets with Earrings",
+        "Traditional & Temple"
+      ],
+      "imgs": [
+        [
+          "/images/products/ruby-pink-pearl-necklace-set-earrings.jpg",
+          "Earrings"
+        ]
+      ],
+      "imgLabel": "Necklace"
+    },
+    {
+      "id": "white-stone-floral-pearl-necklace-set",
+      "name": "White Stone Floral Pearl Necklace Set",
+      "cat": "Necklaces",
+      "price": 849,
+      "mrp": 849,
+      "stock": 10,
+      "tags": "necklaceset ethnicjewellery traditionaljewellery",
+      "isNew": true,
+      "best": false,
+      "desc": "A little sparkle, a timeless touch. Delicate floral detailing, shimmering white stones, and graceful pearl drops come together in this beautiful gold-tone necklace set. Paired with matching earrings, it’s a lovely choice for festive celebrations, family occasions, or simply dressing up your favourite ethnic outfit.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-156757",
+      "img": "/images/products/white-stone-floral-pearl-necklace-set.jpg",
+      "igId": "18418530619156757",
+      "ig": "https://www.instagram.com/reel/Df_d0kUzT8G/",
+      "posted": "2026-11-21",
+      "styles": [
+        "Sets with Earrings"
+      ],
+      "imgs": [
+        [
+          "/images/products/white-stone-floral-pearl-necklace-set-earrings.jpg",
+          "Earrings"
+        ]
+      ],
+      "imgLabel": "Necklace"
+    },
+    {
+      "id": "gold-plated-leaf-necklace",
+      "name": "Gold Plated Leaf Necklace",
+      "cat": "Necklaces",
+      "price": 549,
+      "mrp": 549,
+      "stock": 10,
+      "tags": "goldplatedjewellery goldplatednecklace statementnecklace leafnecklace",
+      "isNew": true,
+      "best": false,
+      "desc": "A stunning gold-plated necklace featuring a beautiful leafy vine design, sparkling stone embellishments, and a delicate pearl drop. Its unique design and elegant finish make it a perfect choice for festive occasions and special celebrations.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-289927",
+      "img": "/images/products/gold-plated-leaf-necklace.jpg",
+      "igId": "18090368735289927",
+      "ig": "https://www.instagram.com/reel/Df4JB5yxEW8/",
+      "posted": "2026-11-18",
+      "imgs": [
+        [
+          "/images/products/gold-plated-leaf-necklace-earrings.jpg",
+          "Earrings"
+        ],
+        [
+          "/images/products/gold-plated-leaf-necklace-earrings-pair.jpg",
+          "Earrings (pair)"
+        ]
+      ],
+      "imgLabel": "Necklace"
+    },
+    {
+      "id": "parrot-pendant-necklace",
+      "name": "Parrot Pendant Necklace",
+      "cat": "Necklaces",
+      "price": 449,
+      "mrp": 449,
+      "stock": 10,
+      "tags": "parrotnecklace parrotjewellery traditionaljewellery",
+      "isNew": true,
+      "best": false,
+      "desc": "A beautiful parrot-inspired necklace featuring a detailed stone-studded pendant with delicate multicolour accents. Paired with a sparkling stone-link chain, this elegant piece adds a charming touch to your traditional and festive looks.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-644989",
+      "img": "/images/products/parrot-pendant-necklace.jpg",
+      "igId": "17874211113644989",
+      "ig": "https://www.instagram.com/reel/Df1321MTMfO/",
+      "posted": "2026-11-17",
+      "styles": [
+        "Traditional & Temple"
+      ],
+      "imgs": [
+        [
+          "/images/products/parrot-pendant-necklace-earrings.jpg",
+          "Earrings"
+        ],
+        [
+          "/images/products/parrot-pendant-necklace-earrings-pair.jpg",
+          "Earrings (pair)"
+        ]
+      ],
+      "imgLabel": "Necklace"
+    },
+    {
+      "id": "kasi-malai-necklace-and-earrings",
+      "name": "Kasi Malai Necklace and Earrings",
+      "cat": "Necklaces",
+      "price": 449,
+      "mrp": 449,
+      "stock": 10,
+      "tags": "kasimalai kasimalai ethnicjewellery",
+      "isNew": true,
+      "best": false,
+      "desc": "A beautiful Kasi Malai necklace featuring intricate coin detailing and a classic gold-tone finish. Perfect for adding a traditional touch to your ethnic and festive looks. necklace",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-967800",
+      "img": "/images/products/kasi-malai-necklace-and-earrings.jpg",
+      "igId": "18120876145967800",
+      "ig": "https://www.instagram.com/reel/Dfzk7oJxZ7I/",
+      "posted": "2026-11-16",
+      "styles": [
+        "Sets with Earrings",
+        "Traditional & Temple"
+      ],
+      "imgs": [
+        [
+          "/images/products/kasi-malai-necklace-and-earrings-earrings-2.jpg",
+          "Earrings"
+        ]
+      ],
+      "imgLabel": "Necklace"
+    },
+    {
+      "id": "peacock-full-ear-cuffs",
+      "name": "Peacock Full Ear Cuffs",
+      "cat": "Earrings",
+      "price": 749,
+      "mrp": 749,
+      "stock": 10,
+      "tags": "peacockjewellery earcuff fullearcuff peacockearcuff",
+      "isNew": true,
+      "best": false,
+      "desc": "Adorn your ears with this beautiful peacock-inspired full ear cuff, featuring intricate detailing, colourful stone accents, and elegant pearl drops. A statement piece that adds a traditional and regal charm to your look. coimbatore",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-246004",
+      "img": "/images/products/peacock-full-ear-cuffs.jpg",
+      "igId": "18109958369246004",
+      "ig": "https://www.instagram.com/reel/DfwfjlBxcjr/",
+      "posted": "2026-11-15",
+      "styles": [
+        "Ear Cuffs & Climbers"
+      ]
+    },
+    {
+      "id": "dailywear-oxidised-jhumkas",
+      "name": "Dailywear Oxidised Jhumkas",
+      "cat": "Earrings",
+      "price": 149,
+      "mrp": 149,
+      "stock": 10,
+      "tags": "oxidisedjhumkas ethnicjewellery pearljhumkas",
+      "isNew": true,
+      "best": false,
+      "desc": "Beautiful oxidised jhumkas featuring intricate detailing, vibrant red and green accents, and delicate pearl drops. A perfect addition to your ethnic and festive looks.",
+      "vars": [],
+      "mat": "Oxidised silver-tone finish",
+      "sku": "BO-808705",
+      "img": "/images/products/dailywear-oxidised-jhumkas.jpg",
+      "igId": "18004722464808705",
+      "ig": "https://www.instagram.com/reel/DfroCBbRYB4/",
+      "posted": "2026-11-13",
+      "styles": [
+        "Jhumkas",
+        "Oxidised"
+      ]
+    },
+    {
+      "id": "white-heart-anti-tarnish-chain",
+      "name": "White Heart Anti-Tarnish Chain",
+      "cat": "Necklaces",
+      "price": 149,
+      "mrp": 149,
+      "stock": 10,
+      "tags": "heartnecklace antitarnishjewellery minimalnecklace",
+      "isNew": true,
+      "best": false,
+      "desc": "Keep it simple and charming with this beautiful heart pendant necklace featuring a delicate white stone set in a golden frame. A dainty piece that adds a sweet touch to your everyday look.",
+      "vars": [],
+      "mat": "Anti-tarnish finish",
+      "sku": "BO-640790",
+      "img": "/images/products/white-heart-anti-tarnish-chain.jpg",
+      "igId": "18065461685640790",
+      "ig": "https://www.instagram.com/reel/Dfj4ENQR5xg/",
+      "posted": "2026-11-10",
+      "styles": [
+        "Anti-Tarnish Chains"
+      ]
+    },
+    {
+      "id": "vintage-pearl-ear-cuffs",
+      "name": "Vintage Pearl Ear Cuffs",
+      "cat": "Earrings",
+      "price": 189,
+      "mrp": 189,
+      "stock": 10,
+      "tags": "earcuff bugagi pearldrop pearljewellery",
+      "isNew": true,
+      "best": false,
+      "desc": "Add a touch of elegance to your ear stack with this beautiful gold-tone ear cuff featuring intricate detailing and delicate pearl drops. A perfect blend of traditional charm and modern style. coimbatore",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-580312",
+      "img": "/images/products/vintage-pearl-ear-cuffs.jpg",
+      "igId": "18146789980580312",
+      "ig": "https://www.instagram.com/reel/Dfb658VxSvk/",
+      "posted": "2026-11-07",
+      "styles": [
+        "Ear Cuffs & Climbers"
+      ]
+    },
+    {
+      "id": "midnight-charm-necklace",
+      "name": "Midnight Charm Necklace",
+      "cat": "Necklaces",
+      "price": 199,
+      "mrp": 199,
+      "stock": 10,
+      "tags": "midnightcharm antitarnishjewellery minimalnecklace",
+      "isNew": true,
+      "best": false,
+      "desc": "Minimal, elegant & effortlessly stylish! Featuring delicate multicolour bead detailing and a beautiful black pendant, this necklace adds a subtle statement to your everyday look.",
+      "vars": [],
+      "mat": "Anti-tarnish finish",
+      "sku": "BO-957744",
+      "img": "/images/products/midnight-charm-necklace.jpg",
+      "igId": "18121056751957744",
+      "ig": "https://www.instagram.com/reel/DfZZud1Rjdy/",
+      "posted": "2026-11-06",
+      "styles": [
+        "Anti-Tarnish Chains"
+      ]
+    },
+    {
+      "id": "red-tulip-anti-tarnish-chain",
+      "name": "Red Tulip Anti-Tarnish Chain",
+      "cat": "Necklaces",
+      "price": 249,
+      "mrp": 249,
+      "stock": 10,
+      "tags": "tulipchain antitarnish minimaljewellery",
+      "isNew": true,
+      "best": false,
+      "desc": "Add a delicate floral touch to your everyday style with this beautiful tulip pendant necklace. Featuring a tiny red tulip with elegant green leaf details and a dainty gold-tone chain, this minimal piece is perfect for adding a subtle charm to any outfit.",
+      "vars": [],
+      "mat": "Anti-tarnish finish",
+      "sku": "BO-890998",
+      "img": "/images/products/red-tulip-anti-tarnish-chain.jpg",
+      "igId": "18038131871890998",
+      "ig": "https://www.instagram.com/reel/DfWuGdaotbZ/",
+      "posted": "2026-11-05",
+      "styles": [
+        "Anti-Tarnish Chains"
+      ]
+    },
+    {
+      "id": "antique-floral-jhumkas",
+      "name": "Antique Floral Jhumkas",
+      "cat": "Earrings",
+      "price": 199,
+      "mrp": 199,
+      "stock": 10,
+      "tags": "antiquejhumkas antiquejewellery jhumkaearrings",
+      "isNew": true,
+      "best": false,
+      "desc": "Make a statement with these gorgeous antique jhumkas! Featuring intricate traditional detailing, beautiful multicoloured floral stones, and delicate pearl drops, these earrings are perfect for elevating your ethnic and festive looks.",
+      "vars": [],
+      "mat": "Antique gold-tone finish",
+      "sku": "BO-834801",
+      "img": "/images/products/antique-floral-jhumkas.jpg",
+      "igId": "17998203116834801",
+      "ig": "https://www.instagram.com/reel/DfR_DpAzXZH/",
+      "posted": "2026-11-03",
+      "styles": [
+        "Jhumkas",
+        "Antique"
+      ]
+    },
+    {
+      "id": "oxidised-turquoise-jhumkas",
+      "name": "Oxidised Turquoise Jhumkas",
+      "cat": "Earrings",
+      "price": 199,
+      "mrp": 199,
+      "stock": 10,
+      "tags": "oxidisedjhumkas oxidisedearrings jhumkalove",
+      "isNew": true,
+      "best": false,
+      "desc": "Add a touch of ethnic elegance to your jewellery collection with these gorgeous oxidised jhumkas! Featuring intricate traditional detailing, beautiful turquoise blue stones, and delicate pearl drops, these earrings are perfect for elevating your ethnic looks. From festive occasions to everyday ethnic styling, these beauties are a must-have for every jewellery lover!",
+      "vars": [],
+      "mat": "Oxidised silver-tone finish",
+      "sku": "BO-864040",
+      "img": "/images/products/oxidised-turquoise-jhumkas.jpg",
+      "igId": "18027157910864040",
+      "ig": "https://www.instagram.com/reel/DfPb3GgTGpe/",
+      "posted": "2026-11-02",
+      "styles": [
+        "Jhumkas",
+        "Oxidised"
+      ]
+    },
+    {
+      "id": "moon-bugadi",
+      "name": "Moon Bugadi",
+      "cat": "Earrings",
+      "price": 199,
+      "mrp": 199,
+      "stock": 10,
+      "tags": "moonbugadi bugadiearrings bugadi",
+      "isNew": false,
+      "best": false,
+      "desc": "Complete your ethnic look with these beautiful Moon Bugadi earrings! Featuring a delicate crescent-shaped design, sparkling pink stone detailing, and elegant pearl drops, these earrings add a graceful traditional touch to your style.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-528600",
+      "img": "/images/products/moon-bugadi.jpg",
+      "igId": "18148482781528600",
+      "ig": "https://www.instagram.com/reel/DfMaDGJxRSZ/",
+      "posted": "2026-11-01",
+      "styles": [
+        "Bugadi"
+      ]
+    },
+    {
+      "id": "star-bugadi",
+      "name": "Star Bugadi",
+      "cat": "Earrings",
+      "price": 199,
+      "mrp": 199,
+      "stock": 10,
+      "tags": "bugadi bugadiearrings pearldrops",
+      "isNew": false,
+      "best": false,
+      "desc": "Add a beautiful traditional touch to your look with these gorgeous Bugadi earrings! Featuring a vibrant pink floral design with green stone detailing and delicate pearl drops, these earrings are perfect for festive occasions and ethnic outfits.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-641363",
+      "img": "/images/products/star-bugadi.jpg",
+      "igId": "18104793014641363",
+      "ig": "https://www.instagram.com/reel/DfJ2LvKzKMP/",
+      "posted": "2026-10-31",
+      "styles": [
+        "Bugadi"
+      ]
+    },
+    {
+      "id": "crystal-heart-anti-tarnish-chain",
+      "name": "Crystal Heart Anti-Tarnish Chain",
+      "cat": "Necklaces",
+      "price": 159,
+      "mrp": 159,
+      "stock": 10,
+      "tags": "heartnecklace everydaywear minimaljewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "Add a touch of love to your everyday style with this beautiful heart pendant necklace. Featuring a sparkling heart-shaped crystal in an elegant gold-tone frame, paired with a delicate chain, it's perfect for a simple yet classy look.",
+      "vars": [],
+      "mat": "Anti-tarnish finish",
+      "sku": "BO-145155",
+      "img": "/images/products/crystal-heart-anti-tarnish-chain.jpg",
+      "igId": "18447347437145155",
+      "ig": "https://www.instagram.com/reel/DfHpvRtz4RE/",
+      "posted": "2026-10-30",
+      "styles": [
+        "Anti-Tarnish Chains"
+      ]
+    },
+    {
+      "id": "square-crystal-anti-tarnish-chain",
+      "name": "Square Crystal Anti-Tarnish Chain",
+      "cat": "Necklaces",
+      "price": 159,
+      "mrp": 159,
+      "stock": 10,
+      "tags": "antitarnishchain dailywearchain minimaljewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "Add a touch of elegance to your everyday look with this beautiful geometric pendant necklace. Featuring a stunning square-cut crystal-style stone in a gold-tone frame, paired with a sleek chain, it's the perfect accessory for a minimal and classy look. Anti-Tarnish Chain # coimbatore",
+      "vars": [],
+      "mat": "Anti-tarnish finish",
+      "sku": "BO-865928",
+      "img": "/images/products/square-crystal-anti-tarnish-chain.jpg",
+      "igId": "18026610416865928",
+      "ig": "https://www.instagram.com/reel/DfFG-72z3xK/",
+      "posted": "2026-10-29",
+      "styles": [
+        "Anti-Tarnish Chains"
+      ]
+    },
+    {
+      "id": "leaf-ear-climbers",
+      "name": "Leaf Ear Climbers",
+      "cat": "Earrings",
+      "price": 259,
+      "mrp": 259,
+      "stock": 10,
+      "tags": "earclimbers earcuffs minimaljewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "Give your ears a touch of sparkle with these gorgeous gold-tone ear climbers! Featuring a delicate leaf-like design adorned with shimmering stones, these beauties create an elegant, elongated look that's perfect for both everyday wear and special occasions. Minimal, classy, and effortlessly chic — your jewellery collection deserves these!",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-269201",
+      "img": "/images/products/leaf-ear-climbers.jpg",
+      "igId": "18353529304269201",
+      "ig": "https://www.instagram.com/reel/DfCTSlsxv7o/",
+      "posted": "2026-10-28",
+      "styles": [
+        "Ear Cuffs & Climbers"
+      ]
+    },
+    {
+      "id": "lotus-bugadi",
+      "name": "Lotus Bugadi",
+      "cat": "Earrings",
+      "price": 179,
+      "mrp": 179,
+      "stock": 10,
+      "tags": "lotusbugadi bugadi traditionaljewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "Add a graceful traditional touch to your look with these beautiful lotus-inspired bugadi earrings! Featuring a stunning green centre stone, pink petal details, elegant gold-tone finishing, and delicate pearl drops, these earrings are perfect for adding a pop of colour to your ethnic outfits. Simple, elegant, and effortlessly beautiful!",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-424541",
+      "img": "/images/products/lotus-bugadi.jpg",
+      "igId": "18096840110424541",
+      "ig": "https://www.instagram.com/reel/De_3nR1TItr/",
+      "posted": "2026-10-27",
+      "styles": [
+        "Bugadi"
+      ]
+    },
+    {
+      "id": "knot-anti-tarnish-chain",
+      "name": "Knot Anti-Tarnish Chain",
+      "cat": "Necklaces",
+      "price": 159,
+      "mrp": 159,
+      "stock": 10,
+      "tags": "knotnecklace antitarnishchain minimalnecklace",
+      "isNew": false,
+      "best": false,
+      "desc": "Keep it minimal yet meaningful with this elegant knot anti-tarnish chain! Featuring a delicate gold-tone chain with a beautiful knot pendant, this dainty piece symbolizes connection, love, and everlasting bonds. Its simple yet classy design makes it perfect for everyday wear, layering, or gifting someone special.",
+      "vars": [],
+      "mat": "Anti-tarnish finish",
+      "sku": "BO-601833",
+      "img": "/images/products/knot-anti-tarnish-chain.jpg",
+      "igId": "17874075756601833",
+      "ig": "https://www.instagram.com/reel/De9Ty-1z6LH/",
+      "posted": "2026-10-26",
+      "styles": [
+        "Anti-Tarnish Chains"
+      ]
+    },
+    {
+      "id": "oxidised-teardrop-earrings",
+      "name": "Oxidised Teardrop Earrings",
+      "cat": "Earrings",
+      "price": 149,
+      "mrp": 149,
+      "stock": 10,
+      "tags": "oxidisedearrings ethnicearrings traditionaljewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "A little sparkle, a little tradition. These oxidised silver-tone earrings feature a beautiful teardrop stone, delicate fan-shaped detailing, and a cluster of shimmering stones that catch the light beautifully. A lovely statement piece to pair with your favourite kurtas and ethnic outfits.",
+      "vars": [],
+      "mat": "Oxidised silver-tone finish",
+      "sku": "BO-004089",
+      "img": "/images/products/oxidised-teardrop-earrings.jpg",
+      "igId": "18011179653004089",
+      "ig": "https://www.instagram.com/reel/De66r9oz1Fj/",
+      "posted": "2026-10-25",
+      "styles": [
+        "Drops & Danglers",
+        "Oxidised"
+      ]
+    },
+    {
+      "id": "everyday-antique-jhumkas",
+      "name": "Everyday Antique Jhumkas",
+      "cat": "Earrings",
+      "price": 149,
+      "mrp": 149,
+      "stock": 10,
+      "tags": "jhumkaearrings ethnicearrings everydayjewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "Another day, another jhumka to fall in love with. A little traditional charm for your everyday wardrobe. These jhumkas are a lovely finishing touch for your favourite kurtas, sarees, and everything in between.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-057207",
+      "img": "/images/products/everyday-antique-jhumkas.jpg",
+      "igId": "17951245167057207",
+      "ig": "https://www.instagram.com/reel/De3QQxCTr2O/",
+      "posted": "2026-10-24",
+      "styles": [
+        "Jhumkas",
+        "Antique"
+      ]
+    },
+    {
+      "id": "oxidised-peacock-earrings",
+      "name": "Oxidised Peacock Earrings",
+      "cat": "Earrings",
+      "price": 149,
+      "mrp": 149,
+      "stock": 10,
+      "tags": "peacockearrings oxidisedjewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "A little tradition, a little colour, and a whole lot of charm. These oxidised silver-tone peacock earrings bring together intricate detailing, colourful stone accents, and delicate pearl drops. A lovely addition to your ethnic wardrobe, whether you’re dressing up a simple kurta or completing a festive look.",
+      "vars": [],
+      "mat": "Oxidised silver-tone finish",
+      "sku": "BO-008325",
+      "img": "/images/products/oxidised-peacock-earrings.jpg",
+      "igId": "18001720698008325",
+      "ig": "https://www.instagram.com/reel/De1osXszGMw/",
+      "posted": "2026-10-23",
+      "styles": [
+        "Oxidised"
+      ]
+    },
+    {
+      "id": "korean-flower-butterfly-earrings",
+      "name": "Korean Earrings – Flower or Butterfly",
+      "cat": "Earrings",
+      "price": 99,
+      "mrp": 99,
+      "stock": 10,
+      "tags": "koreanearrings koreanfashion butterflyearrings",
+      "isNew": false,
+      "best": false,
+      "desc": "₹99 for each pair – choose the white flower or the pink butterfly design, and tell us which one when you order. Add a touch of Korean-inspired cuteness to your everyday style! Each design comes with a pearl accent for a soft, feminine, and trendy K-fashion vibe. Perfect for everyday wear, casual outings, or adding a little extra cuteness to your outfit.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-224512",
+      "img": "/images/products/korean-flower-butterfly-earrings.jpg",
+      "igId": "17965304073224512",
+      "ig": "https://www.instagram.com/reel/Dex7BaozeCc/",
+      "posted": "2026-10-22",
+      "styles": [
+        "Studs, Hoops & Minimal"
+      ]
+    },
+    {
+      "id": "leaf-ear-cuffs",
+      "name": "Leaf Ear Cuffs",
+      "cat": "Earrings",
+      "price": 249,
+      "mrp": 249,
+      "stock": 10,
+      "tags": "earcuff leafearcuffs simpleearcuffs minimaljewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "Elevate your everyday look with this gorgeous golden leaf ear cuff! Featuring a delicate leafy design adorned with sparkling stones, this beauty adds the perfect touch of elegance and sparkle to your ears. Perfect for everyday wear, casual outings, or a chic minimal look — because sometimes, the smallest details make the biggest difference! coimbatore",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-106267",
+      "img": "/images/products/leaf-ear-cuffs.jpg",
+      "igId": "18494526472106267",
+      "ig": "https://www.instagram.com/reel/DerMhN-xgCf/",
+      "posted": "2026-10-19",
+      "styles": [
+        "Ear Cuffs & Climbers"
+      ]
+    },
+    {
+      "id": "oxidised-maroon-stone-earrings",
+      "name": "Oxidised Maroon Stone Earrings",
+      "cat": "Earrings",
+      "price": 149,
+      "mrp": 149,
+      "stock": 10,
+      "tags": "oxidisedearrings oxidisedjewellery ethnicjwellery",
+      "isNew": false,
+      "best": false,
+      "desc": "Add a traditional charm to your look with these beautiful oxidised earrings! Featuring rich maroon stone tops, intricate floral patterns, and delicate pearl drops, these statement earrings are perfect for ethnic outfits, festive occasions, and special celebrations.",
+      "vars": [],
+      "mat": "Oxidised silver-tone finish",
+      "sku": "BO-806237",
+      "img": "/images/products/oxidised-maroon-stone-earrings.jpg",
+      "igId": "18117339256806237",
+      "ig": "https://www.instagram.com/reel/Den8ttYT82T/",
+      "posted": "2026-10-18",
+      "styles": [
+        "Oxidised"
+      ]
+    },
+    {
+      "id": "lakshmi-antique-jhumkas-black-red",
+      "name": "Lakshmi Antique Jhumkas – Black & Red",
+      "cat": "Earrings",
+      "price": 199,
+      "mrp": 199,
+      "stock": 10,
+      "tags": "jhumkas antiquejhumkas traditionaljewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "Beautiful antique-finish jhumkas feature an intricately detailed traditional design, with a temple-inspired motif, and a delicate row of black beads at the bottom. A stunning pair to elevate your festive and traditional looks.",
+      "vars": [],
+      "mat": "Antique gold-tone finish",
+      "sku": "BO-884992",
+      "img": "/images/products/lakshmi-antique-jhumkas-black-red.jpg",
+      "igId": "18112450066884992",
+      "ig": "https://www.instagram.com/reel/DemHRRnxAAw/",
+      "posted": "2026-10-17",
+      "styles": [
+        "Jhumkas",
+        "Antique"
+      ]
+    },
+    {
+      "id": "minimalist-dailywear-earrings",
+      "name": "Minimalist Dailywear Earrings",
+      "cat": "Earrings",
+      "price": 179,
+      "mrp": 179,
+      "stock": 10,
+      "tags": "minimalistearrings dailywearearrings studearrings swanearrings",
+      "isNew": false,
+      "best": false,
+      "desc": "Add a touch of elegance to your everyday style with these gorgeous minimalist earrings! From chic golden hoops to stylish geometric studs and adorable sparkling swan earrings, there's a perfect pair for every mood and occasion. Simple, classy, and effortlessly beautiful — your everyday jewellery collection deserves these little beauties!",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-740335",
+      "img": "/images/products/minimalist-dailywear-earrings.jpg",
+      "igId": "18074017820740335",
+      "ig": "https://www.instagram.com/reel/DejYsagx7PY/",
+      "posted": "2026-10-16",
+      "styles": [
+        "Studs, Hoops & Minimal"
+      ]
+    },
+    {
+      "id": "teddy-pendant-chain",
+      "name": "Teddy Pendant Chain",
+      "cat": "Necklaces",
+      "price": 159,
+      "mrp": 159,
+      "stock": 10,
+      "tags": "teddybearnecklace cutenecklace antitarnishjewellery minimaljewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "Add a playful touch to your everyday style with this adorable teddy bear pendant necklace! Featuring a cute golden teddy design and a sleek gold-tone chain, it's the perfect little accessory for anyone who loves cute and trendy jewellery.",
+      "vars": [],
+      "mat": "Anti-tarnish finish",
+      "sku": "BO-458828",
+      "img": "/images/products/teddy-pendant-chain.jpg",
+      "igId": "17890925274458828",
+      "ig": "https://www.instagram.com/reel/Def-Ho4zaQo/",
+      "posted": "2026-10-15",
+      "styles": [
+        "Anti-Tarnish Chains"
+      ]
+    },
+    {
+      "id": "black-gold-jhumkas",
+      "name": "Black & Gold Jhumkas",
+      "cat": "Earrings",
+      "price": 99,
+      "mrp": 99,
+      "stock": 10,
+      "tags": "jhumkas jhumkaearrings traditionaljewellery statementearrings",
+      "isNew": false,
+      "best": false,
+      "desc": "A beautiful variety of Jhumkas in black and gold! These elegant jhumka earrings feature intricate traditional detailing, black bead embellishments, and a stunning antique-gold finish. Perfect for adding a touch of traditional charm to your ethnic and festive looks.",
+      "vars": [],
+      "mat": "Antique gold-tone finish",
+      "sku": "BO-385814",
+      "img": "/images/products/black-gold-jhumkas.jpg",
+      "igId": "17936365089385814",
+      "ig": "https://www.instagram.com/reel/DedWxl2zscH/",
+      "posted": "2026-10-14",
+      "styles": [
+        "Jhumkas",
+        "Antique"
+      ]
+    },
+    {
+      "id": "rose-anti-tarnish-chain",
+      "name": "Rose Anti-Tarnish Chain",
+      "cat": "Necklaces",
+      "price": 219,
+      "mrp": 219,
+      "stock": 10,
+      "tags": "rosenecklace antitarnishjewellery everydayjewellery minimaljewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "Add a touch of floral elegance to your everyday style with this beautiful rose pendant necklace. Featuring a delicate golden rose with elegant leaf details, this piece is perfect for adding a subtle charm to any outfit.",
+      "vars": [],
+      "mat": "Anti-tarnish finish",
+      "sku": "BO-379312",
+      "img": "/images/products/rose-anti-tarnish-chain.jpg",
+      "igId": "17938653345379312",
+      "ig": "https://www.instagram.com/reel/DeZ6d_OTaaC/",
+      "posted": "2026-10-13",
+      "styles": [
+        "Anti-Tarnish Chains"
+      ]
+    },
+    {
+      "id": "rainbow-anti-tarnish-chain",
+      "name": "Rainbow Anti-Tarnish Chain",
+      "cat": "Necklaces",
+      "price": 249,
+      "mrp": 249,
+      "stock": 10,
+      "tags": "rainbownecklace cutenecklace antitarnishjewellery fashionjewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "Add a pop of colour to your everyday style with this adorable rainbow pendant necklace! Featuring a colourful rainbow design with sparkling cloud details and an elegant gold-tone chain, this dainty piece brings a touch of magic and charm to any outfit. Perfect for everyday wear or gifting someone special!",
+      "vars": [],
+      "mat": "Anti-tarnish finish",
+      "sku": "BO-949906",
+      "img": "/images/products/rainbow-anti-tarnish-chain.jpg",
+      "igId": "18106539931949906",
+      "ig": "https://www.instagram.com/reel/DeZJ6VAR8nZ/",
+      "posted": "2026-10-12",
+      "styles": [
+        "Anti-Tarnish Chains"
+      ]
+    },
+    {
+      "id": "oxidised-crescent-moon-chandbalis",
+      "name": "Oxidised Crescent Moon Chandbalis",
+      "cat": "Earrings",
+      "price": 219,
+      "mrp": 219,
+      "stock": 10,
+      "tags": "chandbali oxidisedjewellery antiqueearrings ethnicjewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "Elevate your ethnic look with these stunning antique-finish chandbali earrings! Featuring intricate oxidised detailing, a beautiful crescent-moon design, and delicate pearl drops, these statement earrings blend traditional charm with timeless elegance. Perfect for festive occasions, weddings, and pairing with your favourite ethnic outfits.",
+      "vars": [],
+      "mat": "Oxidised silver-tone finish, Antique gold-tone finish",
+      "sku": "BO-479564",
+      "img": "/images/products/oxidised-crescent-moon-chandbalis.jpg",
+      "igId": "18153401896479564",
+      "ig": "https://www.instagram.com/reel/DeV7QG8zXfS/",
+      "posted": "2026-10-11",
+      "styles": [
+        "Oxidised",
+        "Antique"
+      ]
+    },
+    {
+      "id": "labubu-pendant-chain",
+      "name": "Labubu Pendant Chain",
+      "cat": "Necklaces",
+      "price": 199,
+      "mrp": 199,
+      "stock": 10,
+      "tags": "labubu labubutrend labubunecklace antitarnishjewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "Obsessed with the Labubu? Bring the cuteness to your everyday style with this adorable Labubu pendant necklace! Featuring the iconic playful character in a cute blue-and-white design with gold-tone detailing, it's the perfect little accessory for every Labubu lover. Trendy, quirky, and oh-so-cute — your everyday look deserves this little charm!",
+      "vars": [],
+      "mat": "Anti-tarnish finish",
+      "sku": "BO-896887",
+      "img": "/images/products/labubu-pendant-chain.jpg",
+      "igId": "18031618562896887",
+      "ig": "https://www.instagram.com/reel/DeTOXXxT7uu/",
+      "posted": "2026-10-10",
+      "styles": [
+        "Anti-Tarnish Chains"
+      ]
+    },
+    {
+      "id": "green-flower-pendant-chain",
+      "name": "Green Flower Pendant Chain",
+      "cat": "Necklaces",
+      "price": 249,
+      "mrp": 249,
+      "stock": 10,
+      "tags": "antitarnishjewellery minimaljewellery everydayjewellery fashionjewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "Add a fresh touch to your everyday style with this beautiful floral pendant necklace. Featuring a vibrant green flower with delicate gold-tone detailing, this dainty piece brings a hint of nature-inspired elegance to your look.",
+      "vars": [],
+      "mat": "Anti-tarnish finish",
+      "sku": "BO-217298",
+      "img": "/images/products/green-flower-pendant-chain.jpg",
+      "igId": "17961811788217298",
+      "ig": "https://www.instagram.com/reel/DeQqRsyzyGS/",
+      "posted": "2026-10-09",
+      "styles": [
+        "Anti-Tarnish Chains"
+      ]
+    },
+    {
+      "id": "oxidised-geometric-pearl-earrings",
+      "name": "Oxidised Geometric Pearl Earrings",
+      "cat": "Earrings",
+      "price": 150,
+      "mrp": 150,
+      "stock": 10,
+      "tags": "oxidisedearrings silverearrings ethnicjewellerycollection",
+      "isNew": false,
+      "best": false,
+      "desc": "A little vintage charm, a little everyday elegance. These oxidised silver-tone earrings feature geometric stone detailing, a deep-toned rectangular centrepiece, and delicate pearl drops. A beautiful choice for adding a traditional touch to your everyday outfits.",
+      "vars": [],
+      "mat": "Oxidised silver-tone finish",
+      "sku": "BO-088856",
+      "img": "/images/products/oxidised-geometric-pearl-earrings.jpg",
+      "igId": "18412031173088856",
+      "ig": "https://www.instagram.com/reel/DeOMPLazSQA/",
+      "posted": "2026-10-08",
+      "styles": [
+        "Oxidised"
+      ]
+    },
+    {
+      "id": "pink-tulip-anti-tarnish-chain",
+      "name": "Pink Tulip Anti-Tarnish Chain",
+      "cat": "Necklaces",
+      "price": 239,
+      "mrp": 239,
+      "stock": 10,
+      "tags": "tulip antitarnishjewellery minimaljewellery fashionjewellery everydayjewelry",
+      "isNew": false,
+      "best": false,
+      "desc": "A delicate gold-tone necklace featuring a beautiful pink tulip pendant with green leaf details, set in a soft oval design. Its minimal and feminine look makes it perfect for everyday wear, adding a subtle floral touch to any outfit.",
+      "vars": [],
+      "mat": "Anti-tarnish finish",
+      "sku": "BO-501945",
+      "img": "/images/products/pink-tulip-anti-tarnish-chain.jpg",
+      "igId": "17910484677501945",
+      "ig": "https://www.instagram.com/reel/DeLbQzFztL6/",
+      "posted": "2026-10-07",
+      "styles": [
+        "Anti-Tarnish Chains"
+      ]
+    },
+    {
+      "id": "bow-pendant-necklace",
+      "name": "Bow Pendant Necklace",
+      "cat": "Necklaces",
+      "price": 249,
+      "mrp": 249,
+      "stock": 10,
+      "tags": "bownecklace antitarnishjewellery minimaljewellery everydaystyle",
+      "isNew": false,
+      "best": false,
+      "desc": "A delicate necklace featuring a beautiful bow-shaped pendant with a pearl-like centre and elegant hanging details. Its simple design makes it perfect for adding a subtle touch of charm to your everyday look.",
+      "vars": [],
+      "mat": "Anti-tarnish finish",
+      "sku": "BO-245741",
+      "img": "/images/products/bow-pendant-necklace.jpg",
+      "igId": "18089508788245741",
+      "ig": "https://www.instagram.com/reel/DeJG2gHTJez/",
+      "posted": "2026-10-06",
+      "styles": [
+        "Anti-Tarnish Chains"
+      ]
+    },
+    {
+      "id": "oxidised-floral-pearl-earrings",
+      "name": "Oxidised Floral Pearl Earrings",
+      "cat": "Earrings",
+      "price": 189,
+      "mrp": 189,
+      "stock": 10,
+      "tags": "oxidisedearrings oxidisedjewellery oxidisedjhumkas",
+      "isNew": false,
+      "best": false,
+      "desc": "A beautiful pair of oxidised silver earrings featuring intricate floral detailing, a unique layered design, and delicate white pearl drops. The detailed craftsmanship and elegant finish make these a perfect choice for adding a traditional touch to your festive and ethnic looks.",
+      "vars": [],
+      "mat": "Oxidised silver-tone finish",
+      "sku": "BO-448418",
+      "img": "/images/products/oxidised-floral-pearl-earrings.jpg",
+      "igId": "17918920395448418",
+      "ig": "https://www.instagram.com/reel/DeGYMUzzORt/",
+      "posted": "2026-10-05",
+      "styles": [
+        "Oxidised"
+      ]
+    },
+    {
+      "id": "white-enamel-bracelets",
+      "name": "White Enamel Bracelet",
+      "cat": "Bracelets",
+      "price": 199,
+      "mrp": 199,
+      "stock": 10,
+      "tags": "enamelbracelets floralbracelets braceletlove",
+      "isNew": false,
+      "best": false,
+      "desc": "₹199 for each bracelet – add 2 to your cart for a pair. A beautiful white bracelet featuring delicate floral and leaf details in soft green, red, and purple accents. The elegant gold-toned detailing adds a subtle traditional touch, making it perfect for everyday wear or festive occasions.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-095621",
+      "img": "/images/products/white-enamel-bracelets.jpg",
+      "igId": "18114820190095621",
+      "ig": "https://www.instagram.com/reel/DeDwaWFzktk/",
+      "posted": "2026-10-04"
+    },
+    {
+      "id": "statement-oxidised-earrings",
+      "name": "Statement Oxidised Earrings",
+      "cat": "Earrings",
+      "price": 249,
+      "mrp": 249,
+      "stock": 10,
+      "tags": "oxidisedjewellery oxidisedearrings statementearrings",
+      "isNew": false,
+      "best": false,
+      "desc": "A stunning pair of oxidised silver-tone earrings featuring intricate geometric and floral-inspired detailing, accented with colourful stones and delicate pearl drops. The layered design gives them a beautiful statement look, perfect for festive occasions and traditional outfits.",
+      "vars": [],
+      "mat": "Oxidised silver-tone finish",
+      "sku": "BO-888644",
+      "img": "/images/products/statement-oxidised-earrings.jpg",
+      "igId": "18127458190888644",
+      "ig": "https://www.instagram.com/reel/DeBGzXLzRzA/",
+      "posted": "2026-10-03",
+      "styles": [
+        "Statement",
+        "Oxidised"
+      ]
+    },
+    {
+      "id": "antique-black-drop-earrings",
+      "name": "Antique Black Drop Earrings",
+      "cat": "Earrings",
+      "price": 249,
+      "mrp": 249,
+      "stock": 10,
+      "tags": "antiqueearrings dropsearrings antiquejewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "Beautiful antique-finish drop earrings featuring a stunning combination of black teardrop stones, sparkling accents, and delicate pearl hangings. The intricate traditional design gives these earrings a rich, elegant look—perfect for festive occasions, ethnic outfits, and special gatherings.",
+      "vars": [],
+      "mat": "Antique gold-tone finish",
+      "sku": "BO-075150",
+      "img": "/images/products/antique-black-drop-earrings.jpg",
+      "igId": "18118786829075150",
+      "ig": "https://www.instagram.com/reel/Dd5d2klTgQg/",
+      "posted": "2026-09-30",
+      "styles": [
+        "Drops & Danglers",
+        "Antique"
+      ]
+    },
+    {
+      "id": "lakshmi-antique-jhumkas",
+      "name": "Lakshmi Antique Jhumkas",
+      "cat": "Earrings",
+      "price": 199,
+      "mrp": 199,
+      "stock": 10,
+      "tags": "jhumkas antiquejhumkas traditionaljewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "Beautiful antique-finish jhumkas feature an intricately detailed traditional design, with a temple-inspired motif, and a delicate row of black beads at the bottom. A stunning pair to elevate your festive and traditional looks.",
+      "vars": [],
+      "mat": "Antique gold-tone finish",
+      "sku": "BO-033415",
+      "img": "/images/products/lakshmi-antique-jhumkas.jpg",
+      "igId": "18631138699033415",
+      "ig": "https://www.instagram.com/reel/Dd24nsMzgNF/",
+      "posted": "2026-09-29",
+      "styles": [
+        "Jhumkas",
+        "Antique"
+      ]
+    },
+    {
+      "id": "peacock-invisible-chain",
+      "name": "Peacock Invisible Chain",
+      "cat": "Necklaces",
+      "price": 220,
+      "mrp": 220,
+      "stock": 10,
+      "tags": "invisiblechain peacockjewelry everydayjewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "A delicate Invisible Chain featuring a beautifully detailed peacock-inspired pendant, with intricate peacock motifs, pink stone accents, and elegant black bead detailing. The traditional design adds a graceful and eye-catching touch to any ethnic look.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-611400",
+      "img": "/images/products/peacock-invisible-chain.jpg",
+      "igId": "17891827038611400",
+      "ig": "https://www.instagram.com/reel/Dd0buBATH2y/",
+      "posted": "2026-09-28",
+      "styles": [
+        "Invisible Chains",
+        "Traditional & Temple"
+      ]
+    },
+    {
+      "id": "double-layer-invisible-chain",
+      "name": "Double Layer Invisible Chain",
+      "cat": "Necklaces",
+      "price": 269,
+      "mrp": 269,
+      "stock": 10,
+      "tags": "invisiblechain doublelayernecklace everydayjewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "A beautiful double-layer Invisible Chain featuring delicate gold-tone detailing, a pretty floral motif on the upper layer, and a statement pendant on the lower layer with a pink centre stone, pink beads, and delicate pearl drops. A graceful design that adds an elegant touch to both traditional and festive looks.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-195798",
+      "img": "/images/products/double-layer-invisible-chain.jpg",
+      "igId": "18102464069195798",
+      "ig": "https://www.instagram.com/reel/DdxybeJT72C/",
+      "posted": "2026-09-27",
+      "styles": [
+        "Invisible Chains",
+        "Layered",
+        "Traditional & Temple"
+      ]
+    },
+    {
+      "id": "ruby-charm-invisible-chain",
+      "name": "Ruby Charm Invisible Chain",
+      "cat": "Necklaces",
+      "price": 189,
+      "mrp": 189,
+      "stock": 10,
+      "tags": "invisiblechain rubyjewelry everydayjewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "Invisible Chain with Ruby Charm. A beautiful Invisible Chain featuring an intricate traditional pendant with a ruby centre, delicate pearl drops, and ruby-red bead detailing. A simple yet elegant piece that adds a graceful touch to any look.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-048254",
+      "img": "/images/products/ruby-charm-invisible-chain.jpg",
+      "igId": "18632066386048254",
+      "ig": "https://www.instagram.com/reel/DdvLNpyzrLR/",
+      "posted": "2026-09-26",
+      "styles": [
+        "Invisible Chains",
+        "Traditional & Temple"
+      ]
+    },
+    {
+      "id": "antique-red-bead-jhumkas",
+      "name": "Antique Red Bead Jhumkas",
+      "cat": "Earrings",
+      "price": 199,
+      "mrp": 199,
+      "stock": 10,
+      "tags": "jhumkas antiquejhumkas traditionaljewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "Beautiful antique-finish jhumkas feature an intricately detailed traditional design, with a temple-inspired motif, vibrant red bead accents, and a delicate row of red beads at the bottom. A stunning pair to elevate your festive and traditional looks.",
+      "vars": [],
+      "mat": "Antique gold-tone finish",
+      "sku": "BO-540981",
+      "img": "/images/products/antique-red-bead-jhumkas.jpg",
+      "igId": "17909215923540981",
+      "ig": "https://www.instagram.com/reel/Ddsq12MzOxd/",
+      "posted": "2026-09-25",
+      "styles": [
+        "Jhumkas",
+        "Antique"
+      ]
+    },
+    {
+      "id": "ruby-elegance-invisible-chain",
+      "name": "Ruby Elegance Invisible Chain",
+      "cat": "Necklaces",
+      "price": 249,
+      "mrp": 249,
+      "stock": 10,
+      "tags": "invisiblechain traditionaljewellery everydayjewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "A touch of Ruby Elegance. A delicate Invisible Chain featuring a stunning ruby-red centre pendant, surrounded by intricate gold detailing, sparkling accents, and beautiful pearl and red bead drops. A graceful statement piece that blends traditional charm with a delicate, elegant look. Invisible Chain",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-900539",
+      "img": "/images/products/ruby-elegance-invisible-chain.jpg",
+      "igId": "18028336835900539",
+      "ig": "https://www.instagram.com/reel/DdqAB5HzCSo/",
+      "posted": "2026-09-24",
+      "styles": [
+        "Invisible Chains",
+        "Traditional & Temple"
+      ]
+    },
+    {
+      "id": "earrings-7-pairs",
+      "name": "Earrings – 7 Pairs",
+      "cat": "Earrings",
+      "price": 299,
+      "mrp": 299,
+      "stock": 10,
+      "tags": "earringcollection everydayjewellery fashionjewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "A charming collection of 7 different earring designs, featuring delicate florals, bows, pearls, sparkling stones, and playful statement details. Perfect for mixing and matching your everyday looks or adding a little sparkle to special occasions.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-591460",
+      "img": "/images/products/earrings-7-pairs.jpg",
+      "igId": "17902971723591460",
+      "ig": "https://www.instagram.com/reel/DdnYhWzTp7I/",
+      "posted": "2026-09-23",
+      "styles": [
+        "Multi-pair Packs"
+      ]
+    },
+    {
+      "id": "ratna-set-red-green",
+      "name": "Ratna Set – Red & Green",
+      "cat": "Necklaces",
+      "price": 399,
+      "mrp": 399,
+      "stock": 10,
+      "tags": "everydayjewellery traditionaljewellery festivejewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "A beautiful red and green combination, adding a fresh touch of colour to its timeless traditional design.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-925734",
+      "img": "/images/products/ratna-set-red-green.jpg",
+      "igId": "18123170689925734",
+      "ig": "https://www.instagram.com/reel/Ddk67Q2ztPB/",
+      "posted": "2026-09-22",
+      "styles": [
+        "Sets with Earrings",
+        "Traditional & Temple"
+      ]
+    },
+    {
+      "id": "lotus-invisible-chain",
+      "name": "Lotus Invisible Chain",
+      "cat": "Necklaces",
+      "price": 189,
+      "mrp": 189,
+      "stock": 10,
+      "tags": "invisiblechain lotusjewellery everydayjewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "A delicate lotus-inspired Invisible Chain featuring a beautiful pink teardrop centre, intricate gold detailing, and delicate pearl and pink bead accents. A graceful piece that adds a soft, elegant touch to both traditional and contemporary looks. Invisible Chain",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-039122",
+      "img": "/images/products/lotus-invisible-chain.jpg",
+      "igId": "18112373972039122",
+      "ig": "https://www.instagram.com/reel/DdiVpluT3Iv/",
+      "posted": "2026-09-21",
+      "styles": [
+        "Invisible Chains",
+        "Traditional & Temple"
+      ]
+    },
+    {
+      "id": "swan-drop-earrings",
+      "name": "Swan Drop Earrings",
+      "cat": "Earrings",
+      "price": 199,
+      "mrp": 199,
+      "stock": 10,
+      "tags": "swanearrings dropearrings everydayjewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "Elegant swan-inspired earrings with delicate detailing and graceful chain drops. A beautiful design that adds a touch of charm and sophistication to both everyday and special-occasion looks.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-531649",
+      "img": "/images/products/swan-drop-earrings.jpg",
+      "igId": "17910565431531649",
+      "ig": "https://www.instagram.com/reel/DdfwIGMzwPH/",
+      "posted": "2026-09-20",
+      "styles": [
+        "Drops & Danglers"
+      ]
+    },
+    {
+      "id": "lord-venkatachalapathy-invisible-chain",
+      "name": "Lord Venkatachalapathy Invisible Chain",
+      "cat": "Necklaces",
+      "price": 249,
+      "mrp": 249,
+      "stock": 10,
+      "tags": "invisiblechain venkatachalapathy traditionaljewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "A delicate Invisible Chain featuring a beautifully detailed Lord Venkatachalapathy pendant, accented with pearls, ruby-red and green detailing, and intricate traditional craftsmanship. A graceful piece that blends divine charm with timeless elegance.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-082094",
+      "img": "/images/products/lord-venkatachalapathy-invisible-chain.jpg",
+      "igId": "18411269215082094",
+      "ig": "https://www.instagram.com/reel/DddF_iGTOyR/",
+      "posted": "2026-09-19",
+      "styles": [
+        "Invisible Chains",
+        "Traditional & Temple"
+      ]
+    },
+    {
+      "id": "green-teardrop-jhumkas",
+      "name": "Green Teardrop Jhumkas",
+      "cat": "Earrings",
+      "price": 199,
+      "mrp": 199,
+      "stock": 10,
+      "tags": "jhumkaearrings antiquejhumkas ethnicearrings",
+      "isNew": false,
+      "best": false,
+      "desc": "A classic jhumka with a touch of colour and elegance. Featuring a rich antique-gold finish, intricate floral detailing, a beautiful green teardrop accent, and delicate pearl drops — a timeless pair for your traditional looks. Antique Finish",
+      "vars": [],
+      "mat": "Antique gold-tone finish",
+      "sku": "BO-795413",
+      "img": "/images/products/green-teardrop-jhumkas.jpg",
+      "igId": "18114756460795413",
+      "ig": "https://www.instagram.com/reel/DdahwYcz9sn/",
+      "posted": "2026-09-18",
+      "styles": [
+        "Jhumkas",
+        "Antique"
+      ]
+    },
+    {
+      "id": "oxidised-black-bead-jhumkas",
+      "name": "Oxidised Black Bead Jhumkas",
+      "cat": "Earrings",
+      "price": 180,
+      "mrp": 180,
+      "stock": 10,
+      "tags": "oxidisedjhumka jhumkaearrings everydayjewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "Oxidised jhumka earrings with intricate detailing and tiny black bead accents, perfect for adding a touch of elegance to both ethnic and everyday looks.",
+      "vars": [],
+      "mat": "Oxidised silver-tone finish",
+      "sku": "BO-570620",
+      "img": "/images/products/oxidised-black-bead-jhumkas.jpg",
+      "igId": "18070012565570620",
+      "ig": "https://www.instagram.com/reel/DdX6GG6TEJV/",
+      "posted": "2026-09-17",
+      "styles": [
+        "Jhumkas",
+        "Oxidised"
+      ]
+    },
+    {
+      "id": "golden-leaf-dangle-earrings",
+      "name": "Golden Leaf Dangle Earrings",
+      "cat": "Earrings",
+      "price": 199,
+      "mrp": 199,
+      "stock": 10,
+      "tags": "antitarnishjewellery everydayjewellery minimalearrings",
+      "isNew": false,
+      "best": false,
+      "desc": "A delicate pair of golden leaf dangle earrings featuring intricately etched botanical details and a smooth, circular post top — a perfect touch of nature-inspired elegance for any outfit.",
+      "vars": [],
+      "mat": "Anti-tarnish finish",
+      "sku": "BO-944588",
+      "img": "/images/products/golden-leaf-dangle-earrings.jpg",
+      "igId": "18017237696944588",
+      "ig": "https://www.instagram.com/reel/DdVb0AVTqnE/",
+      "posted": "2026-09-16",
+      "styles": [
+        "Drops & Danglers",
+        "Anti-Tarnish"
+      ]
+    },
+    {
+      "id": "minimal-earrings-3-pairs",
+      "name": "Minimal Earrings – 3 Pairs",
+      "cat": "Earrings",
+      "price": 199,
+      "mrp": 199,
+      "stock": 10,
+      "tags": "antitarnishjewellery antitarnishearrings minimalearrings",
+      "isNew": false,
+      "best": false,
+      "desc": "A curated collection of three minimal earrings, each with its own unique design and finish, perfect for adding a little variety to your everyday jewellery collection.",
+      "vars": [],
+      "mat": "Anti-tarnish finish",
+      "sku": "BO-010128",
+      "img": "/images/products/minimal-earrings-3-pairs.jpg",
+      "igId": "18105364580010128",
+      "ig": "https://www.instagram.com/reel/DdTGQVsz8td/",
+      "posted": "2026-09-15",
+      "styles": [
+        "Studs, Hoops & Minimal",
+        "Multi-pair Packs",
+        "Anti-Tarnish"
+      ]
+    },
+    {
+      "id": "lord-venkatachalapathy-pendant-set",
+      "name": "Lord Venkatachalapathy Pendant Set",
+      "cat": "Necklaces",
+      "price": 670,
+      "mrp": 670,
+      "stock": 10,
+      "tags": "templejewellery traditionaljewellery antiquejewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "Featuring Lord Venkatachalapathy in an intricately detailed temple-inspired pendant, paired with matching traditional earrings. A beautiful piece for festive occasions, special moments, and those who love jewellery with a divine touch. Antique Finish",
+      "vars": [],
+      "mat": "Antique gold-tone finish",
+      "sku": "BO-069564",
+      "img": "/images/products/lord-venkatachalapathy-pendant-set.jpg",
+      "igId": "18590671012069564",
+      "ig": "https://www.instagram.com/reel/DdQUAa8TVPJ/",
+      "posted": "2026-09-14",
+      "styles": [
+        "Sets with Earrings",
+        "Traditional & Temple"
+      ],
+      "imgs": [
+        [
+          "/images/products/lord-venkatachalapathy-pendant-set-earrings.jpg",
+          "Earrings"
+        ]
+      ],
+      "imgLabel": "Necklace"
+    },
+    {
+      "id": "butterfly-pearl-chain",
+      "name": "Butterfly Pearl Chain",
+      "cat": "Necklaces",
+      "price": 180,
+      "mrp": 180,
+      "stock": 10,
+      "tags": "antitarnishjewellery butterflynecklace everydayjewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "A little butterfly, a touch of elegance. A delicate gold-tone chain featuring a cute white butterfly pendant finished with a pearl drop — perfect for adding a soft, elegant touch to your everyday look.",
+      "vars": [],
+      "mat": "Anti-tarnish finish",
+      "sku": "BO-866250",
+      "img": "/images/products/butterfly-pearl-chain.jpg",
+      "igId": "18110147182866250",
+      "ig": "https://www.instagram.com/reel/DdNwyJfTkE4/",
+      "posted": "2026-09-13",
+      "styles": [
+        "Anti-Tarnish Chains"
+      ]
+    },
+    {
+      "id": "intertwined-loop-earrings",
+      "name": "Intertwined Loop Earrings",
+      "cat": "Earrings",
+      "price": 199,
+      "mrp": 199,
+      "stock": 10,
+      "tags": "antitarnishjewellery minimalearrings everydayjewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "Featuring a unique intertwined loop design with a beautiful gold-tone finish, a minimal statement piece that adds a touch of elegance to any look. Anti-Tarnish | Made for everyday wear",
+      "vars": [],
+      "mat": "Anti-tarnish finish",
+      "sku": "BO-430984",
+      "img": "/images/products/intertwined-loop-earrings.jpg",
+      "igId": "18096258695430984",
+      "ig": "https://www.instagram.com/reel/DdLKBIkzhjR/",
+      "posted": "2026-09-12",
+      "styles": [
+        "Studs, Hoops & Minimal",
+        "Anti-Tarnish"
+      ]
+    },
+    {
+      "id": "ruby-antique-jhumkas",
+      "name": "Ruby Antique Jhumkas",
+      "cat": "Earrings",
+      "price": 149,
+      "mrp": 149,
+      "stock": 10,
+      "tags": "jhumkaearrings antiquejewellery earringsoftheday",
+      "isNew": false,
+      "best": false,
+      "desc": "Deep ruby stones, an antique-gold finish, and a row of pearl drops. A classic jhumka with just the right touch of colour.",
+      "vars": [],
+      "mat": "Antique gold-tone finish",
+      "sku": "BO-208580",
+      "img": "/images/products/ruby-antique-jhumkas.jpg",
+      "igId": "17959768638208580",
+      "ig": "https://www.instagram.com/reel/DdIevNeIzjo/",
+      "posted": "2026-09-11",
+      "styles": [
+        "Jhumkas",
+        "Antique"
+      ]
+    },
+    {
+      "id": "stud-hoop-butterfly-earrings-3-pairs",
+      "name": "Stud, Hoop & Butterfly Earrings – 3 Pairs",
+      "cat": "Earrings",
+      "price": 249,
+      "mrp": 249,
+      "stock": 10,
+      "tags": "stainlesssteeljewellery everydayearrings minimaljewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "Three pairs, three different moods. A classic stone stud, clean gold hoops, and playful butterfly studs, all in one set.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-152174",
+      "img": "/images/products/stud-hoop-butterfly-earrings-3-pairs.jpg",
+      "igId": "17967252822152174",
+      "ig": "https://www.instagram.com/reel/DdF-b4EzKng/",
+      "posted": "2026-09-10",
+      "styles": [
+        "Studs, Hoops & Minimal",
+        "Multi-pair Packs"
+      ]
+    },
+    {
+      "id": "silver-pearl-drop-earrings",
+      "name": "Silver Pearl Drop Earrings",
+      "cat": "Earrings",
+      "price": 149,
+      "mrp": 149,
+      "stock": 10,
+      "tags": "silverearrings everydayjewellery earr",
+      "isNew": false,
+      "best": false,
+      "desc": "A little silver, a little sparkle, finished with delicate pearl drops. An easy pair that works just as well with everyday looks as it does with something festive.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-788970",
+      "img": "/images/products/silver-pearl-drop-earrings.jpg",
+      "igId": "18126539119788970",
+      "ig": "https://www.instagram.com/reel/DdDbUL0zTmB/",
+      "posted": "2026-09-09",
+      "styles": [
+        "Drops & Danglers"
+      ]
+    },
+    {
+      "id": "antique-pearl-jhumkas",
+      "name": "Antique Pearl Jhumkas",
+      "cat": "Earrings",
+      "price": 149,
+      "mrp": 149,
+      "stock": 10,
+      "tags": "jhumkaearrings antiquejewellery everydayjewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "A simple antique-finish jhumka, finished with delicate pearl drops. Easy, understated, and made for everyday wear.",
+      "vars": [],
+      "mat": "Antique gold-tone finish",
+      "sku": "BO-448407",
+      "img": "/images/products/antique-pearl-jhumkas.jpg",
+      "igId": "18154947439448407",
+      "ig": "https://www.instagram.com/reel/DdAzywPzmsJ/",
+      "posted": "2026-09-08",
+      "styles": [
+        "Jhumkas",
+        "Antique"
+      ]
+    },
+    {
+      "id": "green-pearl-jhumkas",
+      "name": "Green Pearl Jhumkas",
+      "cat": "Earrings",
+      "price": 150,
+      "mrp": 150,
+      "stock": 10,
+      "tags": "jhumkaearrings greenjewellery southindianjewelry",
+      "isNew": false,
+      "best": false,
+      "desc": "A pop of green, a classic jhumka silhouette, and delicate pearl drops to finish it off.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-936604",
+      "img": "/images/products/green-pearl-jhumkas.jpg",
+      "igId": "18117398947936604",
+      "ig": "https://www.instagram.com/reel/Dc-MVmqT3SU/",
+      "posted": "2026-09-07",
+      "styles": [
+        "Jhumkas"
+      ]
+    },
+    {
+      "id": "vintage-silver-statement-earrings",
+      "name": "Vintage Silver Statement Earrings",
+      "cat": "Earrings",
+      "price": 150,
+      "mrp": 150,
+      "stock": 10,
+      "tags": "statementearrings contemporaryjewelry silverjewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "A little vintage charm in silver. Geometric detailing, a deep-toned centre and delicate pearl drops come together in these statement earrings. Easy to dress up, without feeling too elaborate.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-739953",
+      "img": "/images/products/vintage-silver-statement-earrings.jpg",
+      "igId": "18131189938739953",
+      "ig": "https://www.instagram.com/reel/Dc70MgrzuGL/",
+      "posted": "2026-09-06",
+      "styles": [
+        "Statement"
+      ]
+    },
+    {
+      "id": "infinity-chain",
+      "name": "Infinity Chain",
+      "cat": "Necklaces",
+      "price": 199,
+      "mrp": 199,
+      "stock": 10,
+      "tags": "infinitynecklace minimaljewellery imitationjewellery everydayjewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "A little infinity, made for everyday. Delicate and minimal, with a subtle row of stones adding just the right touch of sparkle. An easy piece to wear on its own or layer with your favourites.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-917046",
+      "img": "/images/products/infinity-chain.jpg",
+      "igId": "18022003082917046",
+      "ig": "https://www.instagram.com/reel/Dc5H12fTksJ/",
+      "posted": "2026-09-05"
+    },
+    {
+      "id": "double-layer-green-stone-necklace",
+      "name": "Double Layer Green Stone Necklace",
+      "cat": "Necklaces",
+      "price": 349,
+      "mrp": 349,
+      "stock": 10,
+      "tags": "imitationjewellery layerednecklace fashionjewellery everydayjewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "This double-layered necklace brings together delicate metallic accents with a striking green stone pendant at the centre. Two layers, one effortless look.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-042050",
+      "img": "/images/products/double-layer-green-stone-necklace.jpg",
+      "igId": "18110599352042050",
+      "ig": "https://www.instagram.com/reel/Dc2imHXzuKX/",
+      "posted": "2026-09-04",
+      "styles": [
+        "Layered"
+      ]
+    },
+    {
+      "id": "pearl-flower-chain",
+      "name": "Pearl Flower Chain",
+      "cat": "Necklaces",
+      "price": 180,
+      "mrp": 180,
+      "stock": 10,
+      "tags": "imitationjewellery fashionjewellery pearls jewellerylove",
+      "isNew": false,
+      "best": false,
+      "desc": "Lightweight, simple, and easy to pair with both everyday and festive looks. The tiny pearl flowers add just the right amount of charm without making it feel too heavy.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-895507",
+      "img": "/images/products/pearl-flower-chain.jpg",
+      "igId": "18028766462895507",
+      "ig": "https://www.instagram.com/reel/Dcz7PL1Tjmq/",
+      "posted": "2026-09-03"
+    },
+    {
+      "id": "double-chain-necklace",
+      "name": "Double Chain Necklace",
+      "cat": "Necklaces",
+      "price": 299,
+      "mrp": 299,
+      "stock": 10,
+      "tags": "layerednecklace doublechain minimaljewellery everydayjewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "Double Chain Necklace. Two chains. One statement. A layered look without the effort. Featuring two distinct chain styles in one piece, finished with a minimal pendant for an easy, contemporary look. Wear it on its own and let the layers do the talking.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-065186",
+      "img": "/images/products/double-chain-necklace.jpg",
+      "igId": "18096928391065186",
+      "ig": "https://www.instagram.com/reel/DcxYpadTbU0/",
+      "posted": "2026-09-02",
+      "styles": [
+        "Layered"
+      ]
+    },
+    {
+      "id": "idhayam-heart-pendant",
+      "name": "Idhayam Heart Pendant",
+      "cat": "Necklaces",
+      "price": 249,
+      "mrp": 249,
+      "stock": 10,
+      "tags": "antitarnishjewellery minimaljewellery heartpendant everydayjewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "Simple, minimal and made for everyday wear. Featuring a delicate heart design with an anti-tarnish finish, Idhayam is that little piece you can reach for every day. A small heart, a simple statement.",
+      "vars": [],
+      "mat": "Anti-tarnish finish",
+      "sku": "BO-183881",
+      "img": "/images/products/idhayam-heart-pendant.jpg",
+      "igId": "17924062809183881",
+      "ig": "https://www.instagram.com/reel/Dcu43gQz7kR/",
+      "posted": "2026-09-01",
+      "styles": [
+        "Anti-Tarnish Chains"
+      ]
+    },
+    {
+      "id": "traditional-hair-accessory",
+      "name": "Traditional Hair Accessory",
+      "cat": "Hair Accessories",
+      "price": 249,
+      "mrp": 249,
+      "stock": 10,
+      "tags": "jadaibillai imitationjewellery hairaccessories",
+      "isNew": false,
+      "best": false,
+      "desc": "Intricate detailing, delicate dangling elements and a rich traditional finish, all brought together in one beautiful hair accessory. A statement piece for when the finishing touches matter just as much as the rest of the look.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-168118",
+      "img": "/images/products/traditional-hair-accessory.jpg",
+      "igId": "18353028403168118",
+      "ig": "https://www.instagram.com/reel/DcsORhsz0NZ/",
+      "posted": "2026-08-31"
+    },
+    {
+      "id": "pearl-jadai-with-jhumka-drops",
+      "name": "Pearl Jadai with Jhumka Drops",
+      "cat": "Hair Accessories",
+      "price": 399,
+      "mrp": 399,
+      "stock": 10,
+      "tags": "southindianjewellery jadaibillai imitationjewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "A statement jadai hair accessory finished with a delicate pearl border and beautifully detailed jhumka drops. For the days when the hair accessory deserves just as much attention as the rest of the look.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-936901",
+      "img": "/images/products/pearl-jadai-with-jhumka-drops.jpg",
+      "igId": "17971942343936901",
+      "ig": "https://www.instagram.com/reel/DcpoHrBTCgm/",
+      "posted": "2026-08-30"
+    },
+    {
+      "id": "jadai-billai",
+      "name": "Jadai Billai",
+      "cat": "Hair Accessories",
+      "price": 399,
+      "mrp": 399,
+      "stock": 10,
+      "tags": "jadaibillai imitationjewellery southindianjewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "A beautifully detailed jadai billai featuring traditional motifs, colourful stones and delicate pearl drops. Made to add that little extra grandeur to your braid.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-722875",
+      "img": "/images/products/jadai-billai.jpg",
+      "igId": "18067041287722875",
+      "ig": "https://www.instagram.com/reel/DcnK289Ta9T/",
+      "posted": "2026-08-29"
+    },
+    {
+      "id": "peacock-jadai-billai",
+      "name": "Peacock Jadai Billai",
+      "cat": "Hair Accessories",
+      "price": 399,
+      "mrp": 399,
+      "stock": 10,
+      "tags": "jadaibillai hairaccessory imitationjewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "A statement Jadai Billai with intricate peacock detailing, colourful stone accents, and delicate jhumka-style danglers. Made to add that extra touch to a traditional braid.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-200809",
+      "img": "/images/products/peacock-jadai-billai.jpg",
+      "igId": "18099910721200809",
+      "ig": "https://www.instagram.com/reel/DckaGFnT6ME/",
+      "posted": "2026-08-28"
+    },
+    {
+      "id": "thamarai-collection-lotus-coin-set",
+      "name": "Thamarai Collection – Lotus Coin Set",
+      "cat": "Necklaces",
+      "price": 449,
+      "mrp": 449,
+      "stock": 10,
+      "tags": "imitationjewellery southindianjewellery lotusjewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "A new addition to the Thamarai Collection. Delicate lotus motifs flow across the necklace, paired with traditional coin detailing and matching earrings. A piece that brings together colour, craft, and familiar South Indian charm.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-907718",
+      "img": "/images/products/thamarai-collection-lotus-coin-set.jpg",
+      "igId": "18027385448907718",
+      "ig": "https://www.instagram.com/reel/Dch8CqEzblO/",
+      "posted": "2026-08-27",
+      "styles": [
+        "Sets with Earrings",
+        "Traditional & Temple"
+      ],
+      "imgs": [
+        [
+          "/images/products/thamarai-collection-lotus-coin-set-earrings.jpg",
+          "Earrings"
+        ]
+      ],
+      "imgLabel": "Necklace"
+    },
+    {
+      "id": "lakshmi-jhumka-hair-accessory",
+      "name": "Lakshmi Jhumka Hair Accessory",
+      "cat": "Hair Accessories",
+      "price": 599,
+      "mrp": 599,
+      "stock": 10,
+      "tags": "jadaibillai hairaccessories traditionaljewellery southindianjewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "A statement for the hair, with a touch of tradition. Intricately detailed with Lakshmi motifs, pearl accents and a beautiful hanging jhumka, this hair accessory brings a graceful finishing touch to traditional and festive hairstyles. Perfect for weddings, celebrations and festive occasions, especially when the details matter.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-575491",
+      "img": "/images/products/lakshmi-jhumka-hair-accessory.jpg",
+      "igId": "18101133068575491",
+      "ig": "https://www.instagram.com/reel/DcfZ0-jzI1n/",
+      "posted": "2026-08-26"
+    },
+    {
+      "id": "elephant-motif-necklace-set",
+      "name": "Elephant Motif Necklace Set",
+      "cat": "Necklaces",
+      "price": 499,
+      "mrp": 499,
+      "stock": 0,
+      "tags": "imitationjewellery southindianjewellery festivejewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "A beautifully detailed necklace set featuring a delicate row of elephant motifs running throughout the chain, accented with touches of red and green. Paired with matching earrings, the set brings together traditional detailing with an elegant, wearable silhouette. Perfect for festive days, family celebrations and adding a touch of tradition to your look.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-744225",
+      "img": "/images/products/elephant-motif-necklace-set.jpg",
+      "igId": "18062618183744225",
+      "ig": "https://www.instagram.com/reel/DccyCRwToh2/",
+      "posted": "2026-08-25",
+      "styles": [
+        "Sets with Earrings",
+        "Traditional & Temple"
+      ],
+      "imgs": [
+        [
+          "/images/products/elephant-motif-necklace-set-earrings.jpg",
+          "Earrings"
+        ]
+      ],
+      "imgLabel": "Necklace"
+    },
+    {
+      "id": "red-green-pendant-necklace-set",
+      "name": "Red & Green Pendant Necklace Set",
+      "cat": "Necklaces",
+      "price": 699,
+      "mrp": 699,
+      "stock": 10,
+      "tags": "imitationjewellery southindianjewellery festivejewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "A timeless combination of red, green and gold, brought together in an intricately detailed necklace and matching earrings. The statement pendant takes centre stage, while the coordinated earrings complete the look with the same rich detailing. Curated for festive occasions, celebrations and moments that call for a little grandeur.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-673155",
+      "img": "/images/products/red-green-pendant-necklace-set.jpg",
+      "igId": "18127275217673155",
+      "ig": "https://www.instagram.com/reel/DcaNhSkTyU1/",
+      "posted": "2026-08-24",
+      "styles": [
+        "Sets with Earrings"
+      ],
+      "imgs": [
+        [
+          "/images/products/red-green-pendant-necklace-set-earrings.jpg",
+          "Earrings"
+        ]
+      ],
+      "imgLabel": "Necklace"
+    },
+    {
+      "id": "little-jhumkas",
+      "name": "Little Jhumkas – 3 Designs",
+      "cat": "Earrings",
+      "price": 299,
+      "mrp": 299,
+      "stock": 10,
+      "tags": "imitationjewellery jhumka southindianjewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "₹299 for each pair – pick your favourite of the three designs shown, and tell us which one when you order. Lightweight, easy to wear and thoughtfully curated for everyday celebrations. Or perhaps don’t pick just one.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-599832",
+      "img": "/images/products/little-jhumkas.jpg",
+      "igId": "17894717277599832",
+      "ig": "https://www.instagram.com/reel/DcXyoFxR78L/",
+      "posted": "2026-08-23",
+      "styles": [
+        "Jhumkas"
+      ]
+    },
+    {
+      "id": "stone-choker-earrings-set",
+      "name": "Stone Choker & Earrings Set",
+      "cat": "Necklaces",
+      "price": 599,
+      "mrp": 599,
+      "stock": 10,
+      "tags": "imitationjewellery festivejewellery chokerjewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "A little colour, a lot of character. A statement choker and earrings set, detailed with rich coloured stones, intricate gold-toned motifs and delicate hanging accents. The structured choker brings a bold presence, while the accompanying earrings complete the look with the same ornate detailing. Curated for festive occasions, celebrations and evenings when your jewellery gets to take centre stage.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-195453",
+      "img": "/images/products/stone-choker-earrings-set.jpg",
+      "igId": "18101165363195453",
+      "ig": "https://www.instagram.com/reel/DcVEMAozcuj/",
+      "posted": "2026-08-22",
+      "styles": [
+        "Sets with Earrings"
+      ],
+      "imgs": [
+        [
+          "/images/products/stone-choker-earrings-set-earrings.jpg",
+          "Earrings"
+        ]
+      ],
+      "imgLabel": "Necklace"
+    },
+    {
+      "id": "varalakshmi-necklace-set",
+      "name": "Varalakshmi Necklace Set",
+      "cat": "Necklaces",
+      "price": 799,
+      "mrp": 799,
+      "stock": 10,
+      "tags": "imitationjewellery southindianjewellery varalakshmivratham",
+      "isNew": false,
+      "best": false,
+      "desc": "A little grace for Varalakshmi. An intricately crafted necklace and earrings set, centred around a graceful Lakshmi motif, with detailed gold-toned work, green accents and delicate pearl-like drops. Curated for festive gatherings, pooja days and occasions that call for something a little more special.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-288060",
+      "img": "/images/products/varalakshmi-necklace-set.jpg",
+      "igId": "18085254152288060",
+      "ig": "https://www.instagram.com/reel/DcSfT34zm1W/",
+      "posted": "2026-08-21",
+      "styles": [
+        "Sets with Earrings",
+        "Traditional & Temple"
+      ],
+      "imgs": [
+        [
+          "/images/products/varalakshmi-necklace-set-earrings.jpg",
+          "Earrings"
+        ]
+      ],
+      "imgLabel": "Necklace"
+    },
+    {
+      "id": "green-heart-motif-necklace-set",
+      "name": "Green Heart Motif Necklace Set",
+      "cat": "Necklaces",
+      "price": 549,
+      "mrp": 549,
+      "stock": 0,
+      "tags": "imitationjewellery southindianjewellery greenjewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "A little green, a lot of detail. A beautifully crafted necklace and earrings set, featuring rich green accents, delicate heart-shaped motifs and intricate gold-toned detailing. The layered design brings just the right amount of presence, making it a lovely choice for festive evenings, celebrations and occasions that call for a little colour.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-300344",
+      "img": "/images/products/green-heart-motif-necklace-set.jpg",
+      "igId": "17942850288300344",
+      "ig": "https://www.instagram.com/reel/DcP5EH0zpJ4/",
+      "posted": "2026-08-20",
+      "styles": [
+        "Sets with Earrings"
+      ],
+      "imgs": [
+        [
+          "/images/products/green-heart-motif-necklace-set-earrings.jpg",
+          "Earrings"
+        ]
+      ],
+      "imgLabel": "Necklace"
+    },
+    {
+      "id": "ornate-green-ruby-necklace-set",
+      "name": "Ornate Green & Ruby Necklace Set",
+      "cat": "Necklaces",
+      "price": 699,
+      "mrp": 699,
+      "stock": 0,
+      "tags": "imitationjewellery southindianjewellery festivejewellery necklaceset",
+      "isNew": false,
+      "best": false,
+      "desc": "A statement in detail. A beautifully ornate necklace and earrings set, featuring an intricately crafted centrepiece, rich green accents, ruby-toned detailing and delicate white bead drops. Curated for festive occasions, family celebrations and moments that call for a little grandeur.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-403842",
+      "img": "/images/products/ornate-green-ruby-necklace-set.jpg",
+      "igId": "18185376148403842",
+      "ig": "https://www.instagram.com/reel/DcNXH3So-Cx/",
+      "posted": "2026-08-19",
+      "styles": [
+        "Sets with Earrings"
+      ],
+      "imgs": [
+        [
+          "/images/products/ornate-green-ruby-necklace-set-earrings.jpg",
+          "Earrings"
+        ]
+      ],
+      "imgLabel": "Necklace"
+    },
+    {
+      "id": "classic-pearl-necklace-set",
+      "name": "Classic Pearl Necklace Set",
+      "cat": "Necklaces",
+      "price": 599,
+      "mrp": 599,
+      "stock": 10,
+      "tags": "imitationjewellery southindianjewellery festivejewellery necklaceset",
+      "isNew": false,
+      "best": false,
+      "desc": "A timeless expression, beautifully detailed. A classic necklace and earrings set featuring intricate motifs, delicate pearl detailing and a warm gold-toned finish. Curated for festive dressing, family celebrations and occasions that call for something a little special.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-852716",
+      "img": "/images/products/classic-pearl-necklace-set.jpg",
+      "igId": "18116296735852716",
+      "ig": "https://www.instagram.com/reel/DcKYtvyTT4F/",
+      "posted": "2026-08-18",
+      "styles": [
+        "Sets with Earrings"
+      ],
+      "imgs": [
+        [
+          "/images/products/classic-pearl-necklace-set-earrings.jpg",
+          "Earrings"
+        ]
+      ],
+      "imgLabel": "Necklace"
+    },
+    {
+      "id": "red-green-pearl-necklace-set",
+      "name": "Red & Green Pearl Necklace Set",
+      "cat": "Necklaces",
+      "price": 499,
+      "mrp": 499,
+      "stock": 10,
+      "tags": "imitationjewellery southindianjewellery festivejewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "Rich in colour, intricate in detail. A beautifully detailed necklace and earrings set, featuring deep red and green accents, delicate pearl detailing and an ornate gold-toned finish. Curated for festive dressing, family celebrations and occasions that call for a little more.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-234539",
+      "img": "/images/products/red-green-pearl-necklace-set.jpg",
+      "igId": "18085935665234539",
+      "ig": "https://www.instagram.com/reel/DcINU7qTroo/",
+      "posted": "2026-08-17",
+      "styles": [
+        "Sets with Earrings"
+      ]
+    },
+    {
+      "id": "ratna-collection-floral-set",
+      "name": "Ratna Collection – Floral Set",
+      "cat": "Necklaces",
+      "price": 399,
+      "mrp": 399,
+      "stock": 10,
+      "tags": "imitationjewellery southindianjewellery festivecollection",
+      "isNew": false,
+      "best": false,
+      "desc": "A fresh expression from the Ratna Collection. A graceful necklace and earrings set, featuring intricate floral motifs, rich red accents and a warm gold-toned finish. Thoughtfully curated for festive gatherings, family celebrations and occasions that call for a touch of tradition.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-473575",
+      "img": "/images/products/ratna-collection-floral-set.jpg",
+      "igId": "18116142515473575",
+      "ig": "https://www.instagram.com/reel/DcFtjVARjfA/",
+      "posted": "2026-08-16",
+      "styles": [
+        "Sets with Earrings"
+      ],
+      "imgs": [
+        [
+          "/images/products/ratna-collection-floral-set-earrings.jpg",
+          "Earrings"
+        ]
+      ],
+      "imgLabel": "Necklace"
+    },
+    {
+      "id": "mayura-lakshmi-set",
+      "name": "Mayura Lakshmi Set",
+      "cat": "Necklaces",
+      "price": 1199,
+      "mrp": 1199,
+      "stock": 0,
+      "tags": "imitationjewellery southindianjewellery festivecollection",
+      "isNew": false,
+      "best": false,
+      "desc": "A graceful expression from the Lakshmi Collection, featuring an intricately detailed Lakshmi pendant framed by elegant peacock motifs, with delicate pearl accents adding a soft finish. Traditional in character, with a statement-making presence.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-277321",
+      "img": "/images/products/mayura-lakshmi-set.jpg",
+      "igId": "18109488761277321",
+      "ig": "https://www.instagram.com/reel/DcDDZ00zK22/",
+      "posted": "2026-08-15",
+      "styles": [
+        "Sets with Earrings",
+        "Traditional & Temple"
+      ]
+    },
+    {
+      "id": "thamarai-collection-pink-green-set",
+      "name": "Thamarai Collection – Pink & Green Set",
+      "cat": "Necklaces",
+      "price": 399,
+      "mrp": 399,
+      "stock": 10,
+      "tags": "imitationjewellery southindianjewellery lotusjewellery",
+      "isNew": false,
+      "best": false,
+      "desc": "Another addition to the Thamarai Collection. A graceful lotus-inspired necklace and earrings set, finished with delicate pink and green accents, bringing a fresh expression to South Indian jewellery.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-938410",
+      "img": "/images/products/thamarai-collection-pink-green-set.jpg",
+      "igId": "18114637963938410",
+      "ig": "https://www.instagram.com/reel/Db98IruTznk/",
+      "posted": "2026-08-13",
+      "styles": [
+        "Sets with Earrings"
+      ],
+      "imgs": [
+        [
+          "/images/products/thamarai-collection-pink-green-set-earrings.jpg",
+          "Earrings"
+        ]
+      ],
+      "imgLabel": "Necklace"
+    },
+    {
+      "id": "statement-earrings",
+      "name": "Statement Earrings – 3 Designs",
+      "cat": "Earrings",
+      "price": 299,
+      "mrp": 299,
+      "stock": 10,
+      "tags": "imitationjewellery southindianjewellery jhumka",
+      "isNew": false,
+      "best": false,
+      "desc": "₹299 for each pair – pick your favourite of the three designs shown, and tell us which one when you order. Three earrings, three different moods, each with its own character, all curated by Bhuvi. Contemporary South Indian jewellery, chosen for everyday celebrations.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-426243",
+      "img": "/images/products/statement-earrings.jpg",
+      "igId": "17915953929426243",
+      "ig": "https://www.instagram.com/reel/Db7TCx8TYNm/",
+      "posted": "2026-08-12",
+      "styles": [
+        "Statement"
+      ]
+    },
+    {
+      "id": "lakshmi-collection-set-04",
+      "name": "Lakshmi Collection – Set 04",
+      "cat": "Necklaces",
+      "price": 599,
+      "mrp": 599,
+      "stock": 10,
+      "tags": "imitationjewellery southindianjewellery festivecollection",
+      "isNew": false,
+      "best": false,
+      "desc": "Another addition to the Lakshmi Collection. A timeless expression of South Indian elegance, brought to life through intricate detailing and delicate green accents. Lakshmi Collection • Set 04",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-192536",
+      "img": "/images/products/lakshmi-collection-set-04.jpg",
+      "igId": "18101807165192536",
+      "ig": "https://www.instagram.com/reel/Db4zIdrTqW-/",
+      "posted": "2026-08-11",
+      "styles": [
+        "Sets with Earrings",
+        "Traditional & Temple"
+      ]
+    },
+    {
+      "id": "maragatham-set-01",
+      "name": "Maragatham Set 01",
+      "cat": "Necklaces",
+      "price": 650,
+      "mrp": 650,
+      "stock": 10,
+      "tags": "imitationjewellery southindianjewellery festivecollection",
+      "isNew": false,
+      "best": false,
+      "desc": "A delicate blend of deep green stones, ruby accents and antique-gold detailing, brought together in a graceful layered design. Maragatham Set 01",
+      "vars": [],
+      "mat": "Antique gold-tone finish",
+      "sku": "BO-519748",
+      "img": "/images/products/maragatham-set-01.jpg",
+      "igId": "17900730099519748",
+      "ig": "https://www.instagram.com/reel/Db2KrOKzUEN/",
+      "posted": "2026-08-10",
+      "styles": [
+        "Sets with Earrings"
+      ]
+    },
+    {
+      "id": "ratna-collection-ruby-set",
+      "name": "Ratna Collection – Ruby Set",
+      "cat": "Necklaces",
+      "price": 599,
+      "mrp": 599,
+      "stock": 0,
+      "tags": "imitationjewellery southindianjewellery festivecollection",
+      "isNew": false,
+      "best": false,
+      "desc": "A little tradition, made to be treasured. Ratna Collection is now available. A classic gold-toned necklace paired with matching jhumkas, detailed with rich ruby accents and timeless South Indian motifs.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-581079",
+      "img": "/images/products/ratna-collection-ruby-set.jpg",
+      "igId": "17895680526581079",
+      "ig": "https://www.instagram.com/reel/DbzrkooTiph/",
+      "posted": "2026-08-09",
+      "styles": [
+        "Sets with Earrings"
+      ]
+    },
+    {
+      "id": "varalakshmi-collection-set",
+      "name": "Varalakshmi Collection Set",
+      "cat": "Necklaces",
+      "price": 899,
+      "mrp": 899,
+      "stock": 10,
+      "tags": "imitationjewellery southindianjewellery festivecollection",
+      "isNew": false,
+      "best": false,
+      "desc": "A little piece of tradition, made to be treasured. Varalakshmi Collection now available. An intricately detailed Varaakshmi motif framed by graceful peacock-inspired detailing and deep green beads, thoughtfully curated for festive occasions, family celebrations and moments of tradition.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-967990",
+      "img": "/images/products/varalakshmi-collection-set.jpg",
+      "igId": "18002799455967990",
+      "ig": "https://www.instagram.com/reel/DbxAJsbzo6U/",
+      "posted": "2026-08-08",
+      "styles": [
+        "Sets with Earrings",
+        "Traditional & Temple"
+      ]
+    },
+    {
+      "id": "lakshmi-collection-set-03",
+      "name": "Lakshmi Collection – Set 03",
+      "cat": "Necklaces",
+      "price": 899,
+      "mrp": 899,
+      "stock": 10,
+      "tags": "imitationjewellery southindianjewellery festivecollection",
+      "isNew": false,
+      "best": false,
+      "desc": "A timeless expression of South Indian elegance. Lakshmi Collection · Set 03 is now available. Featuring a graceful pearl-strung necklace with an intricately detailed Lakshmi pendant and matching earrings, this curated set is made for weddings, engagements and cherished family celebrations.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-636661",
+      "img": "/images/products/lakshmi-collection-set-03.jpg",
+      "igId": "18089775812636661",
+      "ig": "https://www.instagram.com/reel/DbvPLOgRGHQ/",
+      "posted": "2026-08-07",
+      "styles": [
+        "Sets with Earrings",
+        "Traditional & Temple"
+      ],
+      "imgs": [
+        [
+          "/images/products/lakshmi-collection-set-03-earrings.jpg",
+          "Earrings"
+        ]
+      ],
+      "imgLabel": "Necklace"
+    },
+    {
+      "id": "lakshmi-collection-set-02",
+      "name": "Lakshmi Collection – Set 02",
+      "cat": "Necklaces",
+      "price": 999,
+      "mrp": 999,
+      "stock": 10,
+      "tags": "imitationjewellery southindianjewellery festivecollection",
+      "isNew": false,
+      "best": false,
+      "desc": "Some ornaments are made to be admired. Others become part of family celebrations. Lakshmi Collection · Set 02 Intricately detailed with traditional temple-inspired motifs and rich emerald accents, this statement necklace and earrings set is curated for weddings, receptions and cherished festive occasions.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-599914",
+      "img": "/images/products/lakshmi-collection-set-02.jpg",
+      "igId": "17890528905599914",
+      "ig": "https://www.instagram.com/reel/DbsmXEzROES/",
+      "posted": "2026-08-06",
+      "styles": [
+        "Sets with Earrings",
+        "Traditional & Temple"
+      ],
+      "imgs": [
+        [
+          "/images/products/lakshmi-collection-set-02-earrings.jpg",
+          "Earrings"
+        ]
+      ],
+      "imgLabel": "Necklace"
+    },
+    {
+      "id": "lakshmi-collection-set-01",
+      "name": "Lakshmi Collection – Set 01",
+      "cat": "Necklaces",
+      "price": 1199,
+      "mrp": 1199,
+      "stock": 10,
+      "tags": "imitationjewellery southindianjewellery festivecollection",
+      "isNew": false,
+      "best": false,
+      "desc": "A symbol of grace, tradition and prosperity. Lakshmi Collection · Set 01 is now available. Featuring an intricately detailed Lakshmi pendant with matching jhumkas, this timeless set is curated for weddings, festive celebrations and auspicious occasions.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-564612",
+      "img": "/images/products/lakshmi-collection-set-01.jpg",
+      "igId": "18093125438564612",
+      "ig": "https://www.instagram.com/reel/DbqF0WWxdL2/",
+      "posted": "2026-08-05",
+      "styles": [
+        "Sets with Earrings",
+        "Traditional & Temple"
+      ]
+    },
+    {
+      "id": "kanima-collection-set-01",
+      "name": "Kanima Collection – Set 01",
+      "cat": "Necklaces",
+      "price": 499,
+      "mrp": 499,
+      "stock": 10,
+      "tags": "imitationjewellery southindianjewellery festivecollection",
+      "isNew": false,
+      "best": false,
+      "desc": "Grace doesn’t have to wait for a grand occasion. Kanima Collection · Set 01 is now available. Inspired by timeless South Indian aesthetics, this necklace and earrings set is made for moments that deserve a little more celebration.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-588775",
+      "img": "/images/products/kanima-collection-set-01.jpg",
+      "igId": "18102597185588775",
+      "ig": "https://www.instagram.com/reel/DbnfjW2RzHq/",
+      "posted": "2026-08-04",
+      "styles": [
+        "Sets with Earrings"
+      ]
+    },
+    {
+      "id": "thamarai-collection-set-01",
+      "name": "Thamarai Collection – Set 01",
+      "cat": "Necklaces",
+      "price": 599,
+      "mrp": 599,
+      "stock": 10,
+      "tags": "imitationjewellery southindianjewellery festivecollection",
+      "isNew": false,
+      "best": false,
+      "desc": "A thoughtfully curated collection of contemporary ornaments, rooted in South India. Thamarai Collection is now available. The first piece in the collection features a beautifully paired necklace and earrings, thoughtfully curated for festive occasions and family celebrations.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-291935",
+      "img": "/images/products/thamarai-collection-set-01.jpg",
+      "igId": "18083673320291935",
+      "ig": "https://www.instagram.com/reel/Dbk70AAxXjJ/",
+      "posted": "2026-08-03",
+      "styles": [
+        "Sets with Earrings"
+      ]
+    }
+  ],
+  "coupons": {
+    "BHUVI10": {
+      "t": "p",
+      "v": 10,
+      "min": 499,
+      "max": 300
+    },
+    "WELCOME100": {
+      "t": "f",
+      "v": 100,
+      "min": 799
+    }
+  },
+  "offers": [
+    {
+      "id": "diwali-sale",
+      "name": "Diwali Sale",
+      "active": false,
+      "items": {}
+    }
+  ]
+}

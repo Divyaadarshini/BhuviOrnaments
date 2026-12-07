@@ -3,10 +3,16 @@ import { useAdmin } from '../AdminContext'
 import { adminApi } from '../adminApi'
 export default function Publish() {
   const { data, replace, reload } = useAdmin(), [txt, setTxt] = useState(JSON.stringify(data, null, 2)), [msg, setMsg] = useState('')
-  return (<><h2>Publish changes</h2><p>Your edits are saved in this browser. To make them live, download <b>catalog.json</b>, replace the file in <code>public/</code>, and redeploy.</p>
-    <div className="bar2"><button className="btn" onClick={() => adminApi.download(data)}>Download catalog.json</button>
+  const load = () => {
+    let d
+    try { d = JSON.parse(txt) } catch { return setMsg('Invalid JSON') }
+    if (!Array.isArray(d.products) || !d.settings) return setMsg('That does not look like a catalogue.')
+    if (confirm(`Replace the live catalogue with this one (${d.products.length} products)? Customers will see it straight away.`)) { replace(d); setMsg('Loaded and saving…') }
+  }
+  return (<><h2>Backup</h2><p>Every change you make in admin is saved and goes live on the site straight away. Use this page to keep a copy of the catalogue, or to restore one.</p>
+    <div className="bar2" style={{ flexWrap: 'wrap' }}><button className="btn" onClick={() => adminApi.download(data)}>Download catalog.json</button>
       <button className="btn ghost" onClick={() => { navigator.clipboard?.writeText(txt); setMsg('Copied') }}>Copy JSON</button>
-      <button className="btn dng" onClick={() => confirm('Discard unpublished changes?') && reload()}>Discard my changes</button><span className="ok">{msg}</span></div>
+      <button className="btn ghost" onClick={reload}>Reload from the live site</button><span className="ok">{msg}</span></div>
     <textarea rows="14" value={txt} onChange={(e) => setTxt(e.target.value)} />
-    <div className="bar2"><button className="btn ghost" onClick={() => { try { replace(JSON.parse(txt)); setMsg('Loaded') } catch { setMsg('Invalid JSON') } }}>Load this JSON into admin</button></div></>)
+    <div className="bar2"><button className="btn dng" onClick={load}>Restore this JSON to the live site</button></div></>)
 }
