@@ -4,6 +4,7 @@ import { useCart } from '../context/CartContext'
 import { useCatalog } from '../context/CatalogContext'
 import { waLink } from '../services/whatsapp'
 import { buildIndex, suggest } from '../services/searchIndex'
+import { WaIcon, IgIcon } from './SocialIcons'
 import { fmt } from '../services/catalog'
 
 const I = { width: 20, height: 20, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, 'aria-hidden': true }
@@ -34,7 +35,7 @@ function Announce() {
     fit(); window.addEventListener('resize', fit); return () => window.removeEventListener('resize', fit)
   }, [reps, msgs.join('|')])
   const copy = Array.from({ length: reps }, () => msgs).flat()
-  const row = (hidden) => copy.map((m, i) => { const hl = /free shipping/i.test(m); return <span key={i} className={hl ? 'hl' : undefined} aria-hidden={hidden || i >= msgs.length || undefined}>{hl ? <b>{m}</b> : m}</span> })
+  const row = (hidden) => copy.map((m, i) => { const hl = /free shipping/i.test(m); return <span key={i} className={hl ? 'hl' : undefined} aria-hidden={hidden || i >= msgs.length || undefined}>{hl ? <b>{m}</b> : <em className="am">{/whatsapp/i.test(m) && <WaIcon size={16} />}{/instagram/i.test(m) && <IgIcon size={16} />}{m}</em>}</span> })
   return (
     <div className="announce" role="region" aria-label="Offers">
       <div className="announce-track" style={{ animationDuration: `${copy.length * 7}s` }}>
@@ -65,7 +66,7 @@ export default function Header() {
   return (
     <header className={menu ? 'menu-open' : ''}>
       <div className={`wrap bar ${srch ? 'searching' : ''}`}>
-        <Link className="logo" to="/"><img src="/images/logo.png" alt="" /><b>Bhuvi Ornaments</b></Link>
+        <Link className="logo" to="/"><img src="/images/logo.png" alt="" /><span className="logo-tx"><b>Bhuvi Ornaments</b><small>Jewellery for every you</small></span></Link>
         <nav className={menu ? 'open' : ''} onClick={(e) => e.target.closest('a') && setMenu(false)}>
           {MENU.map(([to, label, sub, Icon, end]) => {
             const inner = <><span className="nl-ic"><Icon /></span><span className="nl-tx"><b>{label}</b><small>{sub}</small></span><span className="nl-go" aria-hidden="true">›</span></>
@@ -76,8 +77,8 @@ export default function Header() {
             <div className="nav-h">Shop by category</div>
             <div className="nav-cats">{settings.cats.map((c) => <Link key={c} to={`/shop/${c.toLowerCase()}`}>{c}</Link>)}</div>
             <div className="nav-contact">
-              <a href={waLink(settings.wa, 'Hi, I would like to know more about your jewellery.')} target="_blank" rel="noopener noreferrer">WhatsApp us</a>
-              {settings.ig && <a href={`https://ig.me/m/${settings.ig}`} target="_blank" rel="noopener noreferrer">Instagram</a>}
+              <a href={waLink(settings.wa, 'Hi, I would like to know more about your jewellery.')} target="_blank" rel="noopener noreferrer"><WaIcon size={17} />WhatsApp us</a>
+              {settings.ig && <a href={`https://ig.me/m/${settings.ig}`} target="_blank" rel="noopener noreferrer"><IgIcon size={17} />Instagram</a>}
             </div>
           </div>
         </nav>
@@ -104,8 +105,8 @@ export default function Header() {
         </form>
         <div className="icons">
           <button className="ic srch-btn" onClick={() => { setSrch(true); setMenu(false) }} aria-label="Search"><SearchIcon /></button>
-          <Link className="ic lk" to="/shop?wish=1" aria-label={`Wishlist, ${wish.length} saved`}><HeartIcon />{wish.length > 0 && <span className="cnt">{wish.length}</span>}</Link>
-          <button className="ic" onClick={() => setOpen(true)} aria-label={`Cart, ${count} items`}><BagIcon /><span className="ct">Cart</span>{count > 0 && <span className="cnt">{count}</span>}</button>
+          <Link className="ic lk ic-wish" to="/shop?wish=1" aria-label={`Wishlist, ${wish.length} saved`}><HeartIcon />{wish.length > 0 && <span className="cnt">{wish.length}</span>}</Link>
+          <button className="ic ic-cart" onClick={() => setOpen(true)} aria-label={`Cart, ${count} items`}><BagIcon /><span className="ct">Cart</span>{count > 0 && <span className="cnt">{count}</span>}</button>
           <button className="ic" id="burger" onClick={() => setMenu(!menu)} aria-label={menu ? 'Close menu' : 'Menu'} aria-expanded={menu}>{menu ? '✕' : '☰'}</button>
         </div>
       </div>

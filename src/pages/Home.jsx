@@ -3,6 +3,7 @@ import { useCatalog } from '../context/CatalogContext'
 import Section from '../components/Section'
 import ProductGrid from '../components/ProductGrid'
 import ProductArt from '../components/ProductArt'
+import { WaIcon, IgIcon } from '../components/SocialIcons'
 import { waLink } from '../services/whatsapp'
 const TRUST = [['Quality jewellery', 'Checked piece by piece'], ['Secure packaging', 'Padded, tamper-safe boxes'], ['Easy WhatsApp ordering', 'No account or card needed'], ['Shipping across India', 'Delivered in 4–7 days'], ['Customer support', 'We reply within hours']]
 export default function Home() {
@@ -22,7 +23,7 @@ export default function Home() {
     {offers.map((o) => { const ps = products.filter((p) => p.offer === o.name); return ps.length ? <Section key={o.id} title={o.name} aside="Special prices for a limited time"><ProductGrid products={ps.slice(0, 8)} /></Section> : null })}
     <Section title="New arrivals"><div className="home-grid"><ProductGrid products={products.filter((p) => p.isNew).slice(0, 8)} /></div></Section>
     {products.some((p) => p.best) && <Section title="Best sellers"><div className="home-grid"><ProductGrid products={products.filter((p) => p.best).slice(0, 8)} /></div></Section>}
-    <section className="band"><div className="wrap trust">{TRUST.map(([a, b]) => <div key={a}><h3>{a}</h3><p>{b}</p></div>)}</div></section>
+    <section className="band"><div className="wrap trust">{TRUST.map(([a, b]) => <div key={a}><h3>{/whatsapp/i.test(a) && <WaIcon size={18} />} {a}</h3><p>{b}</p></div>)}</div></section>
     <section id="about" className="about-sec"><div className="wrap about">
       <div className="about-tx">
         <span className="eyebrow">Our story</span>
@@ -39,8 +40,8 @@ export default function Home() {
       <h2>Found something you love?</h2>
       <p>Message us to ask about a piece, a colour, or a custom set. We usually reply within a few hours.</p>
       <div className="cta-acts">
-        <a className="btn wa" target="_blank" rel="noopener noreferrer" href={waLink(settings.wa, 'Hi, I would like to know more about your jewellery.')}>Chat on WhatsApp</a>
-        {settings.ig && <a className="btn cta-ig" target="_blank" rel="noopener noreferrer" href={`https://ig.me/m/${settings.ig}`}>Message on Instagram</a>}
+        <a className="btn wa" target="_blank" rel="noopener noreferrer" href={waLink(settings.wa, 'Hi, I would like to know more about your jewellery.')}><WaIcon size={20} mono />Chat on WhatsApp</a>
+        {settings.ig && <a className="btn cta-ig" target="_blank" rel="noopener noreferrer" href={`https://ig.me/m/${settings.ig}`}><IgIcon size={20} />Message on Instagram</a>}
       </div>
     </div></div></section>
   </>)

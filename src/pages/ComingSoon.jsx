@@ -27,6 +27,7 @@
 
 
 import { useEffect, useState } from 'react'
+import { WaIcon } from '../components/SocialIcons'
 import { waLink } from '../services/whatsapp'
 
 export default function ComingSoon() {
@@ -41,7 +42,7 @@ export default function ComingSoon() {
       <div className="cs-body">
         <h1>Coming soon</h1>
         <p>We're putting the finishing touches on our collection of anti tarnish, gold-plated, pearl and temple jewellery. Message us on WhatsApp to get in touch.</p>
-        {wa && <a className="btn wa" target="_blank" rel="noopener noreferrer" href={waLink(wa, 'Hi, I would like to enquire about the products.')}>WhatsApp</a>}
+        {wa && <a className="btn wa" target="_blank" rel="noopener noreferrer" href={waLink(wa, 'Hi, I would like to enquire about the products.')}><WaIcon size={20} mono />WhatsApp</a>}
       </div>
     </main>
   )

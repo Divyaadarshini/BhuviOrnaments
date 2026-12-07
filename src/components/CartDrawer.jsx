@@ -8,6 +8,7 @@ import { calcTotals } from '../services/pricing'
 import { STATES } from '../services/states'
 import { buildOrder, waLink } from '../services/whatsapp'
 import useStored from '../hooks/useStored'
+import { WaIcon } from './SocialIcons'
 import { celebrate } from '../services/hearts'
 // Cart layout: products → delivery details → totals → order button.
 export default function CartDrawer() {
@@ -71,7 +72,7 @@ export default function CartDrawer() {
               <span>{c}</span><small>{((n) => `${n} piece${n === 1 ? "" : "s"}`)(products.filter((p) => p.cat === c).length)}</small>
             </Link>
           })}</div>
-          <a className="ce-help" href={waLink(settings.wa, 'Hi, I need help choosing a piece.')} target="_blank" rel="noopener noreferrer">Need help choosing? Chat with us on WhatsApp</a>
+          <a className="ce-help" href={waLink(settings.wa, 'Hi, I need help choosing a piece.')} target="_blank" rel="noopener noreferrer"><WaIcon size={16} />Need help choosing? Chat with us on WhatsApp</a>
         </div>
           : lines.map((l) => (
             <div className="li" key={l.k}><div className="art"><ProductArt p={l.product} /></div>
@@ -101,7 +102,7 @@ export default function CartDrawer() {
         <div className="row t"><span>Total</span><span>{fmt(t.total)}{t.freeShip ? '' : ' + shipping'}</span></div>
         <div className="cc" style={{ fontSize: 13 }}>{t.freeShip ? '✓ Free shipping on this order' : settings.free > 0 ? `Free shipping on orders above ${fmt(settings.free)}` : ''}</div>
         {err && <div className="cc" role="alert" style={{ color: 'var(--err)' }}>{err}</div>}
-        <button className="btn wa" style={{ width: '100%', marginTop: 10 }} onClick={checkout}>Place order on WhatsApp</button>
+        <button className="btn wa" style={{ width: '100%', marginTop: 10 }} onClick={checkout}><WaIcon size={20} mono />Place order on WhatsApp</button>
         <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 8 }}><button className="lnk" onClick={close}>Continue shopping</button><button className="lnk" onClick={clear}>Clear cart</button></div>
       </div>}
     </aside></>)

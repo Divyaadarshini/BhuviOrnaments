@@ -8,8 +8,8 @@ import BackButton from '../components/BackButton'
 import PriceTag from '../components/PriceTag'
 import { fmt } from '../services/catalog'
 import { waLink } from '../services/whatsapp'
+import { WaIcon, IgIcon } from '../components/SocialIcons'
 import { heartRain } from '../services/hearts'
-const IgIcon = () => <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg>
 export default function Product() {
   const { id } = useParams(), { products, settings } = useCatalog(), { add, wish, toggleWish } = useCart()
   const p = products.find((x) => x.id === id), [v, setV] = useState(''), [q, setQ] = useState(1), [pic, setPic] = useState(0), [hold, setHold] = useState(false), [tick, setTick] = useState(0), strip = useRef(), rail = useRef()
@@ -61,7 +61,7 @@ export default function Product() {
         <div className="q" style={{ margin: '12px 0 14px' }}><button onClick={() => setQ(Math.max(1, q - 1))}>−</button><span>{q}</span><button onClick={() => setQ(Math.min(p.stock || 1, q + 1))}>+</button></div>
         <div className="pd-acts">
           <button className="btn" disabled={out} onClick={() => add(p, v, q)}>Add to cart</button>
-          <a className="btn wa" target="_blank" rel="noopener noreferrer" href={waLink(settings.wa, msg)}>Order on WhatsApp</a>
+          <a className="btn wa" target="_blank" rel="noopener noreferrer" href={waLink(settings.wa, msg)}><WaIcon size={20} mono />Order on WhatsApp</a>
           <button className={`btn wish ${wish.includes(p.id) ? 'on' : ''}`} aria-pressed={wish.includes(p.id)} onClick={() => { if (!wish.includes(p.id)) heartRain(); toggleWish(p.id) }}>
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" /></svg>
             {wish.includes(p.id) ? 'In wishlist' : 'Wishlist'}
@@ -74,7 +74,7 @@ export default function Product() {
           <details><summary>Return / exchange</summary>
             <p>Every piece is quality-checked and packed with care before it ships.</p>
             <p>As a small business, we don’t accept returns or exchanges unless your order arrives damaged.</p>
-            <p>Please record an unboxing video from the moment you open the package. If anything arrives damaged, <a className="lk" href={waLink(settings.wa, `Hi, my order arrived damaged (${p.name}). I'm sharing my unboxing video.`)} target="_blank" rel="noopener noreferrer">send us the video on WhatsApp</a> and we’ll be happy to help.</p>
+            <p>Please record an unboxing video from the moment you open the package. If anything arrives damaged, <a className="lk" href={waLink(settings.wa, `Hi, my order arrived damaged (${p.name}). I'm sharing my unboxing video.`)} target="_blank" rel="noopener noreferrer"><WaIcon size={15} />send us the video on WhatsApp</a> and we’ll be happy to help.</p>
           </details>
         </div>
       </div>
