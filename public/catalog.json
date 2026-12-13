@@ -51,7 +51,7 @@
       "cat": "Necklaces",
       "price": 569,
       "mrp": 569,
-      "stock": 10,
+      "stock": 2,
       "tags": "kolamjewellery kolamnecklace traditionaljewellery",
       "isNew": true,
       "best": false,
@@ -66,6 +66,12 @@
       "styles": [
         "Sets with Earrings",
         "Traditional & Temple"
+      ],
+      "imgs": [
+        [
+          "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/kolam-necklace-with-matching-earrings-DzbCMEOTNTPwO9ux4VoiaUuu5c3K7y.jpg",
+          ""
+        ]
       ]
     },
     {
@@ -74,7 +80,7 @@
       "cat": "Anklets",
       "price": 399,
       "mrp": 399,
-      "stock": 10,
+      "stock": 2,
       "tags": "kolusu anklets southindianjewellery",
       "isNew": true,
       "best": false,
@@ -222,6 +228,13 @@
       "styles": [
         "Sets with Earrings",
         "Traditional & Temple"
+      ],
+      "imgLabel": "Choker Necklace",
+      "imgs": [
+        [
+          "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/minimal-lakshmi-choker-traditional-charm-GsFMoovEG0EYLdvx3K2PoGTXbOIavl.jpg",
+          "Earrings"
+        ]
       ]
     },
     {
@@ -267,6 +280,13 @@
       "styles": [
         "Sets with Earrings",
         "Traditional & Temple"
+      ],
+      "imgLabel": "Long Chain",
+      "imgs": [
+        [
+          "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/lakshmi-temple-necklace-KpkiJ0BFxxPvvZRZIvxTnWG03jY5Tc.jpg",
+          "Earrings"
+        ]
       ]
     },
     {
@@ -344,7 +364,7 @@
     },
     {
       "id": "floral-pearl-choker-traditional-elegance",
-      "name": "Floral Pearl Choker – Traditional Elegance",
+      "name": "Floral Pearl Choker with Earrings",
       "cat": "Necklaces",
       "price": 599,
       "mrp": 599,
@@ -356,12 +376,20 @@
       "vars": [],
       "mat": "Imitation jewellery",
       "sku": "BO-788118",
-      "img": "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/floral-pearl-choker-traditional-elegance-XFEhmMNlW2tqVI7uegxLaJs1pM7nq8.jpg",
+      "img": "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/floral-pearl-choker-traditional-elegance-BarWyFUb4xOLSS70zeDTDQLhvcua2r.jpg",
       "igId": "18135821692788118",
       "ig": "https://www.instagram.com/reel/DgPeiC8TLiO/",
       "posted": "2026-11-27",
       "styles": [
+        "Sets with Earrings",
         "Traditional & Temple"
+      ],
+      "imgLabel": "Necklace",
+      "imgs": [
+        [
+          "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/floral-pearl-choker-traditional-elegance-WJX0jhegWlgGt7syQofc7SU3LpnwoM.jpg",
+          "Earrings"
+        ]
       ]
     },
     {
@@ -381,7 +409,18 @@
       "img": "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/pretty-stone-vine-choker-elegance-in-every-detail-lUIzzgQrVoo1PpqSRAm8UV00jRVpX1.jpg",
       "igId": "18102841343425264",
       "ig": "https://www.instagram.com/reel/DgNBwYMzRGC/",
-      "posted": "2026-11-26"
+      "posted": "2026-11-26",
+      "imgLabel": "Choker",
+      "imgs": [
+        [
+          "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/pretty-stone-vine-choker-elegance-in-every-detail-PsV3DxuQiiLHmidLlE2NXQmGY6wruc.jpg",
+          "Earrings"
+        ],
+        [
+          "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/pretty-stone-vine-choker-elegance-in-every-detail-V5gHpU4IN6qqEh6M2gnooF8rggFIY4.jpg",
+          "Set"
+        ]
+      ]
     },
     {
       "id": "emerald-green-drop-necklace-set",
@@ -496,8 +535,12 @@
       ],
       "imgs": [
         [
-          "/images/products/white-stone-floral-pearl-necklace-set-earrings.jpg",
-          "Earrings"
+          "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/white-stone-floral-pearl-necklace-set-Rzps1sRXIrYoFXPI561Az3fsLQ3rtz.jpg",
+          ""
+        ],
+        [
+          "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/white-stone-floral-pearl-necklace-set-gI0AQ8LyMvyDLzi5MQ2Xd8fQQ9psiD.jpg",
+          ""
         ]
       ],
       "imgLabel": "Necklace"
@@ -546,7 +589,7 @@
       "vars": [],
       "mat": "Imitation jewellery",
       "sku": "BO-644989",
-      "img": "/images/products/parrot-pendant-necklace.jpg",
+      "img": "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/parrot-pendant-necklace-x47kkiDxAYfSS2nYY0icrul7R8CdRB.jpg",
       "igId": "17874211113644989",
       "ig": "https://www.instagram.com/reel/Df1321MTMfO/",
       "posted": "2026-11-17",
@@ -557,10 +600,6 @@
         [
           "/images/products/parrot-pendant-necklace-earrings.jpg",
           "Earrings"
-        ],
-        [
-          "/images/products/parrot-pendant-necklace-earrings-pair.jpg",
-          "Earrings (pair)"
         ]
       ],
       "imgLabel": "Necklace"

@@ -36,3 +36,5 @@
 @media(max-width:560px){.cat-edit{grid-template-columns:1fr}.cat-acts{width:100%}}
 
 .also{display:flex;flex-wrap:wrap;gap:6px}.also .chip{display:inline-flex;align-items:center;gap:6px;cursor:pointer;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:14px}.also .chip.on{background:var(--green);color:#fff;border-color:var(--green)}.also input{margin:0}
+.adm-ask{z-index:80}.adm-ask>div{max-width:420px;padding:22px 22px 18px;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.25)}.adm-ask h3{margin:0 0 8px;font-size:20px;line-height:1.3}.adm-ask p{margin:0 0 18px;color:var(--muted);font-size:15px}
+.ask-btns{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}.btn.ask-dng{background:var(--err);border-color:var(--err);color:#fff}

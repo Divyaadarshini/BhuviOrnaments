@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useAdmin } from "../AdminContext";
-import { Modal, Field } from "../ui";
+import { Modal, Field, ask } from "../ui";
 import ImageManager from "../ImageManager";
 import { fmt } from "../../services/catalog";
 const slug = (s) =>
@@ -178,8 +178,12 @@ export default function Products() {
     }));
     setEdit(null);
   };
-  const remove = (id) =>
-    confirm("Delete this product?") &&
+  const remove = async (id) =>
+    (await ask({
+      title: `Delete “${data.products.find((p) => p.id === id)?.name || id}”?`,
+      text: "It is removed from the website straight away, with its offers. This can't be undone (except from a Backup copy).",
+      yes: "Delete product",
+    })) &&
     update((d) => ({
       ...d,
       products: d.products.filter((p) => p.id !== id),

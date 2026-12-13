@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { adminApi } from './adminApi'
+import { ask } from './ui'
 
 // Product photos: the first one is the cover (shown on cards and first on the product page).
 // `pics` is a list of { src, label }. New photos are resized in the browser and saved into
@@ -21,7 +22,7 @@ export async function resize(file) {
 export default function ImageManager({ pics, setPics, name }) {
   const [busy, setBusy] = useState(''), [err, setErr] = useState(''), [path, setPath] = useState(''), file = useRef()
   const move = (i, to) => setPics((p) => { const n = [...p]; const [x] = n.splice(i, 1); n.splice(to, 0, x); return n })
-  const remove = (i) => confirm('Remove this photo from the product?') && setPics((p) => p.filter((_, j) => j !== i))
+  const remove = async (i) => (await ask({ title: i === 0 ? 'Delete the cover photo?' : `Delete photo ${i + 1}?`, text: i === 0 && pics.length > 1 ? 'The next photo becomes the cover. The change goes live when you press Save on the product.' : 'The change goes live when you press Save on the product.', yes: 'Delete photo' })) && setPics((p) => p.filter((_, j) => j !== i))
   const label = (i, v) => setPics((p) => p.map((x, j) => (j === i ? { ...x, label: v } : x)))
   const upload = async (files) => {
     setErr('')

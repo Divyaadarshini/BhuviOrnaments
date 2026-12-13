@@ -8,6 +8,7 @@ import Offers from './pages/Offers'
 import Coupons from './pages/Coupons'
 import Settings from './pages/Settings'
 import Publish from './pages/Publish'
+import { AskHost } from './ui'
 import './admin.css'
 export default function AdminApp() {
   const [ok, setOk] = useState(adminApi.isAuthed()), [pw, setPw] = useState(''), [err, setErr] = useState(''), [busy, setBusy] = useState(false)
@@ -31,5 +32,6 @@ export default function AdminApp() {
         <div className="wrap" style={{ padding: '20px 20px 60px' }}>
           <Routes><Route index element={<Products />} /><Route path="categories" element={<Categories />} /><Route path="offers" element={<Offers />} /><Route path="coupons" element={<Coupons />} /><Route path="settings" element={<Settings />} /><Route path="publish" element={<Publish />} /></Routes>
         </div></div>
+      <AskHost />
     </AdminProvider>)
 }

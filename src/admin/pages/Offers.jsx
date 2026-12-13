@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useAdmin } from '../AdminContext'
-import { Modal, Field } from '../ui'
+import { Modal, Field, ask } from '../ui'
 import { fmt } from '../../services/catalog'
 function OfferForm({ offer, products, onSave, onClose }) {
   const [name, setName] = useState(offer?.name || ''), [pct, setPct] = useState(''), [err, setErr] = useState('')
@@ -31,7 +31,7 @@ export default function Offers() {
   const { data, update } = useAdmin(), [edit, setEdit] = useState(null)
   const save = (o) => { update((d) => ({ ...d, offers: d.offers.some((x) => x.id === o.id) ? d.offers.map((x) => (x.id === o.id ? o : x)) : [...d.offers, o] })); setEdit(null) }
   const live = (id, a) => update((d) => ({ ...d, offers: d.offers.map((o) => (o.id === id ? { ...o, active: a } : o)) }))
-  const del = (id) => confirm('Delete this offer?') && update((d) => ({ ...d, offers: d.offers.filter((o) => o.id !== id) }))
+  const del = async (id) => (await ask({ title: `Delete the offer “${data.offers.find((o) => o.id === id)?.name || ''}”?`, text: 'Its prices stop applying on the website straight away.', yes: 'Delete offer' })) && update((d) => ({ ...d, offers: d.offers.filter((o) => o.id !== id) }))
   return (<>
     <div className="bar2" style={{ justifyContent: 'space-between' }}><h2>Offers &amp; sales</h2><button className="btn" onClick={() => setEdit({})}>New offer</button></div>
     <p className="cc">Create a sale such as Diwali Sale, pick products and set new prices. Turn it off to bring back normal prices.</p>

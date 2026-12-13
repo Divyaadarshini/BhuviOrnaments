@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { useAdmin } from '../AdminContext'
-import { Modal, Field } from '../ui'
+import { Modal, Field, ask } from '../ui'
 import { adminApi } from '../adminApi'
 import { resize } from '../ImageManager'
 import { inCat } from '../../services/categories'
@@ -19,11 +19,11 @@ function Circle({ src, x = 50, y = 50, size = 96 }) {
 function Editor({ name: initName, isNew, cfg, products, allCats, onSave, onClose }) {
   const [name, setName] = useState(initName || ''), [img, setImg] = useState(cfg.img || ''), [x, setX] = useState(cfg.x ?? 50), [y, setY] = useState(cfg.y ?? 50)
   const [pick, setPick] = useState(false), [busy, setBusy] = useState(''), [err, setErr] = useState(''), file = useRef()
-  const inCat = products.filter((p) => !isNew && inCat(p, initName))
-  const auto = inCat.find((p) => p.img)?.img
+  const members = products.filter((p) => !isNew && inCat(p, initName)) // products shown in this category
+  const auto = (members.find((p) => p.cat === initName && p.img) || members.find((p) => p.img))?.img
   const shown = img || auto
   // photos to choose from: this category's product photos, or every product's when the category is new/empty
-  const pool = (inCat.length ? inCat : products).flatMap((p) => [p.img, ...(p.imgs || []).map(([s]) => s)]).filter(Boolean)
+  const pool = (members.length ? members : products).flatMap((p) => [p.img, ...(p.imgs || []).map(([s]) => s)]).filter(Boolean)
   const upload = async (f) => {
     setErr(''); setBusy('Uploading…')
     try { setImg(await adminApi.upload(await resize(f), `category-${name || 'new'}`)); setX(50); setY(50) } catch (e) { setErr(e.message) }
@@ -43,7 +43,7 @@ function Editor({ name: initName, isNew, cfg, products, allCats, onSave, onClose
         <div className="cat-prev"><Circle src={shown} x={x} y={y} size={150} /><small className="cc">{img ? 'Chosen photo' : auto ? 'Automatic: newest product' : ''}</small></div>
         <div className="cat-fields">
           {isNew ? <Field full label="Category name *"><input value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Rings" /></Field>
-            : <p className="cc" style={{ margin: 0 }}>{inCat.length} products in this category</p>}
+            : <p className="cc" style={{ margin: 0 }}>{members.length} products in this category</p>}
           <label className="l">Move the photo inside the circle</label>
           <div className="cat-slide"><span>Up ↕ Down</span><input type="range" min="0" max="100" value={y} onChange={(e) => setY(+e.target.value)} disabled={!shown} /></div>
           <div className="cat-slide"><span>Left ↔ Right</span><input type="range" min="0" max="100" value={x} onChange={(e) => setX(+e.target.value)} disabled={!shown} /></div>
@@ -76,11 +76,11 @@ export default function Categories() {
     setEdit(null)
   }
   const move = (i, to) => update((d) => { const l = [...d.settings.cats]; const [c] = l.splice(i, 1); l.splice(to, 0, c); return { ...d, settings: { ...d.settings, cats: l } } })
-  const remove = (c) => {
+  const remove = async (c) => {
     const main = P.filter((p) => p.cat === c).length
-    if (main) return alert(`${c} is the main category of ${main} product${main === 1 ? "" : "s"}. Move them to another category first (Products → Edit).`)
+    if (main) return ask({ title: `${c} can't be deleted yet`, text: `It is the main category of ${main} product${main === 1 ? '' : 's'}. Move them to another category first (Products → Edit).`, yes: 'OK', no: null, danger: false })
     const extra = count(c)
-    if (!confirm(`Delete the ${c} category?${extra ? ` ${extra} product${extra === 1 ? " is" : "s are"} also shown in it; they'll stay in their main category.` : ''}`)) return
+    if (!(await ask({ title: `Delete the “${c}” category?`, text: `It disappears from the shop and the home page straight away.${extra ? ` ${extra} product${extra === 1 ? ' is' : 's are'} also shown in it; they stay in their main category.` : ''}`, yes: 'Delete category' }))) return
     update((d) => {
       const catImgs = { ...(d.settings.catImgs || {}) }; delete catImgs[c]
       const products = d.products.map((p) => (p.also?.includes(c) ? { ...p, also: p.also.filter((x) => x !== c) } : p))
