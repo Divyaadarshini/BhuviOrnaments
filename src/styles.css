@@ -128,7 +128,8 @@ details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer;f
 .announce-copy{display:flex;flex:none}
 .announce span{white-space:nowrap;line-height:40px;padding-left:26px;display:flex;align-items:center;gap:22px}.announce span::after{content:'✦';color:#8A5A0E;font-size:10px}
 .announce span.hl b{display:inline-block;background:#8B1538;color:#FFF5DC;font-weight:700;letter-spacing:.05em;padding:2px 14px;border-radius:999px;line-height:1.7;box-shadow:0 2px 6px rgba(139,21,56,.3)}
-.announce:hover .announce-track{animation-play-state:paused}
+/* the banner is decoration only: taps and hovers do nothing and never pause it */
+.announce{pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 @keyframes announce{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.announce-track{animation:none;width:auto;justify-content:center}.announce-copy+.announce-copy,.announce span[aria-hidden]{display:none}}
 @media(max-width:820px){.srch{display:none}.srch-btn{display:flex}

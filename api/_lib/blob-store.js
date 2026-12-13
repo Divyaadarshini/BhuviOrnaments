@@ -1,29 +1,39 @@
 // Storage on Vercel: Vercel Blob (needs a *public* Blob store connected to the project, which adds
 // the BLOB_READ_WRITE_TOKEN environment variable).
-import { get, put, BlobNotFoundError, BlobPreconditionFailedError } from '@vercel/blob'
+import { get, head, put, BlobNotFoundError, BlobPreconditionFailedError } from '@vercel/blob'
 import { Conflict, makeApi, safe } from './core.js'
 
 const CATALOG = 'catalog.json'
+const plain = (t) => (t || '').replace(/^W\//, '') // W/"abc" → "abc"
+const bare = (t) => plain(t).replace(/"/g, '') // "abc" → abc
 
 const blobStore = {
   async getCatalog() {
     try {
       const r = await get(CATALOG, { access: 'public', useCache: false })
       if (!r || r.statusCode !== 200) return null
-      return { text: await new Response(r.stream).text(), etag: r.blob.etag }
+      // The read can come back with a "weak" ETag (W/"…") because the response is compressed; saving
+      // compares against the plain form, so hand out the plain one.
+      return { text: await new Response(r.stream).text(), etag: plain(r.blob.etag) }
     } catch (e) {
       if (e instanceof BlobNotFoundError) return null
       throw e
     }
   },
   async putCatalog(text, etag) {
+    const save = (ifMatch) => put(CATALOG, text, {
+      access: 'public', contentType: 'application/json', addRandomSuffix: false, cacheControlMaxAge: 60,
+      ...(ifMatch ? { ifMatch } : { allowOverwrite: false }), // only overwrite the version the admin loaded
+    })
     try {
-      const r = await put(CATALOG, text, {
-        access: 'public', contentType: 'application/json', addRandomSuffix: false, cacheControlMaxAge: 60,
-        ...(etag ? { ifMatch: etag } : { allowOverwrite: false }), // only overwrite the version the admin loaded
-      })
-      return r.etag
+      return plain((await save(etag && plain(etag))).etag)
     } catch (e) {
+      if (e instanceof BlobPreconditionFailedError && etag) {
+        // Double-check with the store's own ETag before calling it a conflict (formats can differ).
+        const cur = await head(CATALOG).catch(() => null)
+        if (cur && bare(cur.etag) === bare(etag)) return plain((await save(cur.etag)).etag)
+        throw new Conflict()
+      }
       if (e instanceof BlobPreconditionFailedError || /already exists/i.test(e.message)) throw new Conflict()
       throw e
     }

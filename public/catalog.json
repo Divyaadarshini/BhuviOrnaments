@@ -5,7 +5,8 @@
       "Necklaces",
       "Earrings",
       "Bracelets",
-      "Hair Accessories"
+      "Hair Accessories",
+      "Anklets"
     ],
     "styles": {
       "Earrings": [
@@ -42,6 +43,96 @@
     }
   },
   "products": [
+    {
+      "id": "kolam-necklace-with-matching-earrings",
+      "name": "Kolam Necklace with Matching Earrings",
+      "cat": "Necklaces",
+      "price": 569,
+      "mrp": 569,
+      "stock": 10,
+      "tags": "kolamjewellery kolamnecklace traditionaljewellery",
+      "isNew": true,
+      "best": false,
+      "desc": "Inspired by beautiful kolam patterns, this stunning jewellery set features intricate stone detailing with pretty pink accents. A matching necklace and earring set that adds a lovely traditional touch to your look!",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-481830",
+      "img": "/images/products/kolam-necklace-with-matching-earrings.jpg",
+      "igId": "18100086272481830",
+      "ig": "https://www.instagram.com/reel/Dg4QrB1z0Hv/",
+      "posted": "2026-12-13",
+      "styles": [
+        "Sets with Earrings",
+        "Traditional & Temple"
+      ]
+    },
+    {
+      "id": "multicolour-stone-kolusu",
+      "name": "Multicolour Stone Kolusu",
+      "cat": "Anklets",
+      "price": 399,
+      "mrp": 399,
+      "stock": 10,
+      "tags": "kolusu anklets southindianjewellery",
+      "isNew": true,
+      "best": false,
+      "desc": "A little colour, a little chime, and a touch of tradition. Our Multicolour Stone Kolusu brings together a delicate gold-toned chain, colourful square stones and dainty bell charms. ₹399 per pair. Beautifully suited to everyday ethnic wear and festive ensembles.",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-565572",
+      "img": "/images/products/multicolour-stone-kolusu.jpg",
+      "igId": "17914642884565572",
+      "ig": "https://www.instagram.com/reel/DgtrLRJhhmc/",
+      "posted": "2026-12-09"
+    },
+    {
+      "id": "chandbali-earrings",
+      "name": "Chandbali Earrings",
+      "cat": "Earrings",
+      "price": 649,
+      "mrp": 649,
+      "stock": 10,
+      "tags": "chandbaliearrings traditionaljewellery peacockdesign",
+      "isNew": true,
+      "best": false,
+      "desc": "Beautiful chandbali earrings featuring intricate peacock detailing, pink stone accents, sparkling embellishments and delicate pearl drops. A perfect choice for your festive and traditional looks!",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-684008",
+      "img": "/images/products/chandbali-earrings.jpg",
+      "igId": "18136375921684008",
+      "ig": "https://www.instagram.com/reel/Dgr9FM6hn1Y/",
+      "posted": "2026-12-08",
+      "styles": [
+        "Drops & Danglers"
+      ]
+    },
+    {
+      "id": "antique-gold-drop-earrings-light-green-pink",
+      "name": "Antique Gold Drop Earrings – Light Green & Pink",
+      "cat": "Earrings",
+      "price": 289,
+      "mrp": 289,
+      "stock": 10,
+      "tags": "antiquegoldearrings greenstoneearrings antiquejewellery",
+      "isNew": true,
+      "best": false,
+      "desc": "Beautiful antique-finish earrings featuring intricate detailing, pretty light green stone accents and delicate hanging drops. A perfect addition to your traditional look!",
+      "vars": [
+        "Light Green",
+        "Pink"
+      ],
+      "mat": "Antique gold-tone finish",
+      "sku": "BO-679072",
+      "img": "/images/products/antique-gold-drop-earrings-light-green-pink.jpg",
+      "igId": "18139152952679072",
+      "ig": "https://www.instagram.com/reel/DgpczsvhWOK/",
+      "posted": "2026-12-07",
+      "styles": [
+        "Drops & Danglers",
+        "Antique"
+      ]
+    },
     {
       "id": "lotus-bugadi-a-touch-of-traditional-beauty",
       "name": "Lotus Bugadi – A Touch of Traditional Beauty",
@@ -1144,6 +1235,7 @@
       "ig": "https://www.instagram.com/reel/DeV7QG8zXfS/",
       "posted": "2026-10-11",
       "styles": [
+        "Drops & Danglers",
         "Oxidised",
         "Antique"
       ]

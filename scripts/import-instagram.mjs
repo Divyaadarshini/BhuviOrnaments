@@ -37,11 +37,18 @@ const live = args.includes('--live') ? args[args.indexOf('--live') + 1].replace(
 // --live <site url>: read and save the catalogue on the hosted site (the one the admin screen edits)
 // instead of only public/catalog.json, and upload new cover photos there. Uses ADMIN_PASSWORD from .env.
 // public/catalog.json is still written as a local copy.
-async function liveApi(site) {
+async function liveApi(given) {
   const env = readEnv()
   if (!env.ADMIN_PASSWORD) throw new Error('Set ADMIN_PASSWORD in .env (the same passcode as on the site) to use --live')
+  // Find the site's final address first (e.g. bhuviornaments.in → www.bhuviornaments.in). Photo uploads and the
+  // catalogue save are too large to survive a redirect, so every request goes straight to the final address.
+  let site = given
+  try { site = new URL((await fetch(`${given}/api/catalog`, { method: 'HEAD' })).url).origin } catch {}
+  if (site !== given) console.log(`(${given} redirects to ${site}; using that.)`)
   const call = async (url, opts = {}) => {
-    const r = await fetch(site + url, opts), body = r.headers.get('content-type')?.includes('json') ? await r.json() : null
+    let r
+    try { r = await fetch(site + url, opts) } catch (e) { throw new Error(`could not reach ${site}${url.split('?')[0]} (${e.cause?.code || e.cause?.message || e.message})`) }
+    const body = r.headers.get('content-type')?.includes('json') ? await r.json() : null
     return { r, body }
   }
   const { r, body } = await call('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: env.ADMIN_PASSWORD }) })
@@ -166,13 +173,14 @@ function description(caption = '') {
 }
 function guessName(caption = '') {
   const first = caption.split('\n').map((s) => s.replace(EMOJI, '').replace(/#\S+/g, '').trim()).find((s) => s && !NOISE.test(s)) || 'Bhuvi Ornament'
-  return first.replace(/^new!?\s+/i, '').replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').replace(/[!.]+$/, '').trim().slice(0, 60)
+  return first.replace(/^new!?\s+/i, '').replace(/!+\s.*$/, '').replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').replace(/[!.]+$/, '').trim().slice(0, 60)
 }
 // The product name (first caption line) decides first; the rest of the caption only when the name says nothing.
 function catFrom(t) {
   if (/jadai|billai|hair accessor/.test(t)) return 'Hair Accessories'
   if (/necklace set|choker/.test(t)) return 'Necklaces'
-  if (/necklace (and|&) earrings|set\b.*earrings|choker/.test(t)) return 'Necklaces' // sets live under Necklaces
+  if (/necklace (and|&|with)( matching)? earrings|set\b.*earrings|choker/.test(t)) return 'Necklaces' // sets live under Necklaces
+  if (/kolusu|anklet|payal|kolus/.test(t)) return 'Anklets'
   if (/bracelet|bangle/.test(t)) return 'Bracelets'
   if (/earring|jhumka|ear ?cuff|bugadi|climber|\bstuds?\b|hoop|chandbali/.test(t)) return 'Earrings'
   if (/necklace|chain|pendant|haram|malai/.test(t)) return 'Necklaces'
@@ -194,7 +202,7 @@ const STYLE_RULES = {
     ['Jhumkas', (p) => /jhumka/.test(p.text)],
     ['Bugadi', (p) => /bugadi/.test(p.text)],
     ['Ear Cuffs & Climbers', (p) => /ear ?cuff|climber/.test(p.text)],
-    ['Drops & Danglers', (p) => /drop|dangle/.test(p.name) && !/jhumka/.test(p.name)],
+    ['Drops & Danglers', (p) => /drop|dangle|chandbali/.test(p.name) && !/jhumka/.test(p.name)],
     ['Studs, Hoops & Minimal', (p) => /\bstuds?\b|hoop|minimal|korean/.test(p.text) && !/jhumka|bugadi|ear ?cuff|climber/.test(p.name)],
     ['Statement', (p) => /statement/.test(p.name)],
     ['Multi-pair Packs', (p) => /\d+ pairs/.test(p.name)],
@@ -288,7 +296,7 @@ async function main() {
   catalog.settings.styles = STYLE_ORDER
   catalog.settings.ig ||= 'bhuvi.ornaments' // Instagram username, used for the "Message us on Instagram" link
   const liveIds = new Set(catalog.products.map((p) => p.id))
-  const order = ['Necklaces', 'Earrings', 'Bracelets', 'Bangles', 'Rings', 'Hair Accessories', 'Bridal']
+  const order = ['Necklaces', 'Earrings', 'Bracelets', 'Bangles', 'Anklets', 'Rings', 'Hair Accessories', 'Bridal']
   const used = [...new Set(catalog.products.map((p) => p.cat))]
   // Keep the categories (and order) set in Admin → Categories, even empty ones; add any new ones in use.
   const known = catalog.settings.cats || []
@@ -308,4 +316,4 @@ async function main() {
   }
 }
 
-main().catch((e) => { console.error(e.message); process.exit(1) })
+main().catch((e) => { console.error(`Import stopped: ${e.message}${e.cause ? ` (${e.cause.code || e.cause.message})` : ''}`); process.exit(1) })
