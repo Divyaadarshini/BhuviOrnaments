@@ -10,6 +10,7 @@ import { fmt } from '../services/catalog'
 import { waLink } from '../services/whatsapp'
 import { WaIcon, IgIcon } from '../components/SocialIcons'
 import { heartRain } from '../services/hearts'
+import { catsOf, inCat } from '../services/categories'
 export default function Product() {
   const { id } = useParams(), { products, settings } = useCatalog(), { add, wish, toggleWish } = useCart()
   const p = products.find((x) => x.id === id), [v, setV] = useState(''), [q, setQ] = useState(1), [pic, setPic] = useState(0), [hold, setHold] = useState(false), [tick, setTick] = useState(0), strip = useRef(), rail = useRef()
@@ -30,8 +31,9 @@ export default function Product() {
   const msg = `Hi, I would like to order:\n${p.name}${v ? ` (${v})` : ''}\nQty: ${q}\nPrice: ${fmt(p.price)}\n\nPlease share the next steps.`
   const out = p.stock <= 0
   // Similar pieces: same category first, then shared styles (Jhumkas, Temple…) and a close price; in-stock first.
-  const similar = products.filter((x) => x.id !== p.id).map((x) => ({ x, s: (x.cat === p.cat ? 10 : 0) + (x.styles || []).filter((st) => p.styles?.includes(st)).length * 4 - Math.min(4, Math.abs(x.price - p.price) / 150) - (x.stock <= 0 ? 6 : 0) }))
-    .filter(({ x, s }) => x.cat === p.cat || s > 0).sort((a, b) => b.s - a.s).slice(0, 12).map(({ x }) => x)
+  const shares = (x) => catsOf(x).some((c) => inCat(p, c)) // shares any category with this piece
+  const similar = products.filter((x) => x.id !== p.id).map((x) => ({ x, s: (shares(x) ? 10 : 0) + (x.styles || []).filter((st) => p.styles?.includes(st)).length * 4 - Math.min(4, Math.abs(x.price - p.price) / 150) - (x.stock <= 0 ? 6 : 0) }))
+    .filter(({ x, s }) => shares(x) || s > 0).sort((a, b) => b.s - a.s).slice(0, 12).map(({ x }) => x)
   // Photos: `img` is the cover, extra photos live in `imgs` as [src, label] pairs (managed in the admin screen).
   const pics = p?.img ? [[p.img, p.imgLabel || ''], ...(p.imgs || [])] : []
   const showLabels = pics.some(([, l]) => l)
@@ -40,6 +42,7 @@ export default function Product() {
     <div className="wrap pd">
       <div>
         <div className={`art pd-art ${pics.length ? 'slides' : ''}`} onPointerEnter={(e) => e.pointerType === 'mouse' && setHold(true)} onPointerLeave={() => setHold(false)}>
+          {out && <span className="tag out pd-out">Sold out</span>}
           {/* The whole photo is shown, never cropped. */}
           {pics.length ? pics.map(([src, label], i) => (
             <div key={src + i} className={`ph ${i === pic ? 'on' : ''}`} aria-hidden={i !== pic}>
@@ -56,12 +59,13 @@ export default function Product() {
           {p.ig && <a href={p.ig} target="_blank" rel="noopener noreferrer"><IgIcon />Watch the reel on Instagram</a>}
           {settings.ig && <a href={`https://ig.me/m/${settings.ig}`} target="_blank" rel="noopener noreferrer"><IgIcon />Message us on Instagram</a>}
         </div>
-        <div className="cc" style={{ color: out ? 'var(--err)' : p.stock > 3 ? 'var(--ok)' : 'var(--warn)' }}>{out ? 'Out of stock' : p.stock > 3 ? 'In stock' : `Only ${p.stock} left`}</div>
+        <div className="cc" style={{ color: out ? 'var(--err)' : p.stock > 3 ? 'var(--ok)' : 'var(--warn)' }}>{out ? 'Sold out' : p.stock > 3 ? 'In stock' : `Only ${p.stock} left`}</div>
         {p.vars.length > 0 && <div className="opts">{p.vars.map((x) => <button key={x} className={`chip ${v === x ? 'on' : ''}`} onClick={() => setV(x)}>{x}</button>)}</div>}
         <div className="q" style={{ margin: '12px 0 14px' }}><button onClick={() => setQ(Math.max(1, q - 1))}>−</button><span>{q}</span><button onClick={() => setQ(Math.min(p.stock || 1, q + 1))}>+</button></div>
         <div className="pd-acts">
-          <button className="btn" disabled={out} onClick={() => add(p, v, q)}>Add to cart</button>
-          <a className="btn wa" target="_blank" rel="noopener noreferrer" href={waLink(settings.wa, msg)}><WaIcon size={20} mono />Order on WhatsApp</a>
+          <button className="btn" disabled={out} onClick={() => add(p, v, q)}>{out ? 'Sold out' : 'Add to cart'}</button>
+          {/* A sold-out piece can't be ordered; the WhatsApp button asks about a restock instead. */}
+          <a className="btn wa" target="_blank" rel="noopener noreferrer" href={waLink(settings.wa, out ? `Hi, is ${p.name} coming back in stock? Please let me know when it's available.` : msg)}><WaIcon size={20} mono />{out ? 'Ask about restock' : 'Order on WhatsApp'}</a>
           <button className={`btn wish ${wish.includes(p.id) ? 'on' : ''}`} aria-pressed={wish.includes(p.id)} onClick={() => { if (!wish.includes(p.id)) heartRain(); toggleWish(p.id) }}>
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" /></svg>
             {wish.includes(p.id) ? 'In wishlist' : 'Wishlist'}

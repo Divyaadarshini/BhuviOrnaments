@@ -5,6 +5,7 @@ import ProductGrid from '../components/ProductGrid'
 import ProductArt from '../components/ProductArt'
 import { WaIcon, IgIcon } from '../components/SocialIcons'
 import { waLink } from '../services/whatsapp'
+import { inCat } from '../services/categories'
 const TRUST = [['Quality jewellery', 'Checked piece by piece'], ['Secure packaging', 'Padded, tamper-safe boxes'], ['Easy WhatsApp ordering', 'No account or card needed'], ['Shipping across India', 'Delivered in 4–7 days'], ['Customer support', 'We reply within hours']]
 export default function Home() {
   const { products, settings, offers } = useCatalog()
@@ -15,7 +16,7 @@ export default function Home() {
     <Section title="Shop by category" id="categories">
       <div className="cats">{settings.cats.map((c) => {
         // Image chosen in Admin → Categories, or else the newest product in the category; x/y move it inside the circle.
-        const ci = settings.catImgs?.[c] || {}, auto = products.find((p) => p.cat === c), src = ci.img || auto?.img
+        const ci = settings.catImgs?.[c] || {}, auto = products.find((p) => p.cat === c) || products.find((p) => inCat(p, c)), src = ci.img || auto?.img
         return <Link key={c} to={`/shop/${c.toLowerCase()}`} className="cat lk"><div className="art">
           {src ? <img src={src} alt="" loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: `${ci.x ?? 50}% ${ci.y ?? 50}%` }} /> : <ProductArt p={auto || { id: c, name: c, cat: c }} />}
         </div><span>{c}</span></Link>

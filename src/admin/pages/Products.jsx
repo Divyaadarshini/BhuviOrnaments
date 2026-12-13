@@ -45,6 +45,8 @@ function Form({ init, id, data, onSave, onClose }) {
       imgLabel: cover?.label.trim() || undefined,
       imgs: rest.length ? rest.map((x) => [x.src, x.label.trim()]) : undefined,
       newPrice: undefined,
+      // kept even when empty, so the Instagram import knows you chose "no extra categories"
+      also: (f.also || []).filter((x) => x !== f.cat && data.settings.cats.includes(x)),
       id: nid,
       name: f.name.trim(),
       price: okNew ? np : +f.price,
@@ -72,6 +74,22 @@ function Form({ init, id, data, onSave, onClose }) {
               <option key={x}>{x}</option>
             ))}
           </select>
+        </Field>
+        <Field full label="Also show in (optional): the product appears in these categories too">
+          <div className="also">
+            {data.settings.cats.filter((x) => x !== f.cat).map((x) => (
+              <label key={x} className={`chip ${(f.also || []).includes(x) ? "on" : ""}`}>
+                <input
+                  type="checkbox"
+                  checked={(f.also || []).includes(x)}
+                  onChange={(e) =>
+                    setF({ ...f, also: e.target.checked ? [...(f.also || []), x] : (f.also || []).filter((y) => y !== x) })
+                  }
+                />
+                {x}
+              </label>
+            ))}
+          </div>
         </Field>
         <Field label="Selling price *">
           <input type="number" {...s("price")} />
@@ -233,7 +251,7 @@ export default function Products() {
                   <small className="cc">{p.sku}</small>
                   </span>
                 </td>
-                <td>{p.cat}</td>
+                <td>{p.cat}{p.also?.length ? <small className="cc"> + {p.also.join(", ")}</small> : null}</td>
                 <td>{fmt(p.price)}</td>
                 <td style={{ width: 90 }}>
                   <input

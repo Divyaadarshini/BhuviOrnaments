@@ -3,6 +3,7 @@ import { useAdmin } from '../AdminContext'
 import { Modal, Field } from '../ui'
 import { adminApi } from '../adminApi'
 import { resize } from '../ImageManager'
+import { inCat } from '../../services/categories'
 
 // Categories shown in the shop and in "Shop by category" on the home page, each with a round image.
 // settings.cats = ['Necklaces', …] (order on the site); settings.catImgs = { Necklaces: { img?, x?, y? } }
@@ -18,7 +19,7 @@ function Circle({ src, x = 50, y = 50, size = 96 }) {
 function Editor({ name: initName, isNew, cfg, products, allCats, onSave, onClose }) {
   const [name, setName] = useState(initName || ''), [img, setImg] = useState(cfg.img || ''), [x, setX] = useState(cfg.x ?? 50), [y, setY] = useState(cfg.y ?? 50)
   const [pick, setPick] = useState(false), [busy, setBusy] = useState(''), [err, setErr] = useState(''), file = useRef()
-  const inCat = products.filter((p) => p.cat === (isNew ? '' : initName))
+  const inCat = products.filter((p) => !isNew && inCat(p, initName))
   const auto = inCat.find((p) => p.img)?.img
   const shown = img || auto
   // photos to choose from: this category's product photos, or every product's when the category is new/empty
@@ -63,8 +64,8 @@ function Editor({ name: initName, isNew, cfg, products, allCats, onSave, onClose
 export default function Categories() {
   const { data, update } = useAdmin(), S = data.settings, cats = S.cats || [], imgs = S.catImgs || {}, P = data.products
   const [edit, setEdit] = useState(null)
-  const count = (c) => P.filter((p) => p.cat === c).length
-  const autoImg = (c) => P.find((p) => p.cat === c && p.img)?.img
+  const count = (c) => P.filter((p) => inCat(p, c)).length
+  const autoImg = (c) => (P.find((p) => p.cat === c && p.img) || P.find((p) => inCat(p, c) && p.img))?.img
   const save = (name, cfg) => {
     update((d) => {
       const catImgs = { ...(d.settings.catImgs || {}) }
@@ -76,9 +77,15 @@ export default function Categories() {
   }
   const move = (i, to) => update((d) => { const l = [...d.settings.cats]; const [c] = l.splice(i, 1); l.splice(to, 0, c); return { ...d, settings: { ...d.settings, cats: l } } })
   const remove = (c) => {
-    if (count(c)) return alert(`${c} still has ${count(c)} product${count(c) === 1 ? "" : "s"}. Move them to another category first (Products → Edit).`)
-    if (!confirm(`Delete the ${c} category?`)) return
-    update((d) => { const catImgs = { ...(d.settings.catImgs || {}) }; delete catImgs[c]; return { ...d, settings: { ...d.settings, cats: d.settings.cats.filter((x) => x !== c), catImgs } } })
+    const main = P.filter((p) => p.cat === c).length
+    if (main) return alert(`${c} is the main category of ${main} product${main === 1 ? "" : "s"}. Move them to another category first (Products → Edit).`)
+    const extra = count(c)
+    if (!confirm(`Delete the ${c} category?${extra ? ` ${extra} product${extra === 1 ? " is" : "s are"} also shown in it; they'll stay in their main category.` : ''}`)) return
+    update((d) => {
+      const catImgs = { ...(d.settings.catImgs || {}) }; delete catImgs[c]
+      const products = d.products.map((p) => (p.also?.includes(c) ? { ...p, also: p.also.filter((x) => x !== c) } : p))
+      return { ...d, products, settings: { ...d.settings, cats: d.settings.cats.filter((x) => x !== c), catImgs } }
+    })
   }
   return (<>
     <div className="bar2" style={{ justifyContent: 'space-between' }}><h2>Categories</h2><button className="btn" onClick={() => setEdit({ isNew: true })}>Add category</button></div>

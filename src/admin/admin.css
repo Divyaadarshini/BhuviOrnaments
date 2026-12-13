@@ -34,3 +34,5 @@
 .cat-pool button{padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:none;cursor:pointer;aspect-ratio:1}.cat-pool button.on{border-color:var(--gold)}
 .cat-pool img{width:100%;height:100%;object-fit:cover;display:block}
 @media(max-width:560px){.cat-edit{grid-template-columns:1fr}.cat-acts{width:100%}}
+
+.also{display:flex;flex-wrap:wrap;gap:6px}.also .chip{display:inline-flex;align-items:center;gap:6px;cursor:pointer;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:14px}.also .chip.on{background:var(--green);color:#fff;border-color:var(--green)}.also input{margin:0}

@@ -4,14 +4,16 @@
     "cats": [
       "Necklaces",
       "Earrings",
+      "Bugadi",
+      "Ear Cuffs",
       "Bracelets",
       "Hair Accessories",
-      "Anklets"
+      "Anklets",
+      "Anti-Tarnish"
     ],
     "styles": {
       "Earrings": [
         "Jhumkas",
-        "Bugadi",
         "Ear Cuffs & Climbers",
         "Drops & Danglers",
         "Studs, Hoops & Minimal",
@@ -57,7 +59,7 @@
       "vars": [],
       "mat": "Imitation jewellery",
       "sku": "BO-481830",
-      "img": "/images/products/kolam-necklace-with-matching-earrings.jpg",
+      "img": "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/kolam-necklace-with-matching-earrings-shiPi70ap5gvQ1NzdP1XgMzEZgHM8T.jpg",
       "igId": "18100086272481830",
       "ig": "https://www.instagram.com/reel/Dg4QrB1z0Hv/",
       "posted": "2026-12-13",
@@ -80,7 +82,7 @@
       "vars": [],
       "mat": "Imitation jewellery",
       "sku": "BO-565572",
-      "img": "/images/products/multicolour-stone-kolusu.jpg",
+      "img": "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/multicolour-stone-kolusu-m0ySHS01QyrSDWBvuyWg4nN3ttkwbi.jpg",
       "igId": "17914642884565572",
       "ig": "https://www.instagram.com/reel/DgtrLRJhhmc/",
       "posted": "2026-12-09"
@@ -99,7 +101,7 @@
       "vars": [],
       "mat": "Imitation jewellery",
       "sku": "BO-684008",
-      "img": "/images/products/chandbali-earrings.jpg",
+      "img": "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/chandbali-earrings-XFmKQyIQrsUq5DLM0cas2n7o86TINz.jpg",
       "igId": "18136375921684008",
       "ig": "https://www.instagram.com/reel/Dgr9FM6hn1Y/",
       "posted": "2026-12-08",
@@ -118,13 +120,10 @@
       "isNew": true,
       "best": false,
       "desc": "Beautiful antique-finish earrings featuring intricate detailing, pretty light green stone accents and delicate hanging drops. A perfect addition to your traditional look!",
-      "vars": [
-        "Light Green",
-        "Pink"
-      ],
+      "vars": [],
       "mat": "Antique gold-tone finish",
       "sku": "BO-679072",
-      "img": "/images/products/antique-gold-drop-earrings-light-green-pink.jpg",
+      "img": "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/antique-gold-drop-earrings-light-green-pink-6YFVI7y9CD0twq6opoDpwE1LnuKgfX.jpg",
       "igId": "18139152952679072",
       "ig": "https://www.instagram.com/reel/DgpczsvhWOK/",
       "posted": "2026-12-07",
@@ -136,7 +135,7 @@
     {
       "id": "lotus-bugadi-a-touch-of-traditional-beauty",
       "name": "Lotus Bugadi – A Touch of Traditional Beauty",
-      "cat": "Earrings",
+      "cat": "Bugadi",
       "price": 179,
       "mrp": 179,
       "stock": 10,
@@ -147,12 +146,12 @@
       "vars": [],
       "mat": "Imitation jewellery",
       "sku": "BO-466506",
-      "img": "/images/products/lotus-bugadi-a-touch-of-traditional-beauty.jpg",
+      "img": "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/lotus-bugadi-a-touch-of-traditional-beauty-ipfSiRDaXCaU7hEnpJ5gAQpKDRlkOG.jpg",
       "igId": "17922197652466506",
       "ig": "https://www.instagram.com/reel/DgmYVRJB6hv/",
       "posted": "2026-12-06",
-      "styles": [
-        "Bugadi"
+      "also": [
+        "Earrings"
       ]
     },
     {
@@ -169,7 +168,7 @@
       "vars": [],
       "mat": "Antique gold-tone finish",
       "sku": "BO-087236",
-      "img": "/images/products/antique-gold-earrings.jpg",
+      "img": "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/antique-gold-earrings-8Kpi237IJ6C2GYLWmqnXB5xWuSRlgg.jpg",
       "igId": "18420951040087236",
       "ig": "https://www.instagram.com/reel/Dgj-HiaBkpW/",
       "posted": "2026-12-05",
@@ -191,12 +190,15 @@
       "vars": [],
       "mat": "Imitation jewellery",
       "sku": "BO-374830",
-      "img": "/images/products/cute-dailywear-ear-climbers-simple-pretty.jpg",
+      "img": "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/cute-dailywear-ear-climbers-simple-pretty-1SLoC3tS9B5BYBcprteBnILV57Gprk.jpg",
       "igId": "18110124437374830",
       "ig": "https://www.instagram.com/reel/Dghu-RehwWG/",
       "posted": "2026-12-04",
       "styles": [
         "Ear Cuffs & Climbers"
+      ],
+      "also": [
+        "Ear Cuffs"
       ]
     },
     {
@@ -213,21 +215,14 @@
       "vars": [],
       "mat": "Imitation jewellery",
       "sku": "BO-293194",
-      "img": "/images/products/minimal-lakshmi-choker-traditional-charm.jpg",
+      "img": "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/minimal-lakshmi-choker-traditional-charm-EWIbXrfAiTHWWo1SF79xiUaNuKsjTw.jpg",
       "igId": "18112416398293194",
       "ig": "https://www.instagram.com/reel/Dge6vTxhgNP/",
       "posted": "2026-12-03",
       "styles": [
         "Sets with Earrings",
         "Traditional & Temple"
-      ],
-      "imgs": [
-        [
-          "/images/products/minimal-lakshmi-choker-traditional-charm-earrings.jpg",
-          "Earrings"
-        ]
-      ],
-      "imgLabel": "Necklace"
+      ]
     },
     {
       "id": "classic-drop-earrings",
@@ -235,7 +230,7 @@
       "cat": "Earrings",
       "price": 189,
       "mrp": 189,
-      "stock": 10,
+      "stock": 0,
       "tags": "classicdropearings dropearings statementearrings",
       "isNew": true,
       "best": false,
@@ -243,7 +238,7 @@
       "vars": [],
       "mat": "Imitation jewellery",
       "sku": "BO-563037",
-      "img": "/images/products/classic-drop-earrings.jpg",
+      "img": "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/classic-drop-earrings-55VK9EHWKsOYA5wUi4OPZP9ZgaAHDx.jpg",
       "igId": "18150433888563037",
       "ig": "https://www.instagram.com/reel/DgcX8bWTZkz/",
       "posted": "2026-12-02",
@@ -265,21 +260,14 @@
       "vars": [],
       "mat": "Antique gold-tone finish",
       "sku": "BO-956362",
-      "img": "/images/products/lakshmi-temple-necklace.jpg",
+      "img": "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/lakshmi-temple-necklace-uJ64co4Fh6KPuv4HNtYit7kmXcktZt.jpg",
       "igId": "18111922354956362",
       "ig": "https://www.instagram.com/reel/DgZ4huITgQA/",
       "posted": "2026-12-01",
       "styles": [
         "Sets with Earrings",
         "Traditional & Temple"
-      ],
-      "imgs": [
-        [
-          "/images/products/lakshmi-temple-necklace-earrings.jpg",
-          "Earrings"
-        ]
-      ],
-      "imgLabel": "Necklace"
+      ]
     },
     {
       "id": "stone-ear-climbers-simple-elegant",
@@ -295,12 +283,15 @@
       "vars": [],
       "mat": "Imitation jewellery",
       "sku": "BO-959856",
-      "img": "/images/products/stone-ear-climbers-simple-elegant.jpg",
+      "img": "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/stone-ear-climbers-simple-elegant-xmGRJsnJgUV6Z1SNJcBV1B8aFJvGtV.jpg",
       "igId": "18022165049959856",
       "ig": "https://www.instagram.com/reel/DgXQCddzl4O/",
       "posted": "2026-11-30",
       "styles": [
         "Ear Cuffs & Climbers"
+      ],
+      "also": [
+        "Ear Cuffs"
       ]
     },
     {
@@ -311,13 +302,13 @@
       "mrp": 449,
       "stock": 10,
       "tags": "lotusjhumka mattal earchain",
-      "isNew": true,
+      "isNew": false,
       "best": false,
       "desc": "A beautiful lotus-design jhumka paired with a delicate ear chain, featuring colourful stone detailing and pearl drops. Perfect for completing your traditional look!",
       "vars": [],
       "mat": "Imitation jewellery",
       "sku": "BO-307544",
-      "img": "/images/products/lotus-jhumka-with-ear-chain-mattal.jpg",
+      "img": "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/lotus-jhumka-with-ear-chain-mattal-e92GV3XXZZYFzWACpQHfyt2K5FyCvA.jpg",
       "igId": "18135808349307544",
       "ig": "https://www.instagram.com/reel/DgT23F6z1lI/",
       "posted": "2026-11-29",
@@ -333,19 +324,22 @@
       "mrp": 599,
       "stock": 10,
       "tags": "peacockearcuff earcuff jhumka",
-      "isNew": true,
+      "isNew": false,
       "best": false,
       "desc": "A beautiful peacock-inspired ear cuff featuring multicolour stone detailing, delicate pearl accents and a matching jhumka drop. Perfect for adding a traditional touch to your look!",
       "vars": [],
       "mat": "Imitation jewellery",
       "sku": "BO-380783",
-      "img": "/images/products/peacock-ear-cuff.jpg",
+      "img": "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/peacock-ear-cuff-sMZp79bTKG6NdqBK10N9015Jb9VWrh.jpg",
       "igId": "17944303713380783",
       "ig": "https://www.instagram.com/reel/DgSIO2kzhpn/",
       "posted": "2026-11-28",
       "styles": [
         "Jhumkas",
         "Ear Cuffs & Climbers"
+      ],
+      "also": [
+        "Ear Cuffs"
       ]
     },
     {
@@ -356,13 +350,13 @@
       "mrp": 599,
       "stock": 10,
       "tags": "floralchoker pearlchoker traditionaljewellery ethnicjewellery",
-      "isNew": true,
+      "isNew": false,
       "best": false,
       "desc": "A beautiful choker featuring delicate pink floral designs, green stone detailing and elegant pearl drops. Perfect for adding a traditional touch to your look! coimbatore",
       "vars": [],
       "mat": "Imitation jewellery",
       "sku": "BO-788118",
-      "img": "/images/products/floral-pearl-choker-traditional-elegance.jpg",
+      "img": "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/floral-pearl-choker-traditional-elegance-XFEhmMNlW2tqVI7uegxLaJs1pM7nq8.jpg",
       "igId": "18135821692788118",
       "ig": "https://www.instagram.com/reel/DgPeiC8TLiO/",
       "posted": "2026-11-27",
@@ -378,13 +372,13 @@
       "mrp": 549,
       "stock": 10,
       "tags": "stonechoker chokernecklace statementnecklace elegantjewellery",
-      "isNew": true,
+      "isNew": false,
       "best": false,
       "desc": "Add a touch of elegance to your look with this beautiful gold-plated vine choker. Featuring delicate pink stone detailing, a graceful vine-inspired design, and a charming pearl drop, this piece is perfect for elevating your festive and special-occasion outfits. coimbatore",
       "vars": [],
       "mat": "Imitation jewellery",
       "sku": "BO-425264",
-      "img": "/images/products/pretty-stone-vine-choker-elegance-in-every-detail.jpg",
+      "img": "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/pretty-stone-vine-choker-elegance-in-every-detail-lUIzzgQrVoo1PpqSRAm8UV00jRVpX1.jpg",
       "igId": "18102841343425264",
       "ig": "https://www.instagram.com/reel/DgNBwYMzRGC/",
       "posted": "2026-11-26"
@@ -397,26 +391,19 @@
       "mrp": 799,
       "stock": 10,
       "tags": "necklaceset contemporaryjewellery",
-      "isNew": true,
+      "isNew": false,
       "best": false,
       "desc": "A beautiful contrast of deep green and delicate sparkle. Emerald-green square-cut stones, shimmering white accents, and a graceful drop pendant come together in this elegant necklace set. Complete with matching earrings, its contemporary design pairs beautifully with sarees, evening dresses, and Indo-western outfits.",
       "vars": [],
       "mat": "Imitation jewellery",
       "sku": "BO-763868",
-      "img": "/images/products/emerald-green-drop-necklace-set.jpg",
+      "img": "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/emerald-green-drop-necklace-set-gtbIU4nxBYIa37WmfZCbVx3Ooyrcp5.jpg",
       "igId": "18134792812763868",
       "ig": "https://www.instagram.com/reel/DgJ3JW5oUKi/",
       "posted": "2026-11-25",
       "styles": [
         "Sets with Earrings"
-      ],
-      "imgs": [
-        [
-          "/images/products/emerald-green-drop-necklace-set-earrings.jpg",
-          "Full set"
-        ]
-      ],
-      "imgLabel": "Necklace"
+      ]
     },
     {
       "id": "antique-ruby-floral-necklace-set",
@@ -426,13 +413,13 @@
       "mrp": 829,
       "stock": 10,
       "tags": "necklaceset southindianjewellery traditionaljewellery",
-      "isNew": true,
+      "isNew": false,
       "best": false,
       "desc": "Traditional elegance in every little detail. An antique gold-tone necklace adorned with ruby-pink floral motifs, emerald-green accents and delicate pearl drops. The beautifully detailed centrepiece and matching earrings bring together the timeless charm of traditional South Indian jewellery. Pair it with your favourite silk saree or ethnic ensemble for an effortlessly graceful look.",
       "vars": [],
       "mat": "Antique gold-tone finish",
       "sku": "BO-914112",
-      "img": "/images/products/antique-ruby-floral-necklace-set.jpg",
+      "img": "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/antique-ruby-floral-necklace-set-RMU9CdYw8NvvrWuiCdhWoOAJoGxdtX.jpg",
       "igId": "18127961002914112",
       "ig": "https://www.instagram.com/reel/DgHQqgZz5vt/",
       "posted": "2026-11-24",
@@ -447,15 +434,15 @@
       "cat": "Necklaces",
       "price": 499,
       "mrp": 499,
-      "stock": 10,
+      "stock": 0,
       "tags": "necklaceset floraljewellery traditionaljewellery",
-      "isNew": true,
+      "isNew": false,
       "best": false,
       "desc": "A little colour to brighten your day. Delicate floral clusters in ruby-pink, emerald-green, and sparkling white come together in this beautiful gold-tone necklace set. With its graceful design and matching floral studs, it’s a lovely choice for festive gatherings, family celebrations, or adding a little sparkle to your favourite ethnic outfit.",
       "vars": [],
       "mat": "Imitation jewellery",
       "sku": "BO-216529",
-      "img": "/images/products/floral-cluster-necklace-set-with-studs.jpg",
+      "img": "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/floral-cluster-necklace-set-with-studs-dN5a25ATjP2KFA4ZZPwtrPlo3PiHSU.jpg",
       "igId": "18112061342216529",
       "ig": "https://www.instagram.com/reel/DgEpUsSzSdD/",
       "posted": "2026-11-23",
@@ -471,27 +458,20 @@
       "mrp": 849,
       "stock": 10,
       "tags": "necklaceset traditionaljewellery festivejewellery",
-      "isNew": true,
+      "isNew": false,
       "best": false,
       "desc": "A touch of colour, a whole lot of elegance. Beautiful ruby-pink stones, shimmering white accents, and delicate pearl drops come together in this graceful gold-tone necklace set. The intricate floral centrepiece adds a traditional touch, while the matching earrings complete the look beautifully. Perfect for festive occasions, weddings, and celebrations.",
       "vars": [],
       "mat": "Imitation jewellery",
       "sku": "BO-394291",
-      "img": "/images/products/ruby-pink-pearl-necklace-set.jpg",
+      "img": "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/ruby-pink-pearl-necklace-set-Nx8beZDZUUMtK0GFZWa9UDgMjrcnwJ.jpg",
       "igId": "18199389508394291",
       "ig": "https://www.instagram.com/reel/DgCF76qTYfB/",
       "posted": "2026-11-22",
       "styles": [
         "Sets with Earrings",
         "Traditional & Temple"
-      ],
-      "imgs": [
-        [
-          "/images/products/ruby-pink-pearl-necklace-set-earrings.jpg",
-          "Earrings"
-        ]
-      ],
-      "imgLabel": "Necklace"
+      ]
     },
     {
       "id": "white-stone-floral-pearl-necklace-set",
@@ -635,6 +615,9 @@
       "posted": "2026-11-15",
       "styles": [
         "Ear Cuffs & Climbers"
+      ],
+      "also": [
+        "Ear Cuffs"
       ]
     },
     {
@@ -680,6 +663,9 @@
       "posted": "2026-11-10",
       "styles": [
         "Anti-Tarnish Chains"
+      ],
+      "also": [
+        "Anti-Tarnish"
       ]
     },
     {
@@ -702,6 +688,9 @@
       "posted": "2026-11-07",
       "styles": [
         "Ear Cuffs & Climbers"
+      ],
+      "also": [
+        "Ear Cuffs"
       ]
     },
     {
@@ -724,6 +713,9 @@
       "posted": "2026-11-06",
       "styles": [
         "Anti-Tarnish Chains"
+      ],
+      "also": [
+        "Anti-Tarnish"
       ]
     },
     {
@@ -732,7 +724,7 @@
       "cat": "Necklaces",
       "price": 249,
       "mrp": 249,
-      "stock": 10,
+      "stock": 0,
       "tags": "tulipchain antitarnish minimaljewellery",
       "isNew": true,
       "best": false,
@@ -746,6 +738,9 @@
       "posted": "2026-11-05",
       "styles": [
         "Anti-Tarnish Chains"
+      ],
+      "also": [
+        "Anti-Tarnish"
       ]
     },
     {
@@ -754,7 +749,7 @@
       "cat": "Earrings",
       "price": 199,
       "mrp": 199,
-      "stock": 10,
+      "stock": 0,
       "tags": "antiquejhumkas antiquejewellery jhumkaearrings",
       "isNew": true,
       "best": false,
@@ -777,7 +772,7 @@
       "cat": "Earrings",
       "price": 199,
       "mrp": 199,
-      "stock": 10,
+      "stock": 0,
       "tags": "oxidisedjhumkas oxidisedearrings jhumkalove",
       "isNew": true,
       "best": false,
@@ -797,10 +792,10 @@
     {
       "id": "moon-bugadi",
       "name": "Moon Bugadi",
-      "cat": "Earrings",
+      "cat": "Bugadi",
       "price": 199,
       "mrp": 199,
-      "stock": 10,
+      "stock": 0,
       "tags": "moonbugadi bugadiearrings bugadi",
       "isNew": false,
       "best": false,
@@ -812,14 +807,14 @@
       "igId": "18148482781528600",
       "ig": "https://www.instagram.com/reel/DfMaDGJxRSZ/",
       "posted": "2026-11-01",
-      "styles": [
-        "Bugadi"
+      "also": [
+        "Earrings"
       ]
     },
     {
       "id": "star-bugadi",
       "name": "Star Bugadi",
-      "cat": "Earrings",
+      "cat": "Bugadi",
       "price": 199,
       "mrp": 199,
       "stock": 10,
@@ -834,8 +829,8 @@
       "igId": "18104793014641363",
       "ig": "https://www.instagram.com/reel/DfJ2LvKzKMP/",
       "posted": "2026-10-31",
-      "styles": [
-        "Bugadi"
+      "also": [
+        "Earrings"
       ]
     },
     {
@@ -858,6 +853,9 @@
       "posted": "2026-10-30",
       "styles": [
         "Anti-Tarnish Chains"
+      ],
+      "also": [
+        "Anti-Tarnish"
       ]
     },
     {
@@ -880,6 +878,9 @@
       "posted": "2026-10-29",
       "styles": [
         "Anti-Tarnish Chains"
+      ],
+      "also": [
+        "Anti-Tarnish"
       ]
     },
     {
@@ -888,7 +889,7 @@
       "cat": "Earrings",
       "price": 259,
       "mrp": 259,
-      "stock": 10,
+      "stock": 0,
       "tags": "earclimbers earcuffs minimaljewellery",
       "isNew": false,
       "best": false,
@@ -902,12 +903,15 @@
       "posted": "2026-10-28",
       "styles": [
         "Ear Cuffs & Climbers"
+      ],
+      "also": [
+        "Ear Cuffs"
       ]
     },
     {
       "id": "lotus-bugadi",
       "name": "Lotus Bugadi",
-      "cat": "Earrings",
+      "cat": "Bugadi",
       "price": 179,
       "mrp": 179,
       "stock": 10,
@@ -922,8 +926,8 @@
       "igId": "18096840110424541",
       "ig": "https://www.instagram.com/reel/De_3nR1TItr/",
       "posted": "2026-10-27",
-      "styles": [
-        "Bugadi"
+      "also": [
+        "Earrings"
       ]
     },
     {
@@ -946,6 +950,9 @@
       "posted": "2026-10-26",
       "styles": [
         "Anti-Tarnish Chains"
+      ],
+      "also": [
+        "Anti-Tarnish"
       ]
     },
     {
@@ -1058,6 +1065,9 @@
       "posted": "2026-10-19",
       "styles": [
         "Ear Cuffs & Climbers"
+      ],
+      "also": [
+        "Ear Cuffs"
       ]
     },
     {
@@ -1088,7 +1098,7 @@
       "cat": "Earrings",
       "price": 199,
       "mrp": 199,
-      "stock": 10,
+      "stock": 0,
       "tags": "jhumkas antiquejhumkas traditionaljewellery",
       "isNew": false,
       "best": false,
@@ -1133,7 +1143,7 @@
       "cat": "Necklaces",
       "price": 159,
       "mrp": 159,
-      "stock": 10,
+      "stock": 0,
       "tags": "teddybearnecklace cutenecklace antitarnishjewellery minimaljewellery",
       "isNew": false,
       "best": false,
@@ -1147,6 +1157,9 @@
       "posted": "2026-10-15",
       "styles": [
         "Anti-Tarnish Chains"
+      ],
+      "also": [
+        "Anti-Tarnish"
       ]
     },
     {
@@ -1192,6 +1205,9 @@
       "posted": "2026-10-13",
       "styles": [
         "Anti-Tarnish Chains"
+      ],
+      "also": [
+        "Anti-Tarnish"
       ]
     },
     {
@@ -1214,6 +1230,9 @@
       "posted": "2026-10-12",
       "styles": [
         "Anti-Tarnish Chains"
+      ],
+      "also": [
+        "Anti-Tarnish"
       ]
     },
     {
@@ -1260,6 +1279,9 @@
       "posted": "2026-10-10",
       "styles": [
         "Anti-Tarnish Chains"
+      ],
+      "also": [
+        "Anti-Tarnish"
       ]
     },
     {
@@ -1282,6 +1304,9 @@
       "posted": "2026-10-09",
       "styles": [
         "Anti-Tarnish Chains"
+      ],
+      "also": [
+        "Anti-Tarnish"
       ]
     },
     {
@@ -1312,7 +1337,7 @@
       "cat": "Necklaces",
       "price": 239,
       "mrp": 239,
-      "stock": 10,
+      "stock": 0,
       "tags": "tulip antitarnishjewellery minimaljewellery fashionjewellery everydayjewelry",
       "isNew": false,
       "best": false,
@@ -1326,6 +1351,9 @@
       "posted": "2026-10-07",
       "styles": [
         "Anti-Tarnish Chains"
+      ],
+      "also": [
+        "Anti-Tarnish"
       ]
     },
     {
@@ -1348,6 +1376,9 @@
       "posted": "2026-10-06",
       "styles": [
         "Anti-Tarnish Chains"
+      ],
+      "also": [
+        "Anti-Tarnish"
       ]
     },
     {
@@ -1356,7 +1387,7 @@
       "cat": "Earrings",
       "price": 189,
       "mrp": 189,
-      "stock": 10,
+      "stock": 0,
       "tags": "oxidisedearrings oxidisedjewellery oxidisedjhumkas",
       "isNew": false,
       "best": false,
@@ -1397,7 +1428,7 @@
       "cat": "Earrings",
       "price": 249,
       "mrp": 249,
-      "stock": 10,
+      "stock": 0,
       "tags": "oxidisedjewellery oxidisedearrings statementearrings",
       "isNew": false,
       "best": false,
@@ -1420,7 +1451,7 @@
       "cat": "Earrings",
       "price": 249,
       "mrp": 249,
-      "stock": 10,
+      "stock": 0,
       "tags": "antiqueearrings dropsearrings antiquejewellery",
       "isNew": false,
       "best": false,
@@ -1443,7 +1474,7 @@
       "cat": "Earrings",
       "price": 199,
       "mrp": 199,
-      "stock": 10,
+      "stock": 0,
       "tags": "jhumkas antiquejhumkas traditionaljewellery",
       "isNew": false,
       "best": false,
@@ -1489,7 +1520,7 @@
       "cat": "Necklaces",
       "price": 269,
       "mrp": 269,
-      "stock": 10,
+      "stock": 0,
       "tags": "invisiblechain doublelayernecklace everydayjewellery",
       "isNew": false,
       "best": false,
@@ -1513,7 +1544,7 @@
       "cat": "Necklaces",
       "price": 189,
       "mrp": 189,
-      "stock": 10,
+      "stock": 0,
       "tags": "invisiblechain rubyjewelry everydayjewellery",
       "isNew": false,
       "best": false,
@@ -1536,7 +1567,7 @@
       "cat": "Earrings",
       "price": 199,
       "mrp": 199,
-      "stock": 10,
+      "stock": 0,
       "tags": "jhumkas antiquejhumkas traditionaljewellery",
       "isNew": false,
       "best": false,
@@ -1559,7 +1590,7 @@
       "cat": "Necklaces",
       "price": 249,
       "mrp": 249,
-      "stock": 10,
+      "stock": 0,
       "tags": "invisiblechain traditionaljewellery everydayjewellery",
       "isNew": false,
       "best": false,
@@ -1627,7 +1658,7 @@
       "cat": "Necklaces",
       "price": 189,
       "mrp": 189,
-      "stock": 10,
+      "stock": 0,
       "tags": "invisiblechain lotusjewellery everydayjewellery",
       "isNew": false,
       "best": false,
@@ -1672,7 +1703,7 @@
       "cat": "Necklaces",
       "price": 249,
       "mrp": 249,
-      "stock": 10,
+      "stock": 0,
       "tags": "invisiblechain venkatachalapathy traditionaljewellery",
       "isNew": false,
       "best": false,
@@ -1718,7 +1749,7 @@
       "cat": "Earrings",
       "price": 180,
       "mrp": 180,
-      "stock": 10,
+      "stock": 0,
       "tags": "oxidisedjhumka jhumkaearrings everydayjewellery",
       "isNew": false,
       "best": false,
@@ -1756,6 +1787,9 @@
       "styles": [
         "Drops & Danglers",
         "Anti-Tarnish"
+      ],
+      "also": [
+        "Anti-Tarnish"
       ]
     },
     {
@@ -1779,6 +1813,9 @@
       "styles": [
         "Studs, Hoops & Minimal",
         "Multi-pair Packs",
+        "Anti-Tarnish"
+      ],
+      "also": [
         "Anti-Tarnish"
       ]
     },
@@ -1832,6 +1869,9 @@
       "posted": "2026-09-13",
       "styles": [
         "Anti-Tarnish Chains"
+      ],
+      "also": [
+        "Anti-Tarnish"
       ]
     },
     {
@@ -1854,6 +1894,9 @@
       "posted": "2026-09-12",
       "styles": [
         "Studs, Hoops & Minimal",
+        "Anti-Tarnish"
+      ],
+      "also": [
         "Anti-Tarnish"
       ]
     },
@@ -1998,7 +2041,7 @@
       "cat": "Necklaces",
       "price": 199,
       "mrp": 199,
-      "stock": 10,
+      "stock": 0,
       "tags": "infinitynecklace minimaljewellery imitationjewellery everydayjewellery",
       "isNew": false,
       "best": false,
@@ -2039,7 +2082,7 @@
       "cat": "Necklaces",
       "price": 180,
       "mrp": 180,
-      "stock": 10,
+      "stock": 0,
       "tags": "imitationjewellery fashionjewellery pearls jewellerylove",
       "isNew": false,
       "best": false,
@@ -2094,6 +2137,9 @@
       "posted": "2026-09-01",
       "styles": [
         "Anti-Tarnish Chains"
+      ],
+      "also": [
+        "Anti-Tarnish"
       ]
     },
     {
@@ -2257,7 +2303,7 @@
       "cat": "Necklaces",
       "price": 699,
       "mrp": 699,
-      "stock": 10,
+      "stock": 0,
       "tags": "imitationjewellery southindianjewellery festivejewellery",
       "isNew": false,
       "best": false,
@@ -2454,7 +2500,7 @@
       "cat": "Necklaces",
       "price": 499,
       "mrp": 499,
-      "stock": 10,
+      "stock": 0,
       "tags": "imitationjewellery southindianjewellery festivejewellery",
       "isNew": false,
       "best": false,

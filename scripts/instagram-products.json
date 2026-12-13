@@ -41,12 +41,12 @@
   },
   "18148482781528600": {
     "name": "Moon Bugadi",
-    "cat": "Earrings",
+    "cat": "Bugadi",
     "price": 199
   },
   "18104793014641363": {
     "name": "Star Bugadi",
-    "cat": "Earrings",
+    "cat": "Bugadi",
     "price": 199
   },
   "18447347437145155": {
@@ -66,7 +66,7 @@
   },
   "18096840110424541": {
     "name": "Lotus Bugadi",
-    "cat": "Earrings",
+    "cat": "Bugadi",
     "price": 179
   },
   "17874075756601833": {
@@ -548,5 +548,8 @@
     "name": "Antique Gold Drop Earrings – Light Green & Pink",
     "cat": "Earrings",
     "price": 289
+  },
+  "17922197652466506": {
+    "cat": "Bugadi"
   }
 }

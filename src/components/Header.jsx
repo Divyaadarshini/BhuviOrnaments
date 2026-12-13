@@ -46,7 +46,7 @@ function Announce() {
 }
 
 export default function Header() {
-  const { settings, products } = useCatalog(), { count, wish, setOpen } = useCart(), [menu, setMenu] = useState(false), [q, setQ] = useState(''), [srch, setSrch] = useState(false), nav = useNavigate(), box = useRef()
+  const { settings, products } = useCatalog(), { count, wish, setOpen } = useCart(), [menu, setMenu] = useState(false), [q, setQ] = useState(''), [srch, setSrch] = useState(false), nav = useNavigate(), box = useRef(), pinY = useRef(null)
   // search suggestions (keywords and products) shown under the search box while it has focus
   const index = useMemo(() => buildIndex(products, settings), [products, settings])
   const [focus, setFocus] = useState(false), [hi, setHi] = useState(-1)
@@ -55,13 +55,31 @@ export default function Header() {
   const done = () => { setMenu(false); setSrch(false); setFocus(false); setHi(-1); box.current?.blur() }
   const open = (to) => { nav(to); setQ(''); done() }
   const go = (e) => { e.preventDefault(); if (hi >= 0 && flat[hi]) return open(flat[hi]); if (!q.trim()) return; nav(`/shop?q=${encodeURIComponent(q.trim())}`); done() }
+  // Hold the page still while typing. Some browsers (Safari on Mac and iPhone) scroll the page to the top on
+  // each keystroke when the search box sits in the pinned header; undo any such jump straight after it happens.
+  const holdPage = () => {
+    if (pinY.current == null) return
+    const y = pinY.current
+    requestAnimationFrame(() => { if (Math.abs(window.scrollY - y) > 2) window.scrollTo({ top: y, behavior: 'instant' }) })
+    setTimeout(() => { if (pinY.current === y && Math.abs(window.scrollY - y) > 2) window.scrollTo({ top: y, behavior: 'instant' }) }, 60)
+  }
+  // If the visitor scrolls the page themselves while the box is open, follow that new position.
+  useEffect(() => {
+    if (!focus) return
+    let userAt = 0
+    const mark = () => { userAt = Date.now() }
+    const onScroll = () => { if (pinY.current != null && Date.now() - userAt < 400) pinY.current = window.scrollY }
+    const opts = { passive: true }
+    window.addEventListener('wheel', mark, opts); window.addEventListener('touchmove', mark, opts); window.addEventListener('scroll', onScroll, opts)
+    return () => { window.removeEventListener('wheel', mark); window.removeEventListener('touchmove', mark); window.removeEventListener('scroll', onScroll) }
+  }, [focus])
   const keys = (e) => {
     if (e.key === 'ArrowDown') { e.preventDefault(); setHi((h) => Math.min(h + 1, flat.length - 1)) }
     else if (e.key === 'ArrowUp') { e.preventDefault(); setHi((h) => Math.max(h - 1, -1)) }
     else if (e.key === 'Escape') done()
   }
   // preventScroll: the header is always on screen, so focusing the box must not scroll the page
-  useEffect(() => { if (srch) { box.current?.focus({ preventScroll: true }); setFocus(true) } }, [srch])
+  useEffect(() => { if (srch) { pinY.current = window.scrollY; box.current?.focus({ preventScroll: true }); setFocus(true) } }, [srch])
   useEffect(() => setHi(-1), [q])
   return (
     <header className={menu ? 'menu-open' : ''}>
@@ -83,8 +101,8 @@ export default function Header() {
           </div>
         </nav>
         <form className="srch" role="search" onSubmit={go}>
-          <input ref={box} type="search" value={q} onChange={(e) => setQ(e.target.value)} onMouseDown={(e) => { if (document.activeElement !== e.currentTarget) { e.preventDefault(); e.currentTarget.focus({ preventScroll: true }) } }}
-            onFocus={() => setFocus(true)} onBlur={() => setTimeout(() => setFocus(false), 150)} onKeyDown={keys}
+          <input ref={box} type="search" value={q} onChange={(e) => { setQ(e.target.value); holdPage() }} onMouseDown={(e) => { if (document.activeElement !== e.currentTarget) { e.preventDefault(); e.currentTarget.focus({ preventScroll: true }) } }}
+            onFocus={() => { setFocus(true); pinY.current = window.scrollY; holdPage() }} onBlur={() => { pinY.current = null; setTimeout(() => setFocus(false), 150) }} onKeyDown={keys}
             placeholder="Search jewellery" aria-label="Search" autoComplete="off" role="combobox" aria-expanded={focus && flat.length > 0} aria-controls="sugg" />
           {focus && (sug.terms.length > 0 || sug.items.length > 0 || q.trim()) && (
             <div className="sugg" id="sugg" role="listbox" onMouseDown={(e) => e.preventDefault()}>

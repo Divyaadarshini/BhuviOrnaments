@@ -10,6 +10,7 @@ import { buildOrder, waLink } from '../services/whatsapp'
 import useStored from '../hooks/useStored'
 import { WaIcon } from './SocialIcons'
 import { celebrate } from '../services/hearts'
+import { inCat } from '../services/categories'
 // Cart layout: products → delivery details → totals → order button.
 export default function CartDrawer() {
   const { lines, code, setQty, clear, open, setOpen, wish } = useCart(), { coupons, settings, products } = useCatalog()
@@ -66,10 +67,10 @@ export default function CartDrawer() {
           {wish.length > 0 && <Link className="ce-wish" to="/shop?wish=1" onClick={close}>♥ View your wishlist ({wish.length})</Link>}
           <div className="ce-h">Shop by category</div>
           <div className="ce-cats">{settings.cats.map((c) => {
-            const ci = settings.catImgs?.[c] || {}, src = ci.img || products.find((p) => p.cat === c && p.img)?.img
+            const ci = settings.catImgs?.[c] || {}, src = ci.img || (products.find((p) => p.cat === c && p.img) || products.find((p) => inCat(p, c) && p.img))?.img
             return <Link key={c} to={`/shop/${c.toLowerCase()}`} onClick={close} className="ce-cat">
               <span className="ce-circle">{src && <img src={src} alt="" loading="lazy" style={{ objectPosition: `${ci.x ?? 50}% ${ci.y ?? 50}%` }} />}</span>
-              <span>{c}</span><small>{((n) => `${n} piece${n === 1 ? "" : "s"}`)(products.filter((p) => p.cat === c).length)}</small>
+              <span>{c}</span><small>{((n) => `${n} piece${n === 1 ? "" : "s"}`)(products.filter((p) => inCat(p, c)).length)}</small>
             </Link>
           })}</div>
           <a className="ce-help" href={waLink(settings.wa, 'Hi, I need help choosing a piece.')} target="_blank" rel="noopener noreferrer"><WaIcon size={16} />Need help choosing? Chat with us on WhatsApp</a>

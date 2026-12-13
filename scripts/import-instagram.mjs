@@ -162,7 +162,7 @@ export function parsePrice(caption = '') {
   }
   return (found.find((f) => f.tagged) || found[0])?.n ?? null
 }
-const isSoldOut = (c = '') => /sold\s*out/i.test(c)
+const isSoldOut = (c = '') => /sold\s*out|out\s*of\s*stock/i.test(c)
 const NOISE = /₹|\bRs\.?\s*\d|DM us|WhatsApp|Shipping|Sold\s*out|Limited Stock|🏷|🔖|📩|💌|📱|🚚/i
 function description(caption = '') {
   const lines = caption.replace(/#\S+/g, '').split('\n').map((s) => s.replace(EMOJI, '').trim()).filter((s) => s && !NOISE.test(s))
@@ -181,6 +181,7 @@ function catFrom(t) {
   if (/necklace set|choker/.test(t)) return 'Necklaces'
   if (/necklace (and|&|with)( matching)? earrings|set\b.*earrings|choker/.test(t)) return 'Necklaces' // sets live under Necklaces
   if (/kolusu|anklet|payal|kolus/.test(t)) return 'Anklets'
+  if (/bugadi/.test(t)) return 'Bugadi' // its own category since Dec 2026
   if (/bracelet|bangle/.test(t)) return 'Bracelets'
   if (/earring|jhumka|ear ?cuff|bugadi|climber|\bstuds?\b|hoop|chandbali/.test(t)) return 'Earrings'
   if (/necklace|chain|pendant|haram|malai/.test(t)) return 'Necklaces'
@@ -197,10 +198,18 @@ function material(caption = '') {
   return m.join(', ') || 'Imitation jewellery'
 }
 // Style filters shown inside a category on the shop page. A "styles" list in instagram-products.json wins.
+// Categories a piece is also listed in, by its main category (a bugadi also shows under Earrings).
+const ALSO = { Bugadi: ['Earrings'] }
+// …and by what the piece is: ear cuffs/climbers and anti-tarnish pieces get their own category pages too.
+const ALSO_RULES = [
+  ['Ear Cuffs', (p) => (p.styles || []).includes('Ear Cuffs & Climbers')],
+  ['Anti-Tarnish', (p) => (p.styles || []).some((s) => s.startsWith('Anti-Tarnish')) || /anti[\s-]?tarnish/i.test(p.name)],
+]
+const alsoFor = (p) => [...new Set([...(ALSO[p.cat] || []), ...ALSO_RULES.filter(([, t]) => t(p)).map(([c]) => c)])].filter((c) => c !== p.cat)
+
 const STYLE_RULES = {
   Earrings: [
     ['Jhumkas', (p) => /jhumka/.test(p.text)],
-    ['Bugadi', (p) => /bugadi/.test(p.text)],
     ['Ear Cuffs & Climbers', (p) => /ear ?cuff|climber/.test(p.text)],
     ['Drops & Danglers', (p) => /drop|dangle|chandbali/.test(p.name) && !/jhumka/.test(p.name)],
     ['Studs, Hoops & Minimal', (p) => /\bstuds?\b|hoop|minimal|korean/.test(p.text) && !/jhumka|bugadi|ear ?cuff|climber/.test(p.name)],
@@ -258,7 +267,7 @@ async function main() {
   const newest = Math.max(...media.map((m) => Date.parse(m.timestamp)))
   fs.mkdirSync(IMG_DIR, { recursive: true })
 
-  const added = [], needsPrice = [], skipped = [], updated = new Set()
+  const added = [], needsPrice = [], skipped = [], updated = new Set(), soldOut = []
   for (const post of [...media].sort((a, b) => Date.parse(b.timestamp) - Date.parse(a.timestamp))) {
     const o = overrides[post.id] || {}
     if (o.skip) { skipped.push(post); continue }
@@ -268,6 +277,9 @@ async function main() {
       if (o.cat && o.cat !== p.cat) { p.cat = o.cat; updated.add(p.id) }
       if (o.desc && o.desc !== p.desc) { p.desc = o.desc; updated.add(p.id) }
       if (o.price != null && o.price !== p.price) { if (p.mrp <= p.price) p.mrp = o.price; p.price = o.price; p.mrp = Math.max(p.mrp, p.price); updated.add(p.id) }
+      // A caption edited to say "Sold out" marks the piece sold out on the site. (Restocking is done in admin,
+      // so a caption without "sold out" never changes the stock.)
+      if (isSoldOut(post.caption) && p.stock > 0) { p.stock = 0; soldOut.push(p.name) }
       continue
     }
     const price = o.price ?? parsePrice(post.caption)
@@ -292,15 +304,27 @@ async function main() {
   for (const p of catalog.products) {
     const styles = (p.igId && overrides[p.igId]?.styles) || stylesOf(p)
     if (styles.length) p.styles = styles; else delete p.styles
+    // Extra categories: from instagram-products.json ("also"), else the default below for pieces that never
+    // had any set. A choice made in Admin (even "none") is kept.
+    const also = p.igId && overrides[p.igId]?.also
+    if (also) p.also = also
+    else if (p.also === undefined && alsoFor(p).length) p.also = alsoFor(p)
   }
   catalog.settings.styles = STYLE_ORDER
   catalog.settings.ig ||= 'bhuvi.ornaments' // Instagram username, used for the "Message us on Instagram" link
   const liveIds = new Set(catalog.products.map((p) => p.id))
-  const order = ['Necklaces', 'Earrings', 'Bracelets', 'Bangles', 'Anklets', 'Rings', 'Hair Accessories', 'Bridal']
-  const used = [...new Set(catalog.products.map((p) => p.cat))]
+  const order = ['Necklaces', 'Earrings', 'Bugadi', 'Ear Cuffs', 'Bracelets', 'Bangles', 'Anklets', 'Anti-Tarnish', 'Rings', 'Hair Accessories', 'Bridal']
+  const used = [...new Set(catalog.products.flatMap((p) => [p.cat, ...(p.also || [])]))]
   // Keep the categories (and order) set in Admin → Categories, even empty ones; add any new ones in use.
   const known = catalog.settings.cats || []
-  catalog.settings.cats = [...known, ...[...order.filter((c) => used.includes(c)), ...used.filter((c) => !order.includes(c))].filter((c) => !known.includes(c))]
+  const cats = [...known]
+  for (const c of [...order.filter((c) => used.includes(c)), ...used.filter((c) => !order.includes(c))]) {
+    if (cats.includes(c)) continue
+    // Slot a new category in after the one it follows in `order` (Bugadi after Earrings), else at the end.
+    const before = order.slice(0, order.indexOf(c)).reverse().find((x) => cats.includes(x))
+    cats.splice(before ? cats.indexOf(before) + 1 : cats.length, 0, c)
+  }
+  catalog.settings.cats = cats
   for (const o of catalog.offers || []) {
     o.items = Object.fromEntries(Object.entries(o.items || {}).filter(([id]) => liveIds.has(id)))
     if (!Object.keys(o.items).length) o.active = false
@@ -309,6 +333,7 @@ async function main() {
   fs.writeFileSync(CATALOG, JSON.stringify(catalog, null, 2) + '\n') // local copy
 
   console.log(`Added ${added.length} products, updated ${updated.size} (${catalog.products.length} in the catalogue).`)
+  if (soldOut.length) console.log(`Marked sold out (caption says so): ${soldOut.join(', ')}`)
   if (skipped.length) console.log(`Skipped ${skipped.length} posts marked "skip" in instagram-products.json.`)
   if (needsPrice.length) {
     console.log(`\nNo price found for ${needsPrice.length} posts. Add "price" for them in scripts/instagram-products.json and re-run:`)

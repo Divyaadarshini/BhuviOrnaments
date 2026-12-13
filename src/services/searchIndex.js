@@ -1,17 +1,18 @@
+import { catsOf, inCat } from './categories'
 // Search suggestions built from the products on the site: categories, style filters (Jhumkas,
 // Bugadi…), words that appear in product names (Lakshmi, Peacock, Pearl…), and matching products.
 const STOP = new Set(['with', 'and', 'the', 'for', 'set', 'sets', 'pair', 'pairs', 'designs', 'design', 'collection', 'touch', 'every', 'simple', 'pretty', 'elegant', 'elegance', 'beautiful', 'beauty', 'charm', 'detail', 'little', 'traditional', 'available', 'new'])
 const cap = (w) => w.charAt(0).toUpperCase() + w.slice(1)
-export const textOf = (p) => [p.name, p.cat, p.desc, p.tags, p.sku].join(' ').toLowerCase()
+export const textOf = (p) => [p.name, catsOf(p).join(' '), p.desc, p.tags, p.sku].join(' ').toLowerCase()
 
 export function buildIndex(products, settings) {
   const texts = products.map(textOf)
   const count = (term) => texts.filter((t) => t.includes(term.toLowerCase())).length
   const out = []
-  for (const c of settings.cats || []) out.push({ kind: 'cat', label: c, to: `/shop/${c.toLowerCase()}`, n: products.filter((p) => p.cat === c).length })
+  for (const c of settings.cats || []) out.push({ kind: 'cat', label: c, to: `/shop/${c.toLowerCase()}`, n: products.filter((p) => inCat(p, c)).length })
   for (const [c, list] of Object.entries(settings.styles || {}))
     for (const s of list) {
-      const n = products.filter((p) => p.cat === c && p.styles?.includes(s)).length
+      const n = products.filter((p) => inCat(p, c) && p.styles?.includes(s)).length
       if (n) out.push({ kind: 'style', label: s, sub: c, to: `/shop/${c.toLowerCase()}?style=${encodeURIComponent(s)}`, n })
     }
   const seen = new Set(out.map((o) => o.label.toLowerCase()))
@@ -29,7 +30,7 @@ export function buildIndex(products, settings) {
 }
 
 // Always listed first under "Popular searches" (by label), then the biggest categories and styles.
-export const PINNED = ['Ear Cuffs & Climbers', 'Bugadi']
+export const PINNED = ['Ear Cuffs', 'Bugadi', 'Anti-Tarnish']
 
 // Best matches for what has been typed: keywords whose words start with it, then products.
 // With nothing typed: the popular searches.
