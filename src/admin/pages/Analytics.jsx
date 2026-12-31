@@ -40,6 +40,19 @@ function VisitorsChart({ days }) {
     </div>)
 }
 
+// Link for team members who don't have the admin login: opening it leaves their browser out of the counts.
+function TeamLink() {
+  const url = `${location.origin}/dont-count-me`, [msg, setMsg] = useState('')
+  const copy = async () => { try { await navigator.clipboard.writeText(url); setMsg('Copied') } catch { setMsg('Press and hold the link to copy it') } }
+  return (
+    <div className="an-card">
+      <h3>“Don’t count me” link for your team</h3>
+      <p className="cc" style={{ marginTop: 0 }}>For people without the admin login. They open it once in each browser they use, and their shop visits are left out. It gives no admin access. Share it only with your team: a shopper who opens it is left out too.</p>
+      <div className="bar2" style={{ flexWrap: 'wrap', marginBottom: 0 }}><input readOnly aria-label="Don’t count me link" value={url} onFocus={(e) => e.target.select()} style={{ flex: '1 1 220px', maxWidth: 420 }} />
+        <button type="button" className="btn ghost" onClick={copy}>Copy link</button><span className="ok" role="status">{msg}</span></div>
+    </div>)
+}
+
 function BarList({ title, rows, empty }) {
   const max = Math.max(1, ...rows.map((r) => r[1]))
   return (
@@ -85,7 +98,7 @@ export default function Analytics() {
       <div className="an-seg" role="group" aria-label="Period">{PERIODS.map(([n, l]) => <button key={n} type="button" className={days === n ? 'on' : ''} onClick={() => setDays(n)}>{l}</button>)}</div>
       <button className="btn ghost" onClick={load}>Refresh</button>
     </div>
-    <p className="an-privacy">🔒 Anonymous counts only. No cookies, no names, phone numbers, addresses or IP addresses are collected, and nothing links a count to a person. Visitors whose browser asks not to be tracked are not counted, and your own visits to admin are never counted.</p>
+    <p className="an-privacy">🔒 Anonymous counts only. No cookies, no names, phone numbers, addresses or IP addresses are collected, and nothing links a count to a person. Visitors whose browser asks not to be tracked are not counted, and neither is any browser that has signed in to this admin (even after you log out) or opened the team link below. Sign in once in each browser you use, on your phone too, to keep your own shop visits out.</p>
 
     {!res.configured ? <div className="an-card an-setup">
       <h3>Turn on analytics</h3>
@@ -125,5 +138,6 @@ export default function Analytics() {
         <BarList title="Top searches" rows={view.searches} empty="No searches yet. Only the shop's own keywords are counted, never what people type freely." />
       </div>
     </>}
+    <TeamLink />
   </>)
 }

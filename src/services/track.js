@@ -4,14 +4,19 @@
 // • No cookies, no IDs, no personal details. Only "+1 to this counter" is sent.
 // • "Once per person per day" is remembered in THIS browser only (localStorage "bo_seen"); it is never sent.
 // • Visitors whose browser asks not to be tracked (Do Not Track / Global Privacy Control) are not counted.
-// • The admin screen is never counted.
-const SEEN = 'bo_seen'
+// • The admin screen is never counted, and neither is anything else done in a browser that has signed in to
+//   admin or opened the team's "don't count me" link (/dont-count-me). That is remembered in THIS browser only (localStorage "bo_owner"),
+//   stays after logging out or the login expiring, and is never sent.
+const SEEN = 'bo_seen', OWNER = 'bo_owner'
+export const markOwner = () => { try { localStorage.setItem(OWNER, '1') } catch {} }
+export const unmarkOwner = () => { try { localStorage.removeItem(OWNER) } catch {} }
+export const isOwner = () => { try { return localStorage.getItem(OWNER) === '1' } catch { return false } }
 const today = () => new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10) // India's day, like the server
 
 const off = () => {
   if (typeof window === 'undefined') return true
   const n = navigator
-  return n.doNotTrack === '1' || window.doNotTrack === '1' || n.globalPrivacyControl === true || n.webdriver || location.pathname.startsWith('/admin')
+  return n.doNotTrack === '1' || window.doNotTrack === '1' || n.globalPrivacyControl === true || n.webdriver || location.pathname.startsWith('/admin') || isOwner()
 }
 
 let queue = [], timer = null

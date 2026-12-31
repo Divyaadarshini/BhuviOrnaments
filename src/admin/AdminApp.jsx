@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { NavLink, Routes, Route } from 'react-router-dom'
 import { adminApi } from './adminApi'
+import { markOwner } from '../services/track'
 import { AdminProvider, SaveStatus } from './AdminContext'
 import Products from './pages/Products'
 import Categories from './pages/Categories'
@@ -13,6 +14,7 @@ import { AskHost } from './ui'
 import './admin.css'
 export default function AdminApp() {
   const [ok, setOk] = useState(adminApi.isAuthed()), [pw, setPw] = useState(''), [err, setErr] = useState(''), [busy, setBusy] = useState(false)
+  useEffect(() => { if (ok) markOwner() }, [ok]) // signed in: leave this browser out of the shop's analytics from now on
   const go = async (e) => {
     e.preventDefault(); setBusy(true); setErr('')
     try { await adminApi.login(pw); setPw(''); setOk(true) } catch (x) { setErr(x.message) } finally { setBusy(false) }

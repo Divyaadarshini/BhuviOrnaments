@@ -9,6 +9,7 @@ import Home from './pages/Home'
 import Shop from './pages/Shop'
 import Product from './pages/Product'
 import ComingSoon from './pages/ComingSoon'
+import DontCount from './pages/DontCount'
 import { trackOnce } from './services/track'
 import { COMING_SOON } from './config'
 const AdminApp = lazy(() => import('./admin/AdminApp')) // admin code is a separate chunk; customers never download it
@@ -30,6 +31,7 @@ export default function App() {
   useEffect(() => { document.title = location.pathname.startsWith('/admin') ? 'Bhuvi admin' : document.title }, [])
   return (<Routes>
     <Route path="/admin/*" element={<Suspense fallback={<div className="empty">Loading…</div>}><AdminApp /></Suspense>} />
+    <Route path="/dont-count-me" element={<DontCount />} />
     <Route path="*" element={COMING_SOON ? <ComingSoon /> : <CatalogProvider><Shell /></CatalogProvider>} />
   </Routes>)
 }
