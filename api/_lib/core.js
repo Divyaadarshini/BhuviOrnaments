@@ -15,7 +15,7 @@ import { ImportError, runImport } from './instagram.js'
 
 const TOKEN_HOURS = 12
 const MAX_CATALOG = 3 * 1024 * 1024
-const MAX_IMAGE = 4 * 1024 * 1024 // Vercel functions accept bodies up to 4.5 MB; the admin resizes photos well below this
+const MAX_IMAGE = 4 * 1024 * 1024 
 
 export class Conflict extends Error {}
 
