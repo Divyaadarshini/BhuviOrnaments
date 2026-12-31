@@ -1,3 +1,4 @@
 {
+  "functions": { "api/instagram.js": { "maxDuration": 60, "includeFiles": "scripts/instagram-products.json" } },
   "rewrites": [{ "source": "/((?!api/).*)", "destination": "/index.html" }]
 }

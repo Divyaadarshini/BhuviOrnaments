@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { useCatalog } from '../context/CatalogContext'
 import { useCart } from '../context/CartContext'
 import ProductArt from '../components/ProductArt'
@@ -10,10 +10,14 @@ import { fmt } from '../services/catalog'
 import { waLink } from '../services/whatsapp'
 import { WaIcon, IgIcon } from '../components/SocialIcons'
 import { heartRain } from '../services/hearts'
+import { track, trackOnce } from '../services/track'
+import CartButton from '../components/CartButton'
 import { catsOf, inCat } from '../services/categories'
 export default function Product() {
   const { id } = useParams(), { products, settings } = useCatalog(), { add, wish, toggleWish } = useCart()
+  const move = useSearchParams()[0].get('move') && wish.includes(id) // came from the wishlist's "Move to cart" to pick an option
   const p = products.find((x) => x.id === id), [v, setV] = useState(''), [q, setQ] = useState(1), [pic, setPic] = useState(0), [hold, setHold] = useState(false), [tick, setTick] = useState(0), strip = useRef(), rail = useRef()
+  useEffect(() => { if (p) trackOnce('view', p.id) }, [p?.id])
   useEffect(() => { setV(p?.vars[0] || ''); setQ(1); setPic(0); if (p) document.title = `${p.name} — Bhuvi Ornaments` }, [id, p?.name])
   const pics0 = p?.img ? 1 + (p.imgs?.length || 0) : 0
   // Slideshow: move to the next photo every 2 seconds. Pauses while the pointer is over the photo,
@@ -56,16 +60,16 @@ export default function Product() {
         <h1 className="pd-h">{p.name}</h1><PriceTag p={p} big />
         <p>{p.desc}</p>
         <div className="ig-links">
-          {p.ig && <a href={p.ig} target="_blank" rel="noopener noreferrer"><IgIcon />Watch the reel on Instagram</a>}
+          {p.ig && <a href={p.ig} target="_blank" rel="noopener noreferrer" data-track="off" onClick={() => track('reel', p.id)}><IgIcon />Watch the reel on Instagram</a>}
           {settings.ig && <a href={`https://ig.me/m/${settings.ig}`} target="_blank" rel="noopener noreferrer"><IgIcon />Message us on Instagram</a>}
         </div>
         <div className="cc" style={{ color: out ? 'var(--err)' : p.stock > 3 ? 'var(--ok)' : 'var(--warn)' }}>{out ? 'Sold out' : p.stock > 3 ? 'In stock' : `Only ${p.stock} left`}</div>
         {p.vars.length > 0 && <div className="opts">{p.vars.map((x) => <button key={x} className={`chip ${v === x ? 'on' : ''}`} onClick={() => setV(x)}>{x}</button>)}</div>}
         <div className="q" style={{ margin: '12px 0 14px' }}><button onClick={() => setQ(Math.max(1, q - 1))}>−</button><span>{q}</span><button onClick={() => setQ(Math.min(p.stock || 1, q + 1))}>+</button></div>
         <div className="pd-acts">
-          <button className="btn" disabled={out} onClick={() => add(p, v, q)}>{out ? 'Sold out' : 'Add to cart'}</button>
+          {out ? <button className="btn" disabled>Sold out</button> : <CartButton label={move ? 'Move to cart' : 'Add to cart'} onAdd={() => { add(p, v, q); if (move) toggleWish(p.id) }} />}
           {/* A sold-out piece can't be ordered; the WhatsApp button asks about a restock instead. */}
-          <a className="btn wa" target="_blank" rel="noopener noreferrer" href={waLink(settings.wa, out ? `Hi, is ${p.name} coming back in stock? Please let me know when it's available.` : msg)}><WaIcon size={20} mono />{out ? 'Ask about restock' : 'Order on WhatsApp'}</a>
+          <a className="btn wa" target="_blank" rel="noopener noreferrer" data-track={out ? undefined : 'off'} onClick={() => { if (!out) { track('orders'); track('order', p.id) } }} href={waLink(settings.wa, out ? `Hi, is ${p.name} coming back in stock? Please let me know when it's available.` : msg)}><WaIcon size={20} mono />{out ? 'Ask about restock' : 'Order on WhatsApp'}</a>
           <button className={`btn wish ${wish.includes(p.id) ? 'on' : ''}`} aria-pressed={wish.includes(p.id)} onClick={() => { if (!wish.includes(p.id)) heartRain(); toggleWish(p.id) }}>
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" /></svg>
             {wish.includes(p.id) ? 'In wishlist' : 'Wishlist'}
@@ -84,7 +88,7 @@ export default function Product() {
       </div>
     </div>
     {similar.length > 0 && <section className="similar"><div className="wrap">
-      <div className="head"><h2>You may also like</h2>
+      <div className="head"><div className="sim-h"><span className="sim-eyebrow">✦ Handpicked for you</span><h2>You may also like</h2></div>
         <div className="hs-arrows"><button type="button" aria-label="Scroll left" onClick={() => rail.current?.scrollBy({ left: -rail.current.clientWidth * 0.8, behavior: 'smooth' })}>‹</button><button type="button" aria-label="Scroll right" onClick={() => rail.current?.scrollBy({ left: rail.current.clientWidth * 0.8, behavior: 'smooth' })}>›</button></div>
       </div>
       <div className="hscroll" ref={rail}>{similar.map((x) => <ProductCard key={x.id} p={x} />)}</div>

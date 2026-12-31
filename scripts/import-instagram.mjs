@@ -7,6 +7,9 @@
 //                                                     instead of calling the Instagram API
 //   node scripts/import-instagram.mjs --live <url>    update the hosted site's live catalogue (see liveApi below)
 //
+// The rules for reading captions and updating the catalogue live in api/_lib/instagram.js, shared with the
+// "Import from Instagram" button in the admin.
+//
 // Credentials come from .env (IG_ACCESS_TOKEN, IG_USER_ID, optional IG_APP_ID + IG_APP_SECRET).
 // With the app ID and secret set, a short-lived token is swapped for a 60-day one, and that for a
 // non-expiring Page token (IG_PAGE_TOKEN), both saved back to .env. Once IG_PAGE_TOKEN is there it is used directly.
@@ -19,15 +22,13 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { execFileSync } from 'node:child_process'
+import { API, coverUrl, finishCatalog, graph, listMedia, mergePosts } from '../api/_lib/instagram.js'
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const CATALOG = path.join(ROOT, 'public/catalog.json')
 const IMG_DIR = path.join(ROOT, 'public/images/products')
 const OVERRIDES = path.join(ROOT, 'scripts/instagram-products.json')
 const ENV = path.join(ROOT, '.env')
-const API = 'https://graph.facebook.com/v21.0'
-const DEFAULT_STOCK = 10
-const NEW_DAYS = 14
 
 const args = process.argv.slice(2)
 const replace = args.includes('--replace')
@@ -83,13 +84,6 @@ function writeEnvValue(key, value) {
   fs.writeFileSync(ENV, re.test(txt) ? txt.replace(re, `${key}=${value}`) : `${txt.trimEnd()}\n${key}=${value}\n`, { mode: 0o600 })
 }
 
-async function graph(url, token) {
-  const r = await fetch(url, { headers: token ? { Authorization: `Bearer ${token}` } : {} })
-  const j = await r.json()
-  if (j.error) throw new Error(`Instagram API: ${j.error.message}`)
-  return j
-}
-
 async function longLivedToken(env) {
   if (!env.IG_APP_ID || !env.IG_APP_SECRET) return env.IG_ACCESS_TOKEN
   // Meta's token exchange only accepts these as query parameters, sent straight to Meta over HTTPS.
@@ -136,105 +130,8 @@ async function fetchMedia() {
   if (!(env.IG_PAGE_TOKEN || env.IG_ACCESS_TOKEN) || !env.IG_USER_ID) throw new Error('Set IG_ACCESS_TOKEN and IG_USER_ID in .env')
   let token = env.IG_PAGE_TOKEN
   if (!token) { const user = await longLivedToken(env); token = (await pageToken(env, user)) || user }
-  const fields = 'id,caption,media_type,media_product_type,media_url,thumbnail_url,permalink,timestamp,children{media_type,media_url,thumbnail_url}'
-  let url = `${API}/${env.IG_USER_ID}/media?limit=50&fields=${fields}`
-  const all = []
-  while (url) {
-    const j = await graph(url, token)
-    all.push(...j.data)
-    url = j.paging?.next ? j.paging.next.replace(/access_token=[^&]+&?/, '') : null
-  }
-  return all
+  return listMedia(token, env.IG_USER_ID)
 }
-
-// ---- caption parsing ----
-const EMOJI = /[\p{Extended_Pictographic}\u{FE0F}\u{200D}\u{1F3FB}-\u{1F3FF}]/gu
-export function parsePrice(caption = '') {
-  const re = /(🏷️|🏷|🔖)?\s*(₹|Rs\.?)?\s*(\d[\d,]{1,5})/g
-  const found = []
-  let m
-  while ((m = re.exec(caption))) {
-    if (!m[1] && !m[2]) continue
-    const before = caption.slice(Math.max(0, m.index - 14), m.index).toLowerCase()
-    if (/above|over|under|whatsapp/.test(before)) continue
-    const n = Number(m[3].replace(/,/g, ''))
-    if (n >= 50 && n <= 20000) found.push({ n, tagged: !!m[1] })
-  }
-  return (found.find((f) => f.tagged) || found[0])?.n ?? null
-}
-const isSoldOut = (c = '') => /sold\s*out|out\s*of\s*stock/i.test(c)
-const NOISE = /₹|\bRs\.?\s*\d|DM us|WhatsApp|Shipping|Sold\s*out|Limited Stock|🏷|🔖|📩|💌|📱|🚚/i
-function description(caption = '') {
-  const lines = caption.replace(/#\S+/g, '').split('\n').map((s) => s.replace(EMOJI, '').trim()).filter((s) => s && !NOISE.test(s))
-  // Drop headline lines at the top ("Pretty Star Bugadis!"); the product name already says that.
-  while (lines.length > 1 && lines[0].length < 70 && !/\.$/.test(lines[0])) lines.shift()
-  const parts = lines.join('\n').split(/\n+|(?<=[.!?])\s+/).map((s) => s.replace(/\s+/g, ' ').trim())
-  return parts.filter((s) => s && !NOISE.test(s) && !/^(each|only|\/-|set is|anti-tarnish)$/i.test(s)).join(' ').replace(/\s+([.,!?])/g, '$1').trim()
-}
-function guessName(caption = '') {
-  const first = caption.split('\n').map((s) => s.replace(EMOJI, '').replace(/#\S+/g, '').trim()).find((s) => s && !NOISE.test(s)) || 'Bhuvi Ornament'
-  return first.replace(/^new!?\s+/i, '').replace(/!+\s.*$/, '').replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').replace(/[!.]+$/, '').trim().slice(0, 60)
-}
-// The product name (first caption line) decides first; the rest of the caption only when the name says nothing.
-function catFrom(t) {
-  if (/jadai|billai|hair accessor/.test(t)) return 'Hair Accessories'
-  if (/necklace set|choker/.test(t)) return 'Necklaces'
-  if (/necklace (and|&|with)( matching)? earrings|set\b.*earrings|choker/.test(t)) return 'Necklaces' // sets live under Necklaces
-  if (/kolusu|anklet|payal|kolus/.test(t)) return 'Anklets'
-  if (/bugadi/.test(t)) return 'Bugadi' // its own category since Dec 2026
-  if (/bracelet|bangle/.test(t)) return 'Bracelets'
-  if (/earring|jhumka|ear ?cuff|bugadi|climber|\bstuds?\b|hoop|chandbali/.test(t)) return 'Earrings'
-  if (/necklace|chain|pendant|haram|malai/.test(t)) return 'Necklaces'
-  return null
-}
-function guessCat(caption = '') {
-  return catFrom(guessName(caption).toLowerCase()) || catFrom(caption.replace(/#\S+/g, '').toLowerCase()) || 'Necklaces'
-}
-function material(caption = '') {
-  const c = caption.toLowerCase(), m = []
-  if (/anti[- ]?tarnish/.test(c)) m.push('Anti-tarnish finish')
-  if (/oxidi[sz]ed/.test(c)) m.push('Oxidised silver-tone finish')
-  if (/antique/.test(c)) m.push('Antique gold-tone finish')
-  return m.join(', ') || 'Imitation jewellery'
-}
-// Style filters shown inside a category on the shop page. A "styles" list in instagram-products.json wins.
-// Categories a piece is also listed in, by its main category (a bugadi also shows under Earrings).
-const ALSO = { Bugadi: ['Earrings'] }
-// …and by what the piece is: ear cuffs/climbers and anti-tarnish pieces get their own category pages too.
-const ALSO_RULES = [
-  ['Ear Cuffs', (p) => (p.styles || []).includes('Ear Cuffs & Climbers')],
-  ['Anti-Tarnish', (p) => (p.styles || []).some((s) => s.startsWith('Anti-Tarnish')) || /anti[\s-]?tarnish/i.test(p.name)],
-]
-const alsoFor = (p) => [...new Set([...(ALSO[p.cat] || []), ...ALSO_RULES.filter(([, t]) => t(p)).map(([c]) => c)])].filter((c) => c !== p.cat)
-
-const STYLE_RULES = {
-  Earrings: [
-    ['Jhumkas', (p) => /jhumka/.test(p.text)],
-    ['Ear Cuffs & Climbers', (p) => /ear ?cuff|climber/.test(p.text)],
-    ['Drops & Danglers', (p) => /drop|dangle|chandbali/.test(p.name) && !/jhumka/.test(p.name)],
-    ['Studs, Hoops & Minimal', (p) => /\bstuds?\b|hoop|minimal|korean/.test(p.text) && !/jhumka|bugadi|ear ?cuff|climber/.test(p.name)],
-    ['Statement', (p) => /statement/.test(p.name)],
-    ['Multi-pair Packs', (p) => /\d+ pairs/.test(p.name)],
-    ['Oxidised', (p) => /oxidi[sz]ed/.test(p.all)],
-    ['Antique', (p) => /antique/.test(p.all)],
-    ['Anti-Tarnish', (p) => /anti[- ]?tarnish/.test(p.all)],
-  ],
-  Necklaces: [
-    ['Sets with Earrings', (p) => /\bset\b|earrings?/.test(p.name) || /(matching|and|with) earrings/.test(p.text)],
-    ['Anti-Tarnish Chains', (p) => /anti[- ]?tarnish/.test(p.all)],
-    ['Invisible Chains', (p) => /invisible/.test(p.text)],
-    ['Layered', (p) => /double|layer/.test(p.name)],
-    ['Traditional & Temple', (p) => /lakshmi|venkatachalapathy|temple|traditional/.test(p.text)],
-  ],
-}
-export const STYLE_ORDER = Object.fromEntries(Object.entries(STYLE_RULES).map(([c, r]) => [c, r.map(([s]) => s)]))
-function stylesOf(p) {
-  const name = p.name.toLowerCase(), text = `${name} ${p.desc || ''}`.toLowerCase()
-  const ctx = { name, text, all: `${text} ${(p.mat || '').toLowerCase()}` }
-  return (STYLE_RULES[p.cat] || []).filter(([, test]) => test(ctx)).map(([s]) => s)
-}
-const tagsOf =(c = '') => (c.match(/#\w+/g) || []).map((t) => t.slice(1).toLowerCase()).filter((t) => !['bhuviornaments', 'coimbatore'].includes(t)).join(' ')
-const slug = (s) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 
 function saveImage(post, dest) {
   const tmp = `${dest}.download`
@@ -242,7 +139,7 @@ function saveImage(post, dest) {
   return (async () => {
     if (local && fs.existsSync(local)) fs.copyFileSync(local, tmp)
     else {
-      const url = post.thumbnail_url || post.media_url || post.children?.data?.[0]?.media_url
+      const url = coverUrl(post)
       const r = await fetch(url)
       if (!r.ok) throw new Error(`cover download failed (${r.status})`)
       fs.writeFileSync(tmp, Buffer.from(await r.arrayBuffer()))
@@ -261,78 +158,19 @@ async function main() {
   const remote = site && await site.load()
   const catalog = remote?.catalog || JSON.parse(fs.readFileSync(CATALOG, 'utf8'))
   if (site) console.log(remote ? `Using the live catalogue from ${live}.` : `${live} has no saved catalogue yet; starting from public/catalog.json.`)
-  const kept = catalog.products.filter((p) => p.igId || !replace)
-  const byIg = new Map(kept.filter((p) => p.igId).map((p) => [p.igId, p]))
-  const ids = new Set(kept.map((p) => p.id))
-  const newest = Math.max(...media.map((m) => Date.parse(m.timestamp)))
+  const { added, kept, changed, skipped, needsPrice } = mergePosts(catalog, media, overrides, { replace })
   fs.mkdirSync(IMG_DIR, { recursive: true })
-
-  const added = [], needsPrice = [], skipped = [], updated = new Set(), soldOut = []
-  for (const post of [...media].sort((a, b) => Date.parse(b.timestamp) - Date.parse(a.timestamp))) {
-    const o = overrides[post.id] || {}
-    if (o.skip) { skipped.push(post); continue }
-    if (byIg.has(post.id)) { // already on the site: only the name, category and price from the file are re-applied
-      const p = byIg.get(post.id)
-      if (o.name && o.name !== p.name) { p.name = o.name; updated.add(p.id) }
-      if (o.cat && o.cat !== p.cat) { p.cat = o.cat; updated.add(p.id) }
-      if (o.desc && o.desc !== p.desc) { p.desc = o.desc; updated.add(p.id) }
-      if (o.price != null && o.price !== p.price) { if (p.mrp <= p.price) p.mrp = o.price; p.price = o.price; p.mrp = Math.max(p.mrp, p.price); updated.add(p.id) }
-      // A caption edited to say "Sold out" marks the piece sold out on the site. (Restocking is done in admin,
-      // so a caption without "sold out" never changes the stock.)
-      if (isSoldOut(post.caption) && p.stock > 0) { p.stock = 0; soldOut.push(p.name) }
-      continue
-    }
-    const price = o.price ?? parsePrice(post.caption)
-    const name = o.name || guessName(post.caption)
-    if (price == null) { needsPrice.push({ name, post }); continue }
-    let id = slug(name) || `ig-${post.id}`
-    for (let n = 2; ids.has(id); n++) id = `${slug(name)}-${n}`
-    ids.add(id)
-    let img = `/images/products/${id}.jpg`
+  for (const { product, post } of added) {
+    const img = `/images/products/${product.id}.jpg`
     await saveImage(post, path.join(ROOT, 'public', img))
-    if (site) img = await site.upload(path.join(ROOT, 'public', img), id)
-    added.push({
-      id, name, cat: o.cat || guessCat(post.caption), price, mrp: price,
-      stock: isSoldOut(post.caption) ? 0 : DEFAULT_STOCK,
-      tags: tagsOf(post.caption), isNew: newest - Date.parse(post.timestamp) <= NEW_DAYS * 864e5, best: false,
-      desc: o.desc || description(post.caption) || name, vars: [], mat: material(post.caption),
-      sku: `BO-${post.id.slice(-6)}`, img, igId: post.id, ig: post.permalink, posted: post.timestamp.slice(0, 10),
-    })
+    product.img = site ? await site.upload(path.join(ROOT, 'public', img), product.id) : img
   }
-
-  catalog.products = [...added, ...kept].sort((a, b) => (b.posted || '').localeCompare(a.posted || ''))
-  for (const p of catalog.products) {
-    const styles = (p.igId && overrides[p.igId]?.styles) || stylesOf(p)
-    if (styles.length) p.styles = styles; else delete p.styles
-    // Extra categories: from instagram-products.json ("also"), else the default below for pieces that never
-    // had any set. A choice made in Admin (even "none") is kept.
-    const also = p.igId && overrides[p.igId]?.also
-    if (also) p.also = also
-    else if (p.also === undefined && alsoFor(p).length) p.also = alsoFor(p)
-  }
-  catalog.settings.styles = STYLE_ORDER
-  catalog.settings.ig ||= 'bhuvi.ornaments' // Instagram username, used for the "Message us on Instagram" link
-  const liveIds = new Set(catalog.products.map((p) => p.id))
-  const order = ['Necklaces', 'Earrings', 'Bugadi', 'Ear Cuffs', 'Bracelets', 'Bangles', 'Anklets', 'Anti-Tarnish', 'Rings', 'Hair Accessories', 'Bridal']
-  const used = [...new Set(catalog.products.flatMap((p) => [p.cat, ...(p.also || [])]))]
-  // Keep the categories (and order) set in Admin → Categories, even empty ones; add any new ones in use.
-  const known = catalog.settings.cats || []
-  const cats = [...known]
-  for (const c of [...order.filter((c) => used.includes(c)), ...used.filter((c) => !order.includes(c))]) {
-    if (cats.includes(c)) continue
-    // Slot a new category in after the one it follows in `order` (Bugadi after Earrings), else at the end.
-    const before = order.slice(0, order.indexOf(c)).reverse().find((x) => cats.includes(x))
-    cats.splice(before ? cats.indexOf(before) + 1 : cats.length, 0, c)
-  }
-  catalog.settings.cats = cats
-  for (const o of catalog.offers || []) {
-    o.items = Object.fromEntries(Object.entries(o.items || {}).filter(([id]) => liveIds.has(id)))
-    if (!Object.keys(o.items).length) o.active = false
-  }
+  finishCatalog(catalog, added.map((a) => a.product), kept, overrides)
   if (site) { await site.save(catalog, remote?.version); console.log(`Saved to ${live}.`) } // site first; stop here if it refused
   fs.writeFileSync(CATALOG, JSON.stringify(catalog, null, 2) + '\n') // local copy
 
-  console.log(`Added ${added.length} products, updated ${updated.size} (${catalog.products.length} in the catalogue).`)
+  const updated = changed.filter((c) => c.changes.some((x) => x.field !== 'stock')), soldOut = changed.filter((c) => c.changes.some((x) => x.field === 'stock')).map((c) => c.name)
+  console.log(`Added ${added.length} products, updated ${updated.length} (${catalog.products.length} in the catalogue).`)
   if (soldOut.length) console.log(`Marked sold out (caption says so): ${soldOut.join(', ')}`)
   if (skipped.length) console.log(`Skipped ${skipped.length} posts marked "skip" in instagram-products.json.`)
   if (needsPrice.length) {

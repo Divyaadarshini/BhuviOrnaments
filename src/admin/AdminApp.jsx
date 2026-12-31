@@ -8,6 +8,7 @@ import Offers from './pages/Offers'
 import Coupons from './pages/Coupons'
 import Settings from './pages/Settings'
 import Publish from './pages/Publish'
+import Analytics from './pages/Analytics'
 import { AskHost } from './ui'
 import './admin.css'
 export default function AdminApp() {
@@ -21,7 +22,7 @@ export default function AdminApp() {
       <meta name="robots" content="noindex" /><h1>Bhuvi admin</h1><p className="cc">Enter the admin passcode</p>
       <input type="password" autoComplete="current-password" value={pw} onChange={(e) => setPw(e.target.value)} />
       <p className="er" style={{ minHeight: 24 }}>{err}</p><button className="btn" style={{ width: '100%' }} disabled={busy}>{busy ? 'Checking…' : 'Log in'}</button></form>)
-  const tabs = [['/admin', 'Products', true], ['/admin/categories', 'Categories'], ['/admin/offers', 'Offers'], ['/admin/coupons', 'Coupons'], ['/admin/settings', 'Settings'], ['/admin/publish', 'Backup']]
+  const tabs = [['/admin', 'Products', true], ['/admin/categories', 'Categories'], ['/admin/analytics', 'Analytics'], ['/admin/offers', 'Offers'], ['/admin/coupons', 'Coupons'], ['/admin/settings', 'Settings'], ['/admin/publish', 'Backup']]
   const out = () => { adminApi.logout(); setOk(false) }
   return (
     <AdminProvider onLoggedOut={() => setErr('Your login expired. Log in again; your last change was not saved.')}>
@@ -30,7 +31,7 @@ export default function AdminApp() {
         <button className="btn ghost" onClick={out}>Log out</button></div>
         <div className="wrap adm-status"><SaveStatus />{err && <span className="sv er">{err} <button className="btn ghost" onClick={out}>Log in</button></span>}</div></div>
         <div className="wrap" style={{ padding: '20px 20px 60px' }}>
-          <Routes><Route index element={<Products />} /><Route path="categories" element={<Categories />} /><Route path="offers" element={<Offers />} /><Route path="coupons" element={<Coupons />} /><Route path="settings" element={<Settings />} /><Route path="publish" element={<Publish />} /></Routes>
+          <Routes><Route index element={<Products />} /><Route path="categories" element={<Categories />} /><Route path="analytics" element={<Analytics />} /><Route path="offers" element={<Offers />} /><Route path="coupons" element={<Coupons />} /><Route path="settings" element={<Settings />} /><Route path="publish" element={<Publish />} /></Routes>
         </div></div>
       <AskHost />
     </AdminProvider>)

@@ -40,11 +40,416 @@
     "free": 599,
     "catImgs": {
       "Earrings": {
-        "y": 10
+        "y": 31
+      },
+      "Bugadi": {
+        "x": 34,
+        "y": 16
+      },
+      "Ear Cuffs": {
+        "img": "/images/products/peacock-full-ear-cuffs.jpg",
+        "x": 42,
+        "y": 17
+      },
+      "Bracelets": {
+        "x": 37,
+        "y": 43
+      },
+      "Anti-Tarnish": {
+        "img": "/images/products/bow-pendant-necklace.jpg",
+        "x": 40,
+        "y": 55
       }
     }
   },
   "products": [
+    {
+      "id": "jasmine-kemp-bugadi",
+      "name": "Jasmine Kemp Bugadi",
+      "cat": "Bugadi",
+      "price": 179,
+      "mrp": 179,
+      "stock": 10,
+      "tags": "jasminebugadi kempjewellery bugadi",
+      "isNew": true,
+      "best": false,
+      "desc": "A beautiful traditional touch with charming stone details and delicate pearl drops. Absolutely pretty and perfect for your traditional looks!",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-205857",
+      "img": "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/jasmine-kemp-bugadi-JMr146xIGCKqz4gW1voWoggp7xLu0n.jpg",
+      "igId": "18113432951205857",
+      "ig": "https://www.instagram.com/reel/DhmivTNxQhf/",
+      "posted": "2026-12-31",
+      "also": [
+        "Earrings"
+      ]
+    },
+    {
+      "id": "for-the-little-princesses-full-ear-cuffs",
+      "name": "Little Princess Full Ear Cuffs",
+      "cat": "Earrings",
+      "price": 589,
+      "mrp": 589,
+      "stock": 2,
+      "tags": "fullearcuffs littleprincess kidstraditionaljewellery",
+      "isNew": true,
+      "best": false,
+      "desc": "Make your little girl's traditional look extra special with these beautiful full ear cuffs! Featuring intricate gold-tone detailing, colourful stone accents and delicate pearl drops. Perfect for festive occasions and traditional celebrations!",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-088437",
+      "img": "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/for-the-little-princesses-full-ear-cuffs-IcqlxwXVq8ZANakgEO2sL6h6A9g5TH.jpg",
+      "igId": "18126530357088437",
+      "ig": "https://www.instagram.com/reel/Dhh7ItoRopK/",
+      "posted": "2026-12-29",
+      "styles": [
+        "Ear Cuffs & Climbers"
+      ],
+      "also": [
+        "Ear Cuffs"
+      ]
+    },
+    {
+      "id": "multicolour-stone-ear-cuffs",
+      "name": "Multicolour Stone Ear Cuffs",
+      "cat": "Earrings",
+      "price": 219,
+      "mrp": 219,
+      "stock": 2,
+      "tags": "stoneearclimbers earclimbers dailywearjewellery",
+      "isNew": true,
+      "best": false,
+      "desc": "Give your look a colourful touch with these beautiful gold-tone ear climbers, featuring pink, green and white stone detailing with a sparkling floral accent. Perfect for adding a little charm to your everyday style!",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-215716",
+      "img": "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/multicolour-stone-ear-cuffs-ARJtFLYsdD16MqWWefTUdiZetKQ0aM.jpg",
+      "igId": "17969688870215716",
+      "ig": "https://www.instagram.com/reel/Dhe1ZRvz_yi/",
+      "posted": "2026-12-28",
+      "styles": [
+        "Ear Cuffs & Climbers"
+      ],
+      "also": [
+        "Ear Cuffs"
+      ]
+    },
+    {
+      "id": "cute-bird-necklace-set",
+      "name": "Cute Bird Necklace Set",
+      "cat": "Necklaces",
+      "price": 489,
+      "mrp": 489,
+      "stock": 1,
+      "tags": "birdnecklace traditionaljewellery dailywearjewellery",
+      "isNew": true,
+      "best": false,
+      "desc": "A beautiful gold-tone necklace set featuring delicate bird-inspired detailing, pretty pink and white stone accents, and tiny pearl drops. Comes with matching earrings to complete the look!",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-104869",
+      "img": "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/cute-bird-necklace-set-btlGyFasCUndcnbkWku4IgKxrMdT3o.jpg",
+      "igId": "18003376515104869",
+      "ig": "https://www.instagram.com/reel/DhcgID7RG8z/",
+      "posted": "2026-12-27",
+      "styles": [
+        "Sets with Earrings"
+      ],
+      "imgLabel": "Necklace",
+      "imgs": [
+        [
+          "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/cute-bird-necklace-set-a9SDEh5VN4T71ieKt4y98E62u7ZLKX.jpg",
+          "Earrings"
+        ],
+        [
+          "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/cute-bird-necklace-set-5Pgqcw44cDT0ugJrvsgj66RArGhXAx.jpg",
+          ""
+        ]
+      ],
+      "also": []
+    },
+    {
+      "id": "kemp-style-ear-cuffs-statement-piece",
+      "name": "Kemp Style Ear Cuffs – Statement piece",
+      "cat": "Earrings",
+      "price": 259,
+      "mrp": 259,
+      "stock": 4,
+      "tags": "kempjewellery kempearcuffs earcuffs",
+      "isNew": true,
+      "best": false,
+      "desc": "Add a pop of traditional colour to your look with these beautiful gold-tone ear cuffs, featuring red and green kemp stones, sparkling white stones and a delicate pearl drop. Perfect for festive and traditional occasions!",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-793845",
+      "img": "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/kemp-style-ear-cuffs-statement-piece-6MDvy7hEQZdDxjdknmI2rha1dA6Nng.jpg",
+      "igId": "18137858011793845",
+      "ig": "https://www.instagram.com/reel/DhXrVz-xh7F/",
+      "posted": "2026-12-25",
+      "styles": [
+        "Ear Cuffs & Climbers",
+        "Statement"
+      ],
+      "also": [
+        "Ear Cuffs"
+      ]
+    },
+    {
+      "id": "crystal-needle-ear-cuffs",
+      "name": "Crystal Needle Ear Cuffs",
+      "cat": "Earrings",
+      "price": 99,
+      "mrp": 99,
+      "stock": 1,
+      "tags": "needleearcuff earcuffs minimaljewellery",
+      "isNew": true,
+      "best": false,
+      "desc": "Give your ears a glamorous upgrade with this beautiful Square Crystal Ear Cuff! Featuring four dazzling square-cut white stones arranged along a delicate golden needle design, this beauty adds a touch of sparkle and elegance to your look. Perfect for those who love minimal yet eye-catching jewellery!",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-719895",
+      "img": "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/crystal-needle-ear-cuffs-7LtbL8dEvaekofzHVOZ5BmRvN6jbL4.jpg",
+      "igId": "18148779481719895",
+      "ig": "https://www.instagram.com/reel/DhU3aTARpN1/",
+      "posted": "2026-12-24",
+      "styles": [
+        "Ear Cuffs & Climbers"
+      ],
+      "also": [
+        "Ear Cuffs"
+      ]
+    },
+    {
+      "id": "minimalist-leaf-ear-climbers-simple-pretty",
+      "name": "Minimalist Leaf Ear Climbers - Simple & Pretty",
+      "cat": "Earrings",
+      "price": 169,
+      "mrp": 169,
+      "stock": 3,
+      "tags": "leafearclimbers dailywearjewellery earclimbers",
+      "isNew": true,
+      "best": false,
+      "desc": "Add a subtle sparkle to your everyday look with these beautiful gold-tone ear climbers, featuring a delicate leaf design with sparkling stone detailing. Perfect for everyday wear!",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-100413",
+      "img": "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/minimalist-leaf-ear-climbers-simple-pretty-NrcrDXdjOiLSN7s9qt77wY8FXYPZQ4.jpg",
+      "igId": "18121338413100413",
+      "ig": "https://www.instagram.com/reel/DhSDKuyxoyL/",
+      "posted": "2026-12-23",
+      "styles": [
+        "Ear Cuffs & Climbers"
+      ],
+      "also": [
+        "Ear Cuffs"
+      ]
+    },
+    {
+      "id": "floral-ear-climbers",
+      "name": "Floral Ear Climbers",
+      "cat": "Earrings",
+      "price": 189,
+      "mrp": 189,
+      "stock": 3,
+      "tags": "floralearcuffs flowersearcuffs earcuffs",
+      "isNew": true,
+      "best": false,
+      "desc": "Add a little sparkle to your look with these beautiful floral ear cuffs, featuring a delicate row of sparkling flower-shaped stones. Perfect for a cute and stylish look!",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-519794",
+      "img": "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/floral-ear-climbers-yBHEbDdvrhbueWD92BdTAvRNWJo8Qg.jpg",
+      "igId": "18157575472519794",
+      "ig": "https://www.instagram.com/reel/DhPzzE_T2aq/",
+      "posted": "2026-12-22",
+      "styles": [
+        "Ear Cuffs & Climbers"
+      ],
+      "also": [
+        "Ear Cuffs"
+      ]
+    },
+    {
+      "id": "heart-white-stone-ear-cuffs",
+      "name": "Heart White Stone Ear Cuffs",
+      "cat": "Earrings",
+      "price": 199,
+      "mrp": 199,
+      "stock": 1,
+      "tags": "heartearcuffs whitestoneearrings earcuffs",
+      "isNew": true,
+      "best": false,
+      "desc": "Fall in love with these gorgeous heart-inspired ear cuffs! Featuring delicate heart-shaped white stones beautifully arranged in a sparkling design with elegant gold-tone detailing, these beauties add the perfect touch of glamour to your everyday look. Cute, classy, and effortlessly stylish — because your ears deserve a little extra love!",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-152722",
+      "img": "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/heart-white-stone-ear-cuffs-2hmoPpVdFqkyyFwWQRKk29LZz2ZdC2.jpg",
+      "igId": "17982010953152722",
+      "ig": "https://www.instagram.com/reel/DhNWwtLTnqI/",
+      "posted": "2026-12-21",
+      "styles": [
+        "Ear Cuffs & Climbers"
+      ],
+      "also": [
+        "Ear Cuffs"
+      ],
+      "imgs": [
+        [
+          "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/heart-white-stone-ear-cuffs-6ldrHjUh7pGmGJgM01DJYREq6yTBeO.jpg",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "kamadhenu-jhumkas",
+      "name": "Kamadhenu Jhumkas",
+      "cat": "Earrings",
+      "price": 699,
+      "mrp": 699,
+      "stock": 1,
+      "tags": "kamadhenujhumka kamadhenu traditionaljhumkas",
+      "isNew": true,
+      "best": false,
+      "desc": "Celebrate the beauty of tradition with these gorgeous Kamadhenu jhumkas! Featuring an intricately detailed Kamadhenu motif, beautiful temple-inspired craftsmanship, sparkling stone embellishments, and elegant pearl hangings, these jhumkas are a perfect blend of culture and elegance. A stunning statement piece for festive occasions, weddings, and traditional celebrations!",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-094422",
+      "img": "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/kamadhenu-jhumkas-SZhAnRuYZqz5h8VWAYYVrmMa6bKwHy.jpg",
+      "igId": "18422244787094422",
+      "ig": "https://www.instagram.com/reel/DhKmAYWz1M8/",
+      "posted": "2026-12-20",
+      "styles": [
+        "Jhumkas"
+      ]
+    },
+    {
+      "id": "dailywear-flower-ear-cuffs",
+      "name": "Dailywear Flower Ear Cuffs",
+      "cat": "Earrings",
+      "price": 169,
+      "mrp": 169,
+      "stock": 3,
+      "tags": "flowerearcuffs earcuffs dailywearjewellery",
+      "isNew": true,
+      "best": false,
+      "desc": "Add a delicate floral touch to your everyday style with these gorgeous flower ear cuffs! Featuring a dainty golden branch design adorned with sparkling leaf details and a pretty little flower, these beauties are perfect for adding effortless charm to your daily outfits. Minimal, feminine, and oh-so-pretty — your everyday jewellery collection needs these!",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-566177",
+      "img": "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/dailywear-flower-ear-cuffs-RqjbXH25wHTD3Jc6ORyUK5ph0ffIjr.jpg",
+      "igId": "18108398516566177",
+      "ig": "https://www.instagram.com/reel/DhHhw1-oIHS/",
+      "posted": "2026-12-19",
+      "styles": [
+        "Ear Cuffs & Climbers"
+      ],
+      "also": [
+        "Ear Cuffs"
+      ]
+    },
+    {
+      "id": "lotus-necklace-set-jada-billai-the-perfect-traditional-c",
+      "name": "Lotus Necklace Set + Jada Billai Combo",
+      "cat": "Hair Accessories",
+      "price": 689,
+      "mrp": 689,
+      "stock": 1,
+      "tags": "lotusnecklace jadabillai combooffer",
+      "isNew": true,
+      "best": false,
+      "desc": "A beautiful combo featuring a lotus-design necklace set with matching earrings and a traditional Jada Billai. Perfect for adding a festive touch to your traditional look!",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-764434",
+      "img": "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/lotus-necklace-set-jada-billai-the-perfect-traditional-c-5YZM6jygHsKSXW9KOAfdE9ZCImClUz.jpg",
+      "igId": "18018245234764434",
+      "ig": "https://www.instagram.com/reel/DhFcWxuzL_1/",
+      "posted": "2026-12-18",
+      "also": []
+    },
+    {
+      "id": "oxidised-needle-ear-cuffs",
+      "name": "Oxidised Needle Ear Cuffs",
+      "cat": "Earrings",
+      "price": 59,
+      "mrp": 59,
+      "stock": 10,
+      "tags": "oxidisedearcuffs needleearcuffs bohojewellery",
+      "isNew": true,
+      "best": false,
+      "desc": "Give your ears a trendy makeover with these beautiful oxidised needle ear cuffs! Featuring intricate traditional oxidised detailing with colourful stone accents, these statement pieces add a unique bohemian touch to your everyday style. No ordinary earrings, just a whole lot of personality!",
+      "vars": [],
+      "mat": "Oxidised silver-tone finish",
+      "sku": "BO-928198",
+      "img": "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/oxidised-needle-ear-cuffs-4UBidGC9FCbiNRvQeI0jfmu0x4U7Pv.jpg",
+      "igId": "18028263431928198",
+      "ig": "https://www.instagram.com/reel/DhASEdZID7S/",
+      "posted": "2026-12-16",
+      "styles": [
+        "Ear Cuffs & Climbers",
+        "Oxidised"
+      ],
+      "also": [
+        "Ear Cuffs"
+      ]
+    },
+    {
+      "id": "multicolour-leaf-ear-climbers",
+      "name": "Multicolour Leaf Ear Climbers",
+      "cat": "Earrings",
+      "price": 189,
+      "mrp": 189,
+      "stock": 3,
+      "tags": "leafearclimbers earclimbers dailywearjewellery",
+      "isNew": true,
+      "best": false,
+      "desc": "Add a pop of colour to your look with these beautiful gold-tone ear climbers, featuring delicate leaf designs with white, pink and green stone detailing. Perfect for everyday wear!",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-927665",
+      "img": "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/multicolour-leaf-ear-climbers-nNwNVnPOKQBKV2iBCkPV4ryIfVroIC.jpg",
+      "igId": "18032668886927665",
+      "ig": "https://www.instagram.com/reel/Dg9uG3WznQL/",
+      "posted": "2026-12-15",
+      "styles": [
+        "Ear Cuffs & Climbers"
+      ],
+      "also": [
+        "Ear Cuffs"
+      ],
+      "imgs": [
+        [
+          "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/multicolour-leaf-ear-climbers-A5uMrWBvVZveRsMMxK2wF0WKObh226.jpg",
+          ""
+        ]
+      ]
+    },
+    {
+      "id": "flower-ear-cuff",
+      "name": "Flower Ear Cuff",
+      "cat": "Earrings",
+      "price": 169,
+      "mrp": 169,
+      "stock": 3,
+      "tags": "flowerearcuff earcuff dailywearearcuff",
+      "isNew": true,
+      "best": false,
+      "desc": "Add a cute touch to your look with these beautiful gold-tone ear cuffs, featuring delicate floral designs and sparkling stone detailing. Perfect for everyday wear!",
+      "vars": [],
+      "mat": "Imitation jewellery",
+      "sku": "BO-280122",
+      "img": "https://e0s25bj4zwhiamih.public.blob.vercel-storage.com/products/flower-ear-cuff-QdeFMJoA8aRfI2FG6yqOjcTcTZDieh.jpg",
+      "igId": "18093150320280122",
+      "ig": "https://www.instagram.com/reel/Dg7Hof4Twrz/",
+      "posted": "2026-12-14",
+      "styles": [
+        "Ear Cuffs & Climbers"
+      ],
+      "also": [
+        "Ear Cuffs"
+      ]
+    },
     {
       "id": "kolam-necklace-with-matching-earrings",
       "name": "Kolam Necklace with Matching Earrings",
@@ -99,7 +504,7 @@
       "cat": "Earrings",
       "price": 649,
       "mrp": 649,
-      "stock": 10,
+      "stock": 1,
       "tags": "chandbaliearrings traditionaljewellery peacockdesign",
       "isNew": true,
       "best": false,
@@ -121,7 +526,7 @@
       "cat": "Earrings",
       "price": 289,
       "mrp": 289,
-      "stock": 10,
+      "stock": 1,
       "tags": "antiquegoldearrings greenstoneearrings antiquejewellery",
       "isNew": true,
       "best": false,
@@ -144,7 +549,7 @@
       "cat": "Bugadi",
       "price": 179,
       "mrp": 179,
-      "stock": 10,
+      "stock": 2,
       "tags": "lotusbugadi bugadi traditionaljewellery",
       "isNew": true,
       "best": false,
@@ -166,7 +571,7 @@
       "cat": "Earrings",
       "price": 289,
       "mrp": 289,
-      "stock": 10,
+      "stock": 1,
       "tags": "antiquegoldearrings antiquejewellery statementearrings",
       "isNew": true,
       "best": false,
@@ -265,7 +670,7 @@
       "cat": "Necklaces",
       "price": 559,
       "mrp": 559,
-      "stock": 10,
+      "stock": 1,
       "tags": "lakshminecklace templejewellery antiquejewellery",
       "isNew": true,
       "best": false,
@@ -295,7 +700,7 @@
       "cat": "Earrings",
       "price": 219,
       "mrp": 219,
-      "stock": 10,
+      "stock": 3,
       "tags": "earcuff earclimbers elegantjewellery",
       "isNew": true,
       "best": false,
@@ -320,7 +725,7 @@
       "cat": "Earrings",
       "price": 449,
       "mrp": 449,
-      "stock": 10,
+      "stock": 2,
       "tags": "lotusjhumka mattal earchain",
       "isNew": false,
       "best": false,
@@ -342,7 +747,7 @@
       "cat": "Earrings",
       "price": 599,
       "mrp": 599,
-      "stock": 10,
+      "stock": 2,
       "tags": "peacockearcuff earcuff jhumka",
       "isNew": false,
       "best": false,
@@ -368,7 +773,7 @@
       "cat": "Necklaces",
       "price": 599,
       "mrp": 599,
-      "stock": 10,
+      "stock": 1,
       "tags": "floralchoker pearlchoker traditionaljewellery ethnicjewellery",
       "isNew": false,
       "best": false,
@@ -398,7 +803,7 @@
       "cat": "Necklaces",
       "price": 549,
       "mrp": 549,
-      "stock": 10,
+      "stock": 1,
       "tags": "stonechoker chokernecklace statementnecklace elegantjewellery",
       "isNew": false,
       "best": false,
@@ -428,7 +833,7 @@
       "cat": "Necklaces",
       "price": 799,
       "mrp": 799,
-      "stock": 10,
+      "stock": 1,
       "tags": "necklaceset contemporaryjewellery",
       "isNew": false,
       "best": false,
@@ -450,7 +855,7 @@
       "cat": "Necklaces",
       "price": 829,
       "mrp": 829,
-      "stock": 10,
+      "stock": 1,
       "tags": "necklaceset southindianjewellery traditionaljewellery",
       "isNew": false,
       "best": false,
@@ -495,7 +900,7 @@
       "cat": "Necklaces",
       "price": 849,
       "mrp": 849,
-      "stock": 10,
+      "stock": 1,
       "tags": "necklaceset traditionaljewellery festivejewellery",
       "isNew": false,
       "best": false,
@@ -518,7 +923,7 @@
       "cat": "Necklaces",
       "price": 849,
       "mrp": 849,
-      "stock": 10,
+      "stock": 1,
       "tags": "necklaceset ethnicjewellery traditionaljewellery",
       "isNew": true,
       "best": false,
@@ -551,7 +956,7 @@
       "cat": "Necklaces",
       "price": 549,
       "mrp": 549,
-      "stock": 10,
+      "stock": 1,
       "tags": "goldplatedjewellery goldplatednecklace statementnecklace leafnecklace",
       "isNew": true,
       "best": false,
@@ -581,7 +986,7 @@
       "cat": "Necklaces",
       "price": 449,
       "mrp": 449,
-      "stock": 10,
+      "stock": 1,
       "tags": "parrotnecklace parrotjewellery traditionaljewellery",
       "isNew": true,
       "best": false,
@@ -610,7 +1015,7 @@
       "cat": "Necklaces",
       "price": 449,
       "mrp": 449,
-      "stock": 10,
+      "stock": 1,
       "tags": "kasimalai kasimalai ethnicjewellery",
       "isNew": true,
       "best": false,
@@ -640,7 +1045,7 @@
       "cat": "Earrings",
       "price": 749,
       "mrp": 749,
-      "stock": 10,
+      "stock": 2,
       "tags": "peacockjewellery earcuff fullearcuff peacockearcuff",
       "isNew": true,
       "best": false,
@@ -665,7 +1070,7 @@
       "cat": "Earrings",
       "price": 149,
       "mrp": 149,
-      "stock": 10,
+      "stock": 5,
       "tags": "oxidisedjhumkas ethnicjewellery pearljhumkas",
       "isNew": true,
       "best": false,
@@ -688,7 +1093,7 @@
       "cat": "Necklaces",
       "price": 149,
       "mrp": 149,
-      "stock": 10,
+      "stock": 1,
       "tags": "heartnecklace antitarnishjewellery minimalnecklace",
       "isNew": true,
       "best": false,
@@ -713,7 +1118,7 @@
       "cat": "Earrings",
       "price": 189,
       "mrp": 189,
-      "stock": 10,
+      "stock": 1,
       "tags": "earcuff bugagi pearldrop pearljewellery",
       "isNew": true,
       "best": false,
@@ -738,7 +1143,7 @@
       "cat": "Necklaces",
       "price": 199,
       "mrp": 199,
-      "stock": 10,
+      "stock": 1,
       "tags": "midnightcharm antitarnishjewellery minimalnecklace",
       "isNew": true,
       "best": false,
@@ -856,7 +1261,7 @@
       "cat": "Bugadi",
       "price": 199,
       "mrp": 199,
-      "stock": 10,
+      "stock": 1,
       "tags": "bugadi bugadiearrings pearldrops",
       "isNew": false,
       "best": false,
@@ -878,7 +1283,7 @@
       "cat": "Necklaces",
       "price": 159,
       "mrp": 159,
-      "stock": 10,
+      "stock": 1,
       "tags": "heartnecklace everydaywear minimaljewellery",
       "isNew": false,
       "best": false,

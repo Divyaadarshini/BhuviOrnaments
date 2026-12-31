@@ -2,6 +2,7 @@
 // the BLOB_READ_WRITE_TOKEN environment variable).
 import { get, head, put, BlobNotFoundError, BlobPreconditionFailedError } from '@vercel/blob'
 import { Conflict, makeApi, safe } from './core.js'
+import { redisStats } from './stats.js'
 
 const CATALOG = 'catalog.json'
 const plain = (t) => (t || '').replace(/^W\//, '') // W/"abc" → "abc"
@@ -44,5 +45,5 @@ const blobStore = {
   },
 }
 
-const api = makeApi(blobStore, process.env)
+const api = makeApi(blobStore, process.env, redisStats(process.env))
 export const handlers = Object.fromEntries(Object.entries(api).map(([k, fn]) => [k, safe(fn)]))

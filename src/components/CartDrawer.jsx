@@ -10,10 +10,11 @@ import { buildOrder, waLink } from '../services/whatsapp'
 import useStored from '../hooks/useStored'
 import { WaIcon } from './SocialIcons'
 import { celebrate } from '../services/hearts'
+import { track } from '../services/track'
 import { inCat } from '../services/categories'
 // Cart layout: products → delivery details → totals → order button.
 export default function CartDrawer() {
-  const { lines, code, setQty, clear, open, setOpen, wish } = useCart(), { coupons, settings, products } = useCatalog()
+  const { lines, code, setQty, clear, open, setOpen, wish } = useCart(), { coupons, settings, products, sale } = useCatalog(), offerPic = sale.items.find((p) => p.stock > 0 && p.img)?.img
   const [c, setC] = useStored('bo_cust', {}), [err, setErr] = useState(''), close = () => setOpen(false)
   // Coupons are switched off for now (see the commented section below); restore these two lines with it.
   // const { setCode } = useCart(), [cp, setCp] = useState(code)
@@ -50,6 +51,7 @@ export default function CartDrawer() {
     setErrs(e)
     const first = ['n', 'ph', 'a', 'ci', 'pin', 'st'].find((k) => e[k])
     if (first) { const el = document.getElementById(`f-${first}`); el?.scrollIntoView({ behavior: 'smooth', block: 'center' }); el?.focus({ preventScroll: true }); return }
+    track('orders'); lines.forEach((l) => track('order', l.product.id)) // anonymous counts only
     setErr(''); window.open(waLink(settings.wa, buildOrder(lines, t, code, { ...c, st: state })), '_blank')
   }
   return (<>
@@ -66,7 +68,10 @@ export default function CartDrawer() {
           <Link className="btn ce-btn" to="/shop" onClick={close}>Start shopping</Link>
           {wish.length > 0 && <Link className="ce-wish" to="/shop?wish=1" onClick={close}>♥ View your wishlist ({wish.length})</Link>}
           <div className="ce-h">Shop by category</div>
-          <div className="ce-cats">{settings.cats.map((c) => {
+          <div className="ce-cats">{sale.cat && <Link to="/shop/offers" onClick={close} className="ce-cat">
+              <span className="ce-circle">{offerPic && <img src={offerPic} alt="" loading="lazy" />}</span>
+              <span>Offers</span><small>{sale.items.length} piece{sale.items.length === 1 ? '' : 's'}</small>
+            </Link>}{settings.cats.map((c) => {
             const ci = settings.catImgs?.[c] || {}, src = ci.img || (products.find((p) => p.cat === c && p.img) || products.find((p) => inCat(p, c) && p.img))?.img
             return <Link key={c} to={`/shop/${c.toLowerCase()}`} onClick={close} className="ce-cat">
               <span className="ce-circle">{src && <img src={src} alt="" loading="lazy" style={{ objectPosition: `${ci.x ?? 50}% ${ci.y ?? 50}%` }} />}</span>

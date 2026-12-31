@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useAdmin } from "../AdminContext";
 import { Modal, Field, ask } from "../ui";
 import ImageManager from "../ImageManager";
+import InstagramImport from "../InstagramImport";
 import { fmt } from "../../services/catalog";
 const slug = (s) =>
   s
@@ -218,7 +219,7 @@ export default function Products() {
           <b>{data.settings.cats.length}</b>Categories
         </div>
       </div>
-      <div className="bar2">
+      <div className="bar2 pr-bar">
         <input
           placeholder="Search products"
           value={q}
@@ -231,9 +232,10 @@ export default function Products() {
         >
           Add product
         </button>
+        <InstagramImport />
       </div>
       <div className="sc">
-        <table>
+        <table className="tb-p">
           <thead>
             <tr>
               <th>Name</th>

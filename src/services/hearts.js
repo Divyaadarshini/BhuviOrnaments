@@ -1,6 +1,10 @@
 // A short shower of pink hearts falling from the top of the page (about 2.5 s), shown when a
 // piece is added to the wishlist. Skipped for people who prefer reduced motion.
 const COLORS = ['#E8457A', '#F06292', '#D81B60', '#FF8FB1', '#C2185B']
+// One ready-made heart picture per colour. Pictures (instead of the ♥ text character with a shadow)
+// are drawn once and then only moved by the graphics card, so the shower stays smooth.
+const HEART = COLORS.map((c) => `url("data:image/svg+xml,${encodeURIComponent(
+  `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='${c}' d='M12 21.2s-7.6-4.6-9.7-9.4C.8 8.2 3 4.4 6.7 4.4c2.1 0 3.6 1.2 5.3 3.2 1.7-2 3.2-3.2 5.3-3.2 3.7 0 5.9 3.8 4.4 7.4-2.1 4.8-9.7 9.4-9.7 9.4z'/></svg>`)}")`)
 
 export function heartRain() {
   if (typeof document === 'undefined' || matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -8,18 +12,19 @@ export function heartRain() {
   const box = document.createElement('div')
   box.className = 'heart-rain'
   box.setAttribute('aria-hidden', 'true')
-  // Enough hearts to fill the screen: about one per 4,500 px² (≈65 on a phone, ≈200 on a laptop),
-  // spread evenly across the width and released in waves so the whole screen is covered top to bottom.
-  const count = Math.min(220, Math.max(60, Math.round((innerWidth * innerHeight) / 4500)))
+  // About 36 hearts on a phone up to 90 on a big screen, spread evenly across the width and released
+  // in waves over the first second so the whole screen is covered top to bottom.
+  const count = Math.min(90, Math.max(36, Math.round((innerWidth * innerHeight) / 11000)))
+  const frag = document.createDocumentFragment()
   for (let i = 0; i < count; i++) {
-    const h = document.createElement('span')
-    h.textContent = '♥'
-    const size = 14 + Math.random() * 26
+    const h = document.createElement('i')
     const left = ((i + Math.random()) / count) * 100 // evenly spread, slightly jittered
-    h.style.cssText = `left:${left}%;font-size:${size}px;color:${COLORS[i % COLORS.length]};` +
-      `animation-delay:${Math.random() * 1.1}s;animation-duration:${1.4 + Math.random() * 0.9}s;--drift:${(Math.random() - 0.5) * 90}px;--spin:${(Math.random() - 0.5) * 80}deg`
-    box.appendChild(h)
+    h.style.cssText = `left:${left}%;background-image:${HEART[i % HEART.length]};--s:${(0.55 + Math.random() * 0.9).toFixed(2)};` +
+      `animation-delay:${(Math.random() * 1.1).toFixed(2)}s;animation-duration:${(1.4 + Math.random() * 0.9).toFixed(2)}s;` +
+      `--drift:${Math.round((Math.random() - 0.5) * 90)}px;--spin:${Math.round((Math.random() - 0.5) * 80)}deg`
+    frag.appendChild(h)
   }
+  box.appendChild(frag)
   document.body.appendChild(box)
   setTimeout(() => box.remove(), 3000)
 }
@@ -87,4 +92,30 @@ export function celebrate(rect) {
   }
   document.body.appendChild(box)
   setTimeout(() => box.remove(), 4200)
+}
+
+// Two party poppers in the sale banner: confetti shoots inwards from both ends, crosses the banner
+// and flutters down just below it. About 3 s.
+export function bannerPoppers(el) {
+  if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const r = el.getBoundingClientRect(), wide = r.width > 560, n = wide ? 60 : 34
+  if (r.bottom < 0) return // already scrolled past the banner
+  const box = document.createElement('div')
+  box.className = 'confetti'
+  box.setAttribute('aria-hidden', 'true')
+  for (const side of [0, 1]) for (let i = 0; i < n; i++) {
+    const s = document.createElement('i'), w = 5 + Math.random() * 5, round = Math.random() < 0.3, dir = side ? -1 : 1
+    const popperEl = el.querySelectorAll('.ss-pop')[side].getBoundingClientRect()
+    s.style.cssText = `left:${popperEl.left + popperEl.width / 2}px;top:${popperEl.top + popperEl.height / 3}px;width:${w}px;height:${round ? w : w * 0.45}px;background:${CONFETTI[i % CONFETTI.length]};border-radius:${round ? '50%' : '2px'}`
+    box.appendChild(s)
+    const dx = dir * r.width * (0.04 + Math.random() * 0.46), dy = r.height * (Math.random() * 0.9 - 0.6), spin = (Math.random() - 0.5) * 900
+    s.animate([
+      { transform: 'translate(-50%,-50%) rotate(0deg)', opacity: 1, easing: 'cubic-bezier(.1,.8,.3,1)' },
+      { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) rotate(${spin / 2}deg)`, opacity: 1, offset: 0.3, easing: 'ease-in' },
+      { transform: `translate(calc(-50% + ${dx * 1.06}px), calc(-50% + ${dy + r.height * 0.75}px)) rotate(${spin * 0.8}deg)`, opacity: 1, offset: 0.75, easing: 'linear' },
+      { transform: `translate(calc(-50% + ${dx * 1.1}px), calc(-50% + ${dy + r.height * 1.4}px)) rotate(${spin}deg)`, opacity: 0 },
+    ], { duration: 2200 + Math.random() * 800, fill: 'forwards' })
+  }
+  document.body.appendChild(box)
+  setTimeout(() => box.remove(), 3200)
 }

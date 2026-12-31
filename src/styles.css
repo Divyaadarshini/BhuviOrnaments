@@ -3,7 +3,7 @@
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 Jost,system-ui,sans-serif}
-h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.15;margin:0}
+h1,h2,h3{font-family:'Jost',system-ui,sans-serif;font-weight:500;line-height:1.2;letter-spacing:-.005em;margin:0} /* one font across the site; only the logo wordmark stays serif */
 img{max-width:100%;display:block}button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 a{color:inherit}.wrap{max-width:1180px;margin:auto;padding:0 20px}
 header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
@@ -183,7 +183,7 @@ details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer;f
   nav.open .nl.active{background:rgba(228,207,148,.14)}
   .nl-ic{display:flex;flex:none;width:40px;height:40px;border-radius:50%;align-items:center;justify-content:center;background:rgba(228,207,148,.14);color:var(--goldsoft)}
   .nl.active .nl-ic{background:var(--gold);color:#1A2614}
-  .nl-tx{display:flex;flex-direction:column;flex:1;line-height:1.25}.nl-tx b{font:600 19px 'Cormorant Garamond',serif;letter-spacing:.02em}
+  .nl-tx{display:flex;flex-direction:column;flex:1;line-height:1.25}.nl-tx b{font:500 17px 'Jost',system-ui,sans-serif;letter-spacing:.01em}
   .nl-tx small{display:block;font-size:12.5px;color:rgba(244,238,223,.65)}
   .nl-go{display:block;font-size:22px;color:var(--goldsoft);opacity:.7}
   .nav-extra{display:block;margin-top:8px;padding:14px 4px 0;border-top:1px solid rgba(244,238,223,.15)}
@@ -236,6 +236,10 @@ details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer;f
 
 /* search suggestions dropdown */
 .srch{position:relative}
+/* desktop search: magnifying glass inside the box, on the left (phones use the separate search button) */
+.srch-ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);display:flex;color:var(--muted);pointer-events:none}.srch-ic svg{width:17px;height:17px}
+.srch input{padding-left:36px}
+@media(max-width:820px){.srch-ic{display:none}.srch input{padding-left:14px}}
 .sugg{position:absolute;top:calc(100% + 6px);right:0;width:min(380px,92vw);max-height:min(70vh,520px);overflow-y:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 34px rgba(34,51,26,.16);padding:6px;z-index:40;text-align:left}
 .sugg-h{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600;padding:8px 10px 4px}
 .sugg button{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;border-radius:10px;padding:8px 10px;text-align:left;color:var(--text);cursor:pointer;font:inherit}
@@ -365,3 +369,350 @@ header{background:linear-gradient(180deg,#FCF8EE 0%,#F7EFDD 100%);border-bottom:
 .ce-help{display:flex;margin-inline:auto;width:fit-content}
 .lk .soc-ic{margin-right:4px;vertical-align:-2px}
 .announce em.am{font-style:normal;display:inline-flex;align-items:center;gap:6px}.trust h3 .soc-ic{vertical-align:-2px}
+/* wide screens: five even items in one row, each title on a single line */
+/* phones: the WhatsApp item gets its own full row so its title fits on one line (2 + 1 + 2) */
+@media(max-width:560px){.trust>.wa{grid-column:1/-1}.trust>.wa h3{white-space:nowrap}.trust>div:last-child:nth-child(odd){grid-column:auto}}
+@media(min-width:1000px){.trust{grid-template-columns:repeat(5,auto);justify-content:space-between}.trust h3{white-space:nowrap}}
+/* product cards: brighter "Only N left" tag — a wine-red pill (the shop's offer colour) that reads on any photo */
+.card .tag.low{display:inline-flex;align-items:center;gap:6px;background:#9E1F45;color:#FFF4F7;font-weight:600;font-size:12.5px;letter-spacing:.02em;padding:4px 11px 4px 9px;border-radius:999px;box-shadow:0 2px 8px rgba(60,10,25,.35);border:1px solid rgba(255,255,255,.35)}
+.card .tag.low::before{content:'';width:6px;height:6px;border-radius:50%;background:#FFC2D4;box-shadow:0 0 0 3px rgba(255,194,212,.3)}
+/* product cards: cart button and wishlist heart side by side */
+.card-acts{display:flex;gap:6px;margin-top:auto;align-items:stretch}
+.card-acts .btn{flex:1;min-width:0;width:auto;margin-top:0}
+.card .wl{position:static;flex:none;width:42px;height:auto;min-height:38px;padding:0;display:flex;align-items:center;justify-content:center;background:#FFF0F5;border:1px solid #E8457A;border-radius:2px;cursor:pointer}
+.card .wl svg{width:19px;height:19px;fill:none;stroke:#E8457A;stroke-width:1.8}
+.card .wl.on{background:#E8457A}.card .wl.on svg{fill:#fff;stroke:#fff}
+.card .wl:hover{border-color:#C2185B}
+@media(max-width:560px){
+  .card-acts{gap:5px}
+  .card .wl{width:32px;min-height:30px;border-radius:4px}.card .wl svg{width:16px;height:16px}
+  .card .tag.low{font-size:10.5px;padding:2px 8px 2px 7px;gap:4px}.card .tag.low::before{width:5px;height:5px;box-shadow:0 0 0 2px rgba(255,194,212,.3)}
+}
+/* "Add to cart": rich green with a gold edge, a gold bag icon, a soft lift and a light sweep on hover */
+.btn.cart{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:linear-gradient(135deg,#46682F 0%,#2E4420 55%,#22331A 100%);border:1px solid rgba(195,154,43,.75);border-radius:6px;color:#FFF8E6;font-weight:600;letter-spacing:.03em;box-shadow:0 3px 10px rgba(34,51,26,.28),inset 0 1px 0 rgba(255,255,255,.14);transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+.btn.cart .bag{width:17px;height:17px;flex:none;fill:none;stroke:#E4CF94;stroke-width:1.8;stroke-linejoin:round;transition:transform .25s ease}
+.btn.cart::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(105deg,transparent,rgba(255,240,200,.28),transparent);transform:skewX(-18deg);transition:left .6s ease;pointer-events:none}
+.btn.cart:hover{opacity:1;filter:brightness(1.08);transform:translateY(-1px);box-shadow:0 6px 16px rgba(34,51,26,.34),inset 0 1px 0 rgba(255,255,255,.18)}
+.btn.cart:hover::after{left:120%}
+.btn.cart:hover .bag{transform:translateY(-1px) rotate(-8deg)}
+.btn.cart:active{transform:translateY(0) scale(.98);box-shadow:0 2px 6px rgba(34,51,26,.3)}
+.card .wl{border-radius:6px}
+@media(max-width:560px){.card .btn.cart{gap:4px;border-radius:5px}.card .btn.cart .bag{width:14px;height:14px}.card .wl{border-radius:5px}}
+@media(prefers-reduced-motion:reduce){.btn.cart,.btn.cart::after,.btn.cart .bag{transition:none}}
+.pd-acts .btn{border-radius:6px} /* match the rounded Add to cart */
+/* Add to cart, brighter: polished-gold gradient with deep green text (stands apart from the green WhatsApp button) */
+.btn.cart{background:linear-gradient(135deg,#F6DB86 0%,#E7BC48 45%,#C9961F 100%);border-color:#B8861B;color:#1E2C14;text-shadow:0 1px 0 rgba(255,245,210,.5);box-shadow:0 4px 14px rgba(184,134,27,.38),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn.cart .bag{stroke:#2E4420}
+.btn.cart::after{background:linear-gradient(105deg,transparent,rgba(255,255,255,.6),transparent)}
+.btn.cart:hover{filter:brightness(1.05) saturate(1.1);box-shadow:0 7px 18px rgba(184,134,27,.45),inset 0 1px 0 rgba(255,255,255,.6)}
+.btn.cart:active{box-shadow:0 2px 6px rgba(184,134,27,.4)}
+.pd-h{font-size:30px}@media(max-width:560px){.pd-h{font-size:24px}} /* sized for Jost */
+/* Lighter, airier type with Jost: thin large headings, regular titles, and medium only for prices and buttons */
+h1,h2{font-weight:300;letter-spacing:.01em}
+h3{font-weight:400}
+.intro h1{font-weight:300;letter-spacing:.015em}
+.pd-h{font-weight:400}
+.card h3,.card h3 .lk{font-weight:400}
+.pr b{font-weight:500}
+.btn{font-weight:500}.btn.cart{font-weight:500;letter-spacing:.04em}
+.eyebrow,.ce-h{font-weight:500}
+.card .tag.low{font-weight:500}
+.hl b,.ce-free b{font-weight:600}
+.ce-cat span{font-weight:400}
+.announce em.am{font-weight:500}
+/* ---- New arrivals: festive band ---- */
+.festive{position:relative;overflow:hidden;padding:64px 0 52px;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 0%,rgba(245,196,74,.28),transparent 70%),
+    radial-gradient(ellipse 40% 40% at 0% 100%,rgba(232,69,122,.10),transparent 70%),
+    radial-gradient(ellipse 40% 40% at 100% 100%,rgba(242,140,40,.12),transparent 70%),
+    radial-gradient(rgba(195,154,43,.22) 1.1px,transparent 1.6px) 0 0/22px 22px,
+    linear-gradient(180deg,#FFF7E8,#FCEBD6)}
+/* marigold garland (toran) along the top: a string, orange and yellow flowers, and small mango leaves */
+.garland{position:absolute;top:0;left:0;right:0;height:30px;pointer-events:none;
+  background:
+    radial-gradient(circle at 12px 13px,#FFE08A 2px,transparent 2.6px) 0 0/48px 30px repeat-x,
+    radial-gradient(circle at 36px 13px,#FFF1B8 2px,transparent 2.6px) 0 0/48px 30px repeat-x,
+    radial-gradient(circle at 12px 13px,#F28C28 8px,#E2701A 9px,transparent 9.6px) 0 0/48px 30px repeat-x,
+    radial-gradient(circle at 36px 13px,#F7C531 8px,#E3A912 9px,transparent 9.6px) 0 0/48px 30px repeat-x,
+    radial-gradient(ellipse 4px 8px at 24px 20px,#4E7A2E 90%,transparent 100%) 0 0/48px 30px repeat-x,
+    linear-gradient(#B8861B,#B8861B) 0 4px/100% 1.5px no-repeat;
+  filter:drop-shadow(0 2px 2px rgba(120,60,10,.18))}
+.fest-spark{position:absolute;color:#D4A72C;font-size:22px;opacity:.75;pointer-events:none;animation:twinkle 3.2s ease-in-out infinite}
+.fest-spark.s1{top:62px;left:6%}.fest-spark.s2{top:120px;right:7%;font-size:16px;animation-delay:1.1s}.fest-spark.s3{bottom:70px;left:10%;font-size:18px;color:#E8457A;animation-delay:2s}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.85) rotate(0)}50%{opacity:.9;transform:scale(1.1) rotate(20deg)}}
+.fest-head{text-align:center;max-width:640px;margin:0 auto 28px;position:relative}
+.fest-head .eyebrow{color:#9E1F45;letter-spacing:.22em}
+.fest-head h2{font-size:clamp(32px,5vw,46px);color:#7A1A35;margin:6px 0 0}
+.fest-head .flourish{justify-content:center;margin:10px 0 12px;color:#E2701A;font-size:18px}
+.fest-head .flourish::before,.fest-head .flourish::after{background:linear-gradient(90deg,transparent,#D4A72C);width:64px}.fest-head .flourish::after{background:linear-gradient(90deg,#D4A72C,transparent)}
+.fest-head p{margin:0;color:var(--muted);font-size:15.5px}
+.fest-more{text-align:center;margin-top:28px}
+.btn.fest-btn{background:transparent;color:#9E1F45;border:1.5px solid #9E1F45;border-radius:999px;padding:11px 26px;transition:background .2s,color .2s}
+.btn.fest-btn:hover{opacity:1;background:#9E1F45;color:#FFF4F7}
+.btn.fest-btn span{display:inline-block;transition:transform .2s}.btn.fest-btn:hover span{transform:translateX(3px)}
+@media(max-width:560px){.festive{padding:46px 0 36px}.garland{transform:scale(.8);transform-origin:top center;left:-12%;right:-12%}.fest-head{margin-bottom:18px}.fest-head p{font-size:14px;padding:0 8px}.fest-spark.s1{top:44px;left:4%}.fest-spark.s2{top:70px;right:4%}.fest-spark.s3{display:none}.fest-more{margin-top:20px}}
+@media(prefers-reduced-motion:reduce){.fest-spark{animation:none}}
+/* Add to cart label: crisp small capitals in deep wine on the gold, like an engraved jewellery tag */
+.btn.cart{color:#6E1530;font-weight:600;font-size:13.5px;text-transform:uppercase;letter-spacing:.1em;text-shadow:0 1px 0 rgba(255,248,220,.65)}
+.btn.cart .bag{stroke:#6E1530;stroke-width:2}
+.pd-acts .btn.cart{font-size:15px;letter-spacing:.12em}
+@media(max-width:560px){.card .btn.cart{font-size:11.5px;letter-spacing:.06em}}
+/* ---- Add to cart pill: round cream badge with a cart on the left; on tap it rolls to the right ---- */
+.btn.cart{--ic:34px;--pad:5px;display:flex;align-items:center;justify-content:center;gap:0;border-radius:999px;
+  padding:6px 14px 6px calc(var(--ic) + var(--pad) + 8px);min-height:calc(var(--ic) + var(--pad) * 2);transition:transform .18s ease,box-shadow .18s ease,filter .18s ease,padding .45s ease}
+.cart-ic{position:absolute;left:var(--pad);top:50%;width:var(--ic);height:var(--ic);border-radius:50%;background:#FFFBF1;display:flex;align-items:center;justify-content:center;
+  transform:translateY(-50%);box-shadow:0 1px 5px rgba(110,21,48,.28);z-index:1;transition:left .55s cubic-bezier(.65,0,.35,1),transform .55s cubic-bezier(.65,0,.35,1)}
+.cart-ic svg{width:58%;height:58%;fill:none;stroke:#6E1530;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.cart-ic svg circle{fill:#6E1530;stroke:none}
+.cart-tx{display:block;white-space:nowrap;transition:opacity .2s ease,transform .3s ease}
+.btn.cart.go .cart-ic,.btn.cart.done .cart-ic{left:calc(100% - var(--ic) - var(--pad))}
+.btn.cart.go .cart-ic{transform:translateY(-50%) rotate(-14deg)}
+.btn.cart.go .cart-tx{opacity:0;transform:translateX(14px)}
+.btn.cart.done{padding-left:14px;padding-right:calc(var(--ic) + var(--pad) + 8px)}
+.btn.cart.done .cart-tx{animation:cart-in .3s ease both}.btn.cart.done .cart-tx::after{content:' ✓'}
+@keyframes cart-in{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+.card .wl{border-radius:999px}
+.pd-acts .btn.cart{--ic:42px;--pad:5px}
+@media(max-width:560px){
+  .card .btn.cart{--ic:26px;--pad:4px;font-size:11px;letter-spacing:.04em;padding:4px 8px 4px calc(var(--ic) + var(--pad) + 4px)}
+  .card .btn.cart.done{padding:4px calc(var(--ic) + var(--pad) + 4px) 4px 8px}
+  .card .wl{border-radius:999px}
+}
+@media(prefers-reduced-motion:reduce){.cart-ic,.btn.cart{transition:none}.btn.cart.done .cart-tx{animation:none}}
+@media(max-width:560px){.card .btn.cart{border-radius:999px}}
+.pd-acts .btn{border-radius:999px} /* pills, to match Add to cart */
+/* ---- "Added to cart" popup under the header cart icon ---- */
+.added-pop{position:fixed;z-index:60;background:#FFFBF1;border:1px solid rgba(195,154,43,.55);border-radius:14px;padding:12px 12px 10px;
+  box-shadow:0 14px 34px rgba(60,30,10,.18),0 2px 6px rgba(60,30,10,.08);animation:ap-in .32s cubic-bezier(.2,.9,.3,1.2) both;transform-origin:var(--ax) 0}
+.added-pop::before{content:'';position:absolute;top:-7px;left:calc(var(--ax) - 7px);width:12px;height:12px;background:#FFFBF1;border-left:1px solid rgba(195,154,43,.55);border-top:1px solid rgba(195,154,43,.55);transform:rotate(45deg)}
+@keyframes ap-in{from{opacity:0;transform:translateY(-8px) scale(.94)}to{opacity:1;transform:none}}
+.ap-x{position:absolute;top:6px;right:8px;background:none;border:0;color:var(--muted);font-size:13px;cursor:pointer;padding:4px}
+.ap-row{display:flex;gap:10px;align-items:center;padding-right:18px}
+.ap-row img,.ap-ph{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none;background:var(--bg);border:1px solid var(--line)}
+.ap-tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ap-tx b{font-weight:500;font-size:14.5px;color:#6E1530;display:flex;align-items:center;gap:6px}
+.ap-ok{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,#F6DB86,#C9961F);color:#6E1530;font-size:11px;font-weight:700}
+.ap-name{font-size:13.5px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap-acts{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding-top:9px;border-top:1px dashed rgba(195,154,43,.45)}
+.ap-n{font-size:12.5px;color:var(--muted)}
+.ap-view{border:0;border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;font-weight:500;letter-spacing:.03em;color:#6E1530;cursor:pointer;
+  background:linear-gradient(135deg,#F6DB86,#E7BC48 50%,#C9961F);box-shadow:0 2px 8px rgba(184,134,27,.3)}
+.ap-view:hover{filter:brightness(1.05)}
+/* the header cart icon gives a little hop when something is added */
+.ic-cart.bump{animation:cart-bump .6s ease}
+@keyframes cart-bump{0%,100%{transform:none}30%{transform:translateY(-4px) scale(1.08)}60%{transform:translateY(1px) scale(.97)}}
+@media(prefers-reduced-motion:reduce){.added-pop,.ic-cart.bump{animation:none}}
+/* Add to cart colours: deep brand green with warm gold text; cream badge with a green cart */
+.btn.cart{background:linear-gradient(135deg,#4A6E32 0%,#3E5E2A 40%,#22331A 100%);border-color:#22331A;color:#F1D27A;text-shadow:0 1px 1px rgba(0,0,0,.25);
+  box-shadow:0 4px 14px rgba(34,51,26,.35),inset 0 1px 0 rgba(255,255,255,.14)}
+.btn.cart:hover{filter:brightness(1.1);box-shadow:0 7px 18px rgba(34,51,26,.42),inset 0 1px 0 rgba(255,255,255,.18)}
+.btn.cart:active{box-shadow:0 2px 6px rgba(34,51,26,.4)}
+.btn.cart::after{background:linear-gradient(105deg,transparent,rgba(241,210,122,.28),transparent)}
+.cart-ic{box-shadow:0 1px 5px rgba(0,0,0,.3)}
+.cart-ic svg{stroke:#2E4420}.cart-ic svg circle{fill:#2E4420}
+/* popup's View cart button matches */
+.ap-view{background:linear-gradient(135deg,#4A6E32,#2E4420);color:#F1D27A;box-shadow:0 2px 8px rgba(34,51,26,.3)}
+/* Add to cart, calmer: flat brand green, soft gold text in normal case, no glow, shine or lift (the cart still slides on tap) */
+.btn.cart{background:#2E4420;border:1px solid #2E4420;color:#EAD39A;text-transform:none;letter-spacing:.02em;font-weight:500;text-shadow:none;
+  box-shadow:none;filter:none;transform:none}
+.btn.cart::after{display:none}
+.btn.cart:hover{background:#263A1A;filter:none;transform:none;box-shadow:none}
+.btn.cart:active{transform:none;box-shadow:none;background:#22331A}
+.cart-ic{box-shadow:none;background:#F8F2E4}
+.pd-acts .btn.cart{font-size:15.5px;letter-spacing:.02em}
+.card .btn.cart{font-size:14px}
+@media(max-width:560px){.card .btn.cart{font-size:12.5px;letter-spacing:.01em}}
+.ap-view{background:#2E4420;color:#EAD39A;box-shadow:none}.ap-view:hover{background:#263A1A;filter:none}
+/* Add to cart, refined: deep green with a gentle top-to-bottom shade, a fine gold inner line (like a jewellery box trim),
+   soft gold small capitals, and a cream badge ringed in gold. Quiet hover: a touch lighter, the cart tilts. */
+.btn.cart{background:linear-gradient(180deg,#3A5629 0%,#2B421E 100%);border:1px solid #22331A;color:#EFD89C;
+  text-transform:uppercase;letter-spacing:.14em;font-weight:500;font-size:12.5px;
+  box-shadow:0 2px 6px rgba(34,51,26,.22),inset 0 1px 0 rgba(255,255,255,.08)}
+.btn.cart::before{content:'';position:absolute;inset:3px;border:1px solid rgba(232,207,140,.45);border-radius:999px;pointer-events:none}
+.btn.cart:hover{background:linear-gradient(180deg,#42602F 0%,#2E4620 100%);box-shadow:0 4px 10px rgba(34,51,26,.26),inset 0 1px 0 rgba(255,255,255,.1)}
+.btn.cart:hover .cart-ic svg{transform:rotate(-10deg)}
+.cart-ic{background:#FBF5E6;box-shadow:0 0 0 1px rgba(232,207,140,.9),0 1px 3px rgba(0,0,0,.25)}
+.cart-ic svg{transition:transform .25s ease}
+.pd-acts .btn.cart{font-size:14px;letter-spacing:.16em}
+.card .btn.cart{font-size:12.5px}
+@media(max-width:560px){.card .btn.cart{font-size:10.5px;letter-spacing:.08em}.btn.cart::before{inset:2px}}
+.ap-view{background:linear-gradient(180deg,#3A5629,#2B421E);color:#EFD89C;box-shadow:inset 0 0 0 1px rgba(232,207,140,.35)}
+/* all buttons: rounded pill edges, matching Add to cart */
+.btn,.card .btn{border-radius:999px}
+@media(max-width:560px){.card .btn{border-radius:999px}}
+/* Add to cart: white pill, green text and edge; green circle holding a white cart */
+.btn.cart{background:#fff;border:1.5px solid #2E4420;color:#2E4420;text-shadow:none;font-weight:500;box-shadow:0 2px 6px rgba(34,51,26,.12)}
+.btn.cart::before{display:none}
+.btn.cart:hover{background:#F3F6EE;box-shadow:0 3px 9px rgba(34,51,26,.16)}
+.btn.cart:active{background:#E9EFE2}
+.cart-ic{background:#2E4420;box-shadow:none}
+.cart-ic svg{stroke:#fff}.cart-ic svg circle{fill:#fff}
+.ap-view{background:#fff;color:#2E4420;box-shadow:inset 0 0 0 1.5px #2E4420}.ap-view:hover{background:#F3F6EE}
+/* Phones: shop filters as three compact rows — categories and styles swipe sideways, sort + price share one row */
+@media(max-width:640px){
+  .cat-row,.styles{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:2px 16px;scrollbar-width:none;gap:7px;scroll-behavior:smooth;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 28px),transparent)}
+  .cat-row::-webkit-scrollbar{display:none}
+  .cat-row .chip,.styles .chip{flex:none;white-space:nowrap}
+  .cat-row{margin-bottom:10px}.cat-row .chip{padding:6px 14px;font-size:13.5px}
+  .styles{margin-top:0;margin-bottom:12px}.styles .chip.sm{padding:5px 12px;font-size:12.5px}
+  .sort-row{flex-wrap:nowrap;gap:8px;margin-bottom:14px}.sort-row select{flex:1;min-width:0;height:34px;font-size:13px}
+}
+/* ---- Desktop header menu: bolder, roomier, centred between the logo and search ---- */
+@media(min-width:821px){
+  .bar nav{margin:0 auto;gap:18px;align-items:center}
+  .bar nav .nl{position:relative;display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;font-size:15.5px;font-weight:500;letter-spacing:.02em;color:var(--text);transition:background .2s,color .2s}
+  .bar nav .nl:hover{background:rgba(195,154,43,.13);color:var(--green)}
+  /* fine gold diamond between items */
+  .bar nav .nl+.nl::before{content:'✦';position:absolute;left:-14px;top:50%;transform:translateY(-50%);font-size:8px;color:#D4B566;pointer-events:none}
+  /* the page you're on: deep green with a short gold underline */
+  .bar nav .nl.active{color:var(--green)}
+  .bar nav .nl.active::after{content:'';position:absolute;left:50%;bottom:2px;width:18px;height:2px;border-radius:2px;background:var(--gold);transform:translateX(-50%)}
+  .bar .srch{margin-left:0}
+}
+/* narrower laptops: keep everything on one line */
+@media(min-width:821px) and (max-width:1100px){
+  .bar nav{gap:10px}.bar nav .nl{padding:7px 10px;font-size:14.5px}.bar nav .nl+.nl::before{left:-10px}
+  .bar .srch input{width:150px}
+}
+@media(min-width:821px) and (max-width:940px){.bar nav .nl+.nl::before{display:none}.bar nav{gap:2px}.bar nav .nl{padding:6px 8px;font-size:14px}.logo-tx small{display:none}}
+@media(min-width:821px){.bar nav .nl{white-space:nowrap}}
+@media(min-width:821px) and (max-width:1100px){.bar .srch input{width:170px}}
+@media(min-width:821px) and (max-width:940px){.bar .srch input{width:132px}.bar nav .nl{padding:6px 7px;font-size:13.5px}.bar{gap:10px}}
+@media(min-width:821px) and (max-width:940px){.logo b{font-size:19px}.logo img{width:38px;height:38px}.bar .srch input{width:162px}}
+@media(min-width:821px) and (max-width:940px){.bar .srch input{width:174px}.bar{gap:8px}}
+/* Desktop menu: the current page gets a thin rounded gold border (no fill, no underline) */
+@media(min-width:821px){
+  .bar nav .nl{border:1.5px solid transparent}
+  .bar nav .nl.active{border-color:#C9A54A;color:var(--green);background:none}
+  .bar nav .nl.active::after{display:none}
+  .bar nav .nl.active:hover{background:rgba(195,154,43,.10)}
+}
+/* Desktop header spans the full width: logo at the left edge, search and icons at the right, menu spread in the middle */
+@media(min-width:821px){header .bar.wrap{max-width:none;padding-inline:clamp(20px,4vw,64px)}}
+@media(min-width:1280px){
+  .bar nav{gap:34px}.bar nav .nl+.nl::before{left:-20px}
+  .bar nav .nl{padding:8px 16px;font-size:16px}
+  .bar .srch input{width:230px}
+  .icons{gap:10px}
+}
+@media(min-width:1600px){.bar nav{gap:48px}.bar nav .nl+.nl::before{left:-27px}.bar .srch input{width:260px}}
+@media(min-width:941px) and (max-width:1100px){.bar nav{gap:18px}.bar nav .nl+.nl::before{left:-13px}}
+@media(min-width:821px){.logo{flex:none}.logo b,.logo small{white-space:nowrap}}
+@media(min-width:941px) and (max-width:1100px){.bar nav{gap:14px}.bar nav .nl+.nl::before{left:-11px}.bar nav .nl{padding:7px 11px}}
+/* heart shower, smoother: fixed-size heart pictures moved only with transform/opacity (no text shadows) */
+.heart-rain{contain:strict}
+.heart-rain i{position:absolute;top:-44px;width:30px;height:30px;background:center/contain no-repeat;opacity:0;will-change:transform,opacity;
+  animation:heart-fall2 linear forwards;filter:none}
+@keyframes heart-fall2{
+  0%{transform:translate3d(0,0,0) rotate(0) scale(var(--s));opacity:0}
+  10%{opacity:1}85%{opacity:1}
+  100%{transform:translate3d(var(--drift),calc(100vh + 60px),0) rotate(var(--spin)) scale(var(--s));opacity:0}}
+/* Wishlist page title: the logo's elegant serif, with a bigger heart */
+.wl-title{gap:12px}
+.head h2 .wl-title,.wl-title{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(34px,4.5vw,44px);letter-spacing:.01em;color:#26301D}
+.wl-title .wl-heart{width:40px;height:40px;filter:drop-shadow(0 2px 4px rgba(232,69,122,.25))}
+@media(max-width:560px){.head h2 .wl-title,.wl-title{font-size:32px}.wl-title .wl-heart{width:32px;height:32px}.wl-title{gap:9px}}
+/* Wishlist title: same font as "Pieces you might love" (Jost, regular weight), keeping the bigger heart */
+.head h2 .wl-title,.wl-title{font-family:'Jost',system-ui,sans-serif;font-weight:400;letter-spacing:0;font-size:clamp(30px,4vw,38px)}
+@media(max-width:560px){.head h2 .wl-title,.wl-title{font-size:28px}}
+/* Product page actions: Add to cart and Wishlist share the first row; Order on WhatsApp gets its own row below */
+.pd-acts{display:flex;flex-wrap:wrap;gap:10px}
+.pd-acts .btn.cart{order:1;flex:1 1 0;min-width:0}
+.pd-acts .btn.wish{order:2;flex:0 0 auto;padding-inline:22px}
+.pd-acts .btn.wa{order:3;flex:1 1 100%}
+.pd-acts>.btn[disabled]{order:1;flex:1 1 0}
+@media(max-width:560px){
+  .pd-acts .btn.cart{flex:1 1 0}
+  .pd-acts .btn.wish{flex:0 0 auto;padding-inline:16px}
+  .pd-acts .btn.cart{font-size:13px;letter-spacing:.1em}
+}
+/* ---- "You may also like": warm band, small eyebrow, cards as soft white tiles ---- */
+.similar{border-top:0;margin-top:28px;padding:40px 0 44px;
+  background:radial-gradient(rgba(195,154,43,.16) 1px,transparent 1.5px) 0 0/20px 20px,linear-gradient(180deg,#FBF4E7 0%,#F5EADB 100%);
+  border-top:1px solid rgba(195,154,43,.3);border-bottom:1px solid rgba(195,154,43,.3)}
+.similar .head{align-items:flex-end;margin-bottom:20px}
+.sim-h{display:flex;flex-direction:column;gap:4px}
+.sim-eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#9E1F45;font-weight:500}
+.similar h2{font-weight:400}
+.similar .hscroll{padding:6px 4px 14px;gap:18px}
+.similar .hscroll>.card{background:#FFFDF8;border:1px solid rgba(195,154,43,.22);border-radius:16px;padding:8px 8px 10px;
+  box-shadow:0 6px 18px rgba(80,55,20,.08);transition:transform .25s ease,box-shadow .25s ease}
+.similar .hscroll>.card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(80,55,20,.13)}
+.similar .card .art{border-radius:11px}
+.similar .card h3{margin-top:8px}
+.similar .card .tag{top:14px;left:14px}
+.hs-arrows button{border-color:rgba(195,154,43,.55);background:#FFFDF8;color:#6E5A2A;box-shadow:0 2px 6px rgba(80,55,20,.08);transition:background .2s,color .2s}
+.hs-arrows button:hover{background:#2E4420;border-color:#2E4420;color:#F4E3AE}
+@media(max-width:760px){
+  .similar{padding:30px 0 32px;margin-top:20px}
+  .similar .hscroll{grid-auto-columns:47%;gap:10px;padding-top:4px;padding-bottom:10px}
+  .similar .hscroll>.card{padding:6px 6px 8px;border-radius:14px}
+  .similar .card .tag{top:10px;left:10px}
+  .sim-eyebrow{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.similar .hscroll>.card{transition:none}}
+@media(max-width:560px){.similar .card .btn.cart{padding-right:5px;letter-spacing:.04em}.similar .card-acts{gap:4px}}
+/* "You may also like": soft sage-green band (sets it apart from the cream page; white tiles stand out on it) */
+.similar{background:
+    radial-gradient(ellipse 50% 60% at 0% 0%,rgba(255,255,255,.55),transparent 70%),
+    radial-gradient(ellipse 45% 60% at 100% 100%,rgba(195,154,43,.12),transparent 70%),
+    radial-gradient(rgba(46,68,32,.10) 1px,transparent 1.5px) 0 0/20px 20px,
+    linear-gradient(180deg,#E9EFE0 0%,#DEE7D3 100%);
+  border-top:1px solid rgba(46,68,32,.15);border-bottom:1px solid rgba(46,68,32,.15)}
+.similar h2{color:#22331A}
+.similar .hscroll>.card{background:#FFFFFF;border-color:rgba(46,68,32,.12);box-shadow:0 6px 18px rgba(34,51,26,.10)}
+.similar .hscroll>.card:hover{box-shadow:0 12px 26px rgba(34,51,26,.16)}
+.similar .hs-arrows button{background:#fff;border-color:rgba(46,68,32,.25);color:#2E4420}
+/* ---- Sale: festive banner above the header (uses the marigold garland from New arrivals) ---- */
+.sale-strip{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:28px;padding:calc(33px + env(safe-area-inset-top,0px)) 20px 11px;color:#FFF5DC;text-decoration:none;line-height:1.2;border-bottom:2px solid #D4A72C;
+  background:
+    radial-gradient(ellipse 45% 120% at 50% 60%,rgba(245,176,64,.38),transparent 70%),
+    radial-gradient(rgba(247,218,126,.20) 1.1px,transparent 1.6px) 0 0/20px 20px,
+    linear-gradient(90deg,#6B0F2B,#A01A44 50%,#6B0F2B)}
+.sale-strip .garland{top:env(safe-area-inset-top,0px)}
+.ss-name{display:flex;align-items:baseline;gap:14px;min-width:0}
+.ss-name b{font:700 28px/1.05 'Cormorant Garamond',Georgia,serif;letter-spacing:.02em;color:#FBE3A0;text-shadow:0 1px 2px rgba(50,0,15,.5)}
+.ss-name small{font-size:14.5px;white-space:nowrap}
+.ss-off{flex:none;background:linear-gradient(180deg,#FCE7A2,#E8B94A);color:#6B0F2B;font-weight:600;font-size:16px;text-transform:uppercase;letter-spacing:.04em;padding:5px 14px;border-radius:999px;box-shadow:0 0 0 2px #8B1538,0 0 0 3px #E8B94A}
+.ss-off small{font-size:12px;font-weight:500}
+.sale-strip em{flex:none;font-style:normal;font-weight:500;font-size:15px;white-space:nowrap;border-bottom:1px solid #F7DA7E;color:#fff}
+.sale-strip i{font-style:normal;display:inline-block;transition:transform .2s}.sale-strip:hover i{transform:translateX(3px)}
+.sale-strip:focus-visible{outline:2px solid #F7DA7E;outline-offset:-3px}
+.ss-spark{position:absolute;color:#F7DA7E;font-size:18px;pointer-events:none;animation:twinkle 3.2s ease-in-out infinite}
+.ss-spark.a{left:9%;top:38px}.ss-spark.b{left:19%;top:50px;font-size:14px;animation-delay:1.1s}.ss-spark.c{right:10%;top:46px;animation-delay:2s}.ss-spark.d{right:20%;top:36px;font-size:14px;animation-delay:.6s}
+@media(max-width:1200px){.ss-spark.b,.ss-spark.d{display:none}}
+@media(max-width:820px){.ss-spark{display:none}}
+.ss-pop{position:absolute;left:28px;top:calc(34px + env(safe-area-inset-top,0px));font-size:26px;line-height:1;transform-origin:20% 90%;animation:ss-pop .7s .35s ease-out both,ss-bye .5s 3.3s ease-in forwards}
+.ss-pop.r{left:auto;right:28px;scale:-1 1}
+@keyframes ss-pop{0%{transform:scale(.5) rotate(-18deg)}45%{transform:scale(1.35) rotate(8deg)}100%{transform:none}}
+@keyframes ss-bye{to{opacity:0}}
+/* phones: short centred lines: the sale name, the discount with an arrow, and the dates in small type (the whole banner is the link) */
+@media(max-width:560px){.sale-strip{flex-wrap:wrap;gap:4px 8px;padding:calc(28px + env(safe-area-inset-top,0px)) 16px 12px}
+  .ss-name{display:contents}.ss-name b{flex:0 0 100%;padding-inline:26px;text-align:center;font-size:25px;text-wrap:balance}.sale-strip em span{display:none}
+  .ss-off{order:1}.sale-strip em{order:2}.ss-name small{order:3;flex:0 0 100%;text-align:center;font-size:13px;color:#F3D9A4}
+  .ss-off,.ss-off.all{background:none;box-shadow:none;padding:0;color:#FFF5DC;font-size:15.5px;font-weight:500;text-transform:none;letter-spacing:.02em}
+  .sale-strip em{border:0;font-size:16px;color:#F7DA7E}
+  .ss-pop{left:14px;top:calc(28px + env(safe-area-inset-top,0px));font-size:22px}.ss-pop.r{right:14px}}
+.ss-off.all{text-transform:none;letter-spacing:.01em}.ss-off.all small,.ss-off.all{font-size:17px;font-weight:600}@media(max-width:560px){.ss-off small,.ss-off.all small,.ss-off.all{font-size:15.5px;font-weight:500}}
+/* the Offers category (only while some products are on sale) */
+.cat.offers .art{border:2px solid #A01A44;box-shadow:0 0 0 3px var(--bg),0 0 0 4px #D4A72C}.cat.offers span{color:#8B1538;font-weight:500}
+@media(max-width:560px){.cats:has(.offers){padding-block:5px}}
+.nav-cats a.offers{background:#8B1538;border-color:#D4A72C}
+@media(prefers-reduced-motion:reduce){.ss-spark{animation:none}}
+/* with the banner above it the header starts lower, so these hang from the header instead of the top of the screen */
+@media(max-width:820px){.sale-strip~header .bar.searching .sugg{position:absolute;top:62px;max-height:calc(100dvh - 195px)}.sale-strip~header nav.open{max-height:calc(100dvh - 175px)}}
+/* ---- Narrow phones: keep button labels clear of the round cart badge, and the shop name clear of the icons ---- */
+@media(max-width:374px){
+  .card .btn.cart,.similar .card .btn.cart{--ic:22px;--pad:3px;font-size:10px;letter-spacing:.03em;padding:4px 5px 4px calc(var(--ic) + var(--pad) + 3px)}
+  .card .btn.cart.done,.similar .card .btn.cart.done{padding:4px calc(var(--ic) + var(--pad) + 3px) 4px 5px}
+}
+@media(max-width:560px){html{scroll-padding-top:calc(104px + env(safe-area-inset-top,0px))}} /* the pinned header is taller than 72px */
+@media(max-width:359px){ /* too narrow for the badge next to longer labels like "Move to cart" */
+  .card .cart-ic{display:none}.card .btn.cart,.similar .card .btn.cart,.card .btn.cart.done,.similar .card .btn.cart.done{padding:4px 5px;font-size:10.5px}
+  .logo-tx b{font-size:14px;letter-spacing:0}.icons{gap:2px}
+  .cat span{font-size:11.5px}
+  .pd-acts .btn.cart{--ic:36px;font-size:12px;letter-spacing:.04em}.pd-acts .btn.wish{padding-inline:12px}
+}
+@media(min-width:375px) and (max-width:400px){.card .btn.cart{letter-spacing:.05em}} /* room for "Move to cart" */

@@ -42,5 +42,9 @@ export const adminApi = {
     const { src } = await call(`/api/upload?name=${encodeURIComponent(name || 'product')}`, { method: 'POST', headers: { 'Content-Type': 'image/jpeg', ...auth() }, body: blob })
     return src
   },
+  // Instagram import. No ids: what would change (saves nothing). With ids: import those posts, live straight away.
+  instagram: (ids) => call('/api/instagram', { method: 'POST', headers: { 'Content-Type': 'application/json', ...auth() }, body: JSON.stringify(ids ? { ids } : {}) }),
+  // anonymous shop analytics for the last `days` days → { configured, days: [{ d, c }], now }
+  analytics: (days) => call(`/api/analytics?days=${days}`, { headers: auth(), cache: 'no-store' }),
   download(d) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(d, null, 2)], { type: 'application/json' })); a.download = 'catalog.json'; a.click() },
 }

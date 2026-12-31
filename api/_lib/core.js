@@ -6,7 +6,12 @@
 //   POST /api/login              { password } → { token }   (password = ADMIN_PASSWORD environment variable)
 //   POST /api/save               whole catalogue as JSON, needs the token; refuses if someone saved in between
 //   POST /api/upload?name=…      one JPEG photo, needs the token → { src }
+//   POST /api/instagram          needs the token; {} → what an import would do, { ids } → import those posts
+//                               (needs IG_PAGE_TOKEN and IG_USER_ID, see instagram.js)
+//   POST /api/track, GET /api/analytics   anonymous shop analytics (see stats.js)
 import crypto from 'node:crypto'
+import { makeStatsApi } from './stats.js'
+import { ImportError, runImport } from './instagram.js'
 
 const TOKEN_HOURS = 12
 const MAX_CATALOG = 3 * 1024 * 1024
@@ -19,7 +24,8 @@ const sign = (secret, data) => crypto.createHmac('sha256', secret).update(data).
 const sameText = (a, b) => crypto.timingSafeEqual(crypto.createHash('sha256').update(String(a)).digest(), crypto.createHash('sha256').update(String(b)).digest())
 export const slug = (s) => String(s || 'photo').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'photo'
 
-export function makeApi(store, env) {
+// `stats` (optional) stores the anonymous analytics counters; without it tracking quietly does nothing.
+export function makeApi(store, env, stats = null) {
   const secret = () => env.ADMIN_PASSWORD
   const authed = (req) => {
     const [exp, sig] = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '').split('.')
@@ -33,6 +39,8 @@ export function makeApi(store, env) {
   }
 
   return {
+    ...makeStatsApi(stats, { json, authed }),
+
     async catalog(req) {
       const fresh = new URL(req.url).searchParams.has('fresh')
       const c = await store.getCatalog()
@@ -76,6 +84,17 @@ export function makeApi(store, env) {
       if (buf[0] !== 0xff || buf[1] !== 0xd8) return json({ error: 'Not a JPEG image' }, 400)
       const src = await store.putImage(slug(new URL(req.url).searchParams.get('name')), buf)
       return json({ src })
+    },
+
+    async instagram(req) {
+      if (!authed(req)) return json({ error: 'Please log in again.' }, 401)
+      const { ids = null } = await req.json().catch(() => ({}))
+      if (ids && !(Array.isArray(ids) && ids.length && ids.every((x) => typeof x === 'string'))) return json({ error: 'Tick at least one item to import.' }, 400)
+      try { return json(await runImport(store, env, ids)) } catch (e) {
+        if (e instanceof ImportError) return json({ error: e.message }, e.status)
+        if (e instanceof Conflict) return json({ error: 'Someone changed the catalogue while the import was running, so nothing was imported. Check Instagram again.' }, 409)
+        throw e
+      }
     },
   }
 }

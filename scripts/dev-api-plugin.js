@@ -1,7 +1,7 @@
 // Vite dev-server plugin: serves the same /api routes as Vercel (api/_lib/core.js) while you run
 // `npm run dev`, but stores everything on this computer instead of Vercel Blob:
 //   catalogue → public/catalog.json      photos → public/images/products/
-// ADMIN_PASSWORD is read from .env.
+// ADMIN_PASSWORD and the IG_ settings for the Instagram import are read from .env.
 import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
@@ -29,7 +29,22 @@ function fileStore(root) {
   }
 }
 
-const ROUTES = { '/api/catalog': ['GET', 'catalog'], '/api/login': ['POST', 'login'], '/api/save': ['POST', 'save'], '/api/upload': ['POST', 'upload'] }
+// Analytics while developing: counters kept in .analytics.local.json (not committed).
+function fileStats(root) {
+  const file = path.join(root, '.analytics.local.json')
+  const load = () => { try { return JSON.parse(fs.readFileSync(file, 'utf8')) } catch { return { days: {}, now: {} } } }
+  return {
+    async incr(day, dayOps, nowOps) {
+      const db = load(), d = (db.days[day] ||= {})
+      for (const [f, n] of Object.entries(dayOps)) d[f] = (d[f] || 0) + n
+      for (const [f, n] of Object.entries(nowOps)) db.now[f] = (db.now[f] || 0) + n
+      fs.writeFileSync(file, JSON.stringify(db))
+    },
+    async read(days) { const db = load(); return { byDay: Object.fromEntries(days.map((d) => [d, db.days[d] || {}])), now: db.now } },
+  }
+}
+
+const ROUTES = { '/api/catalog': ['GET', 'catalog'], '/api/login': ['POST', 'login'], '/api/save': ['POST', 'save'], '/api/upload': ['POST', 'upload'], '/api/instagram': ['POST', 'instagram'], '/api/track': ['POST', 'track'], '/api/analytics': ['GET', 'analytics'] }
 
 export default function devApi() {
   return {
@@ -37,7 +52,8 @@ export default function devApi() {
     apply: 'serve',
     configureServer(server) {
       const root = server.config.root
-      const api = makeApi(fileStore(root), { ADMIN_PASSWORD: loadEnv(server.config.mode, root, '').ADMIN_PASSWORD })
+      const { ADMIN_PASSWORD, IG_PAGE_TOKEN, IG_ACCESS_TOKEN, IG_USER_ID } = loadEnv(server.config.mode, root, '')
+      const api = makeApi(fileStore(root), { ADMIN_PASSWORD, IG_PAGE_TOKEN, IG_ACCESS_TOKEN, IG_USER_ID }, fileStats(root))
       server.middlewares.use(async (req, res, next) => {
         const url = new URL(req.url, 'http://localhost'), route = ROUTES[url.pathname]
         if (!route) return next()

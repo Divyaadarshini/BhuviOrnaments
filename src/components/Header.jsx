@@ -5,6 +5,8 @@ import { useCatalog } from '../context/CatalogContext'
 import { waLink } from '../services/whatsapp'
 import { buildIndex, suggest } from '../services/searchIndex'
 import { WaIcon, IgIcon } from './SocialIcons'
+import { track } from '../services/track'
+import AddedPop from './AddedPop'
 import { fmt } from '../services/catalog'
 
 const I = { width: 20, height: 20, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, 'aria-hidden': true }
@@ -31,6 +33,8 @@ function Announce() {
   const { settings, products } = useCatalog(), msgs = settings.announce?.length ? settings.announce : DEFAULT_MESSAGES
   const one = useRef(), [reps, setReps] = useState(1)
   useEffect(() => {
+    // with reduced motion the repeats are hidden, so measuring them would keep adding more forever
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const fit = () => { const w = one.current?.scrollWidth / reps; if (w) setReps(Math.max(1, Math.ceil((window.innerWidth + 50) / w))) }
     fit(); window.addEventListener('resize', fit); return () => window.removeEventListener('resize', fit)
   }, [reps, msgs.join('|')])
@@ -46,7 +50,9 @@ function Announce() {
 }
 
 export default function Header() {
-  const { settings, products } = useCatalog(), { count, wish, setOpen } = useCart(), [menu, setMenu] = useState(false), [q, setQ] = useState(''), [srch, setSrch] = useState(false), nav = useNavigate(), box = useRef(), pinY = useRef(null)
+  const { settings, products, sale } = useCatalog(), { count, wish, setOpen, added, setAdded } = useCart(), cartBtn = useRef(), [bump, setBump] = useState(false), [menu, setMenu] = useState(false), [q, setQ] = useState(''), [srch, setSrch] = useState(false), nav = useNavigate(), box = useRef(), pinY = useRef(null)
+  // the cart icon hops when a piece is added
+  useEffect(() => { if (!added) return; setBump(true); const t = setTimeout(() => setBump(false), 650); return () => clearTimeout(t) }, [added?.t])
   // search suggestions (keywords and products) shown under the search box while it has focus
   const index = useMemo(() => buildIndex(products, settings), [products, settings])
   const [focus, setFocus] = useState(false), [hi, setHi] = useState(-1)
@@ -54,7 +60,7 @@ export default function Header() {
   const flat = [...sug.terms.map((t) => t.to), ...sug.items.map((p) => `/product/${p.id}`)]
   const done = () => { setMenu(false); setSrch(false); setFocus(false); setHi(-1); box.current?.blur() }
   const open = (to) => { nav(to); setQ(''); done() }
-  const go = (e) => { e.preventDefault(); if (hi >= 0 && flat[hi]) return open(flat[hi]); if (!q.trim()) return; nav(`/shop?q=${encodeURIComponent(q.trim())}`); done() }
+  const go = (e) => { e.preventDefault(); if (hi >= 0 && flat[hi]) { if (hi < sug.terms.length) track('search', sug.terms[hi].label); return open(flat[hi]) } if (!q.trim()) return; const known = index.find((t) => t.label.toLowerCase() === q.trim().toLowerCase()); if (known) track('search', known.label); nav(`/shop?q=${encodeURIComponent(q.trim())}`); done() }
   // Hold the page still while typing. Some browsers (Safari on Mac and iPhone) scroll the page to the top on
   // each keystroke when the search box sits in the pinned header; undo any such jump straight after it happens.
   const holdPage = () => {
@@ -88,12 +94,12 @@ export default function Header() {
         <nav className={menu ? 'open' : ''} onClick={(e) => e.target.closest('a') && setMenu(false)}>
           {MENU.map(([to, label, sub, Icon, end]) => {
             const inner = <><span className="nl-ic"><Icon /></span><span className="nl-tx"><b>{label}</b><small>{sub}</small></span><span className="nl-go" aria-hidden="true">›</span></>
-            return to.includes('#') ? <a key={to} className="nl" href={to}>{inner}</a> : <NavLink key={to} className="nl" to={to} end={end}>{inner}</NavLink>
+            return to.includes('#') ? <Link key={to} className="nl" to={to}>{inner}</Link> : <NavLink key={to} className="nl" to={to} end={end}>{inner}</NavLink>
           })}
           {/* phone menu only: quick category links and contact buttons */}
           <div className="nav-extra">
             <div className="nav-h">Shop by category</div>
-            <div className="nav-cats">{settings.cats.map((c) => <Link key={c} to={`/shop/${c.toLowerCase()}`}>{c}</Link>)}</div>
+            <div className="nav-cats">{sale.cat && <Link className="offers" to="/shop/offers">Offers</Link>}{settings.cats.map((c) => <Link key={c} to={`/shop/${c.toLowerCase()}`}>{c}</Link>)}</div>
             <div className="nav-contact">
               <a href={waLink(settings.wa, 'Hi, I would like to know more about your jewellery.')} target="_blank" rel="noopener noreferrer"><WaIcon size={17} />WhatsApp us</a>
               {settings.ig && <a href={`https://ig.me/m/${settings.ig}`} target="_blank" rel="noopener noreferrer"><IgIcon size={17} />Instagram</a>}
@@ -101,6 +107,7 @@ export default function Header() {
           </div>
         </nav>
         <form className="srch" role="search" onSubmit={go}>
+          <span className="srch-ic"><SearchIcon /></span>
           <input ref={box} type="search" value={q} onChange={(e) => { setQ(e.target.value); holdPage() }} onMouseDown={(e) => { if (document.activeElement !== e.currentTarget) { e.preventDefault(); e.currentTarget.focus({ preventScroll: true }) } }}
             onFocus={() => { setFocus(true); pinY.current = window.scrollY; holdPage() }} onBlur={() => { pinY.current = null; setTimeout(() => setFocus(false), 150) }} onKeyDown={keys}
             placeholder="Search jewellery" aria-label="Search" autoComplete="off" role="combobox" aria-expanded={focus && flat.length > 0} aria-controls="sugg" />
@@ -108,7 +115,7 @@ export default function Header() {
             <div className="sugg" id="sugg" role="listbox" onMouseDown={(e) => e.preventDefault()}>
               {sug.terms.length > 0 && <div className="sugg-h">{q.trim() ? 'Suggestions' : 'Popular searches'}</div>}
               {sug.terms.map((t, i) => (
-                <button type="button" key={t.to} role="option" aria-selected={hi === i} className={`sugg-t ${hi === i ? 'on' : ''}`} onClick={() => open(t.to)}>
+                <button type="button" key={t.to} role="option" aria-selected={hi === i} className={`sugg-t ${hi === i ? 'on' : ''}`} onClick={() => { track('search', t.label); open(t.to) }}>
                   <SearchIcon /><span><b>{t.label}</b>{t.sub && <small> in {t.sub}</small>}</span><em>{t.n}</em>
                 </button>))}
               {sug.items.length > 0 && <div className="sugg-h">Products</div>}
@@ -124,11 +131,12 @@ export default function Header() {
         <div className="icons">
           <button className="ic srch-btn" onClick={() => { setSrch(true); setMenu(false) }} aria-label="Search"><SearchIcon /></button>
           <Link className="ic lk ic-wish" to="/shop?wish=1" aria-label={`Wishlist, ${wish.length} saved`}><HeartIcon />{wish.length > 0 && <span className="cnt">{wish.length}</span>}</Link>
-          <button className="ic ic-cart" onClick={() => setOpen(true)} aria-label={`Cart, ${count} items`}><BagIcon /><span className="ct">Cart</span>{count > 0 && <span className="cnt">{count}</span>}</button>
+          <button ref={cartBtn} className={`ic ic-cart ${bump ? 'bump' : ''}`} onClick={() => { setAdded(null); setOpen(true) }} aria-label={`Cart, ${count} items`}><BagIcon /><span className="ct">Cart</span>{count > 0 && <span className="cnt">{count}</span>}</button>
           <button className="ic" id="burger" onClick={() => setMenu(!menu)} aria-label={menu ? 'Close menu' : 'Menu'} aria-expanded={menu}>{menu ? '✕' : '☰'}</button>
         </div>
       </div>
       {!menu && <Announce />}
+      <AddedPop anchor={cartBtn} />
     </header>
   )
 }
